@@ -1,6 +1,7 @@
 ---
 title: "mb-4-ecom-commerce-lifecycles"
-updated: "2026-11-24"
+updated: "2026-11-30"
+doc-id: "mb-d483b49a"
 ---
 # Mybizz Shop — Commerce Lifecycles
 
@@ -28,7 +29,7 @@ Every document of the shop names the parties by these terms only.
 
 - **One server function per transition.** Each transition below is one server function. The function checks the current state, applies the change and writes the `activity_log` entry, all inside one Data Tables transaction. A transition that is not listed is refused with a clear message.
 - **Terminal states stay terminal.** A record in a terminal state is never changed again, except where a lifecycle names an exception.
-- **Payments come from the payment provider.** A payment is `succeeded` only when the payment provider's signed webhook says so, never because the browser says so. Webhooks follow [[[default:adr-global/adr-webhook-architecture|Webhook Architecture]]](C:/dev/project-library-global/adr-global/adr-webhook-architecture.md): answered at once, processed in a background task, and refused when the webhook's event id has already been processed.
+- **Payments come from the payment provider.** A payment is `succeeded` only when the payment provider's signed webhook says so, never because the browser says so. Webhooks follow [[default:adr-global/adr-webhook-architecture|Webhook Architecture]]: answered at once, processed in a background task, and refused when the webhook's event id has already been processed.
 - **Timed changes run as scheduled tasks.** Every "after N minutes" or "when the date passes" below is a scheduled task that runs every 5 minutes, unless the lifecycle states another interval.
 
 ---
@@ -68,7 +69,7 @@ A product is deleted only when the product has never been in a cart or an order.
 `carts.status`: `active`, `at_payment`, `completed`, `abandoned`, `expired`.
 
 - **Created `active`** when a customer first adds an item. The browser keeps `cart_token`. A signed-in customer's cart also carries `contact_id`, so the cart follows the customer to another device.
-- **Currency.** The customer's country decides the cart's currency: the local currency the client has turned on for that country on the Settings page, otherwise the system currency. The country comes from the delivery address, or before an address is given, from the shop's country selector. Prices are the typed local prices, or the system prices at the local currency's rate, rounded, or the system prices. The customer sees, pays, is invoiced and is refunded in the cart's currency, at exactly the price shown ([[[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]]](C:/dev/project-library-global/adr-global/adr-system-currency-selection-and-immutability.md)).
+- **Currency.** The customer's country decides the cart's currency: the local currency the client has turned on for that country on the Settings page, otherwise the system currency. The country comes from the delivery address, or before an address is given, from the shop's country selector. Prices are the typed local prices, or the system prices at the local currency's rate, rounded, or the system prices. The customer sees, pays, is invoiced and is refunded in the cart's currency, at exactly the price shown ([[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]]).
 - **Every change** (item added, quantity changed, address, delivery option or discount code changed) recomputes the line prices, discounts, delivery charge, tax and totals on the server, in that order. The browser never sends a price.
 - **Tax.** With `shop_settings.tax_engine` `manual`, tax comes from the zone's rate for each line's tax class. With `stripe_tax`, the server sends the lines, delivery charge and address to the Stripe Tax calculation service once the address is complete, and uses the tax Stripe Tax returns. A business customer who gives a valid VAT number is charged tax as Stripe Tax returns the tax (reverse charge where reverse charge applies); with `manual`, a business customer abroad with a VAT number is charged no tax. With tax-inclusive prices, the price stays the same and the tax inside the price follows the zone.
 - **Who is buying.** When `shop_settings.sells_to` is `both`, checkout asks whether the customer is buying as a private person or for a business. A business customer gives a company name and may give a VAT number. When `sells_to` is `consumers` or `businesses`, the question is not asked.
