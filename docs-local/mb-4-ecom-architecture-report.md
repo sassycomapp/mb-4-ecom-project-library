@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-architecture-report"
-updated: "2026-11-24"
+updated: "2026-12-08"
 doc-id: "mb-c54ed60b"
 ---
 # mb-4-ecom — Architecture Report
@@ -18,7 +18,7 @@ The shop itself is specified in three documents: `mb-4-ecom-commerce-feature-lis
 | Mybizz | The business that provides the application to clients |
 | Client | The business that subscribes to Mybizz and runs a shop |
 | Customer | A person or a business that buys from a client's shop |
-| Provider | An outside service the client connects with the client's own account: Stripe, PayPal, Stripe Tax, Sendcloud, Shippo, Cloudflare |
+| Provider | An outside service the client connects with the client's own account: Stripe, Stripe Tax, Sendcloud, Shippo, Cloudflare |
 
 ## 1. What mb-4-ecom is
 

@@ -1,6 +1,7 @@
 ---
 title: "mb-4-ecom-concept"
-updated: "2026-11-24"
+updated: "2026-12-08"
+doc-id: "mb-2d42fd98"
 ---
 # Mybizz Shop — Concept
 
@@ -33,7 +34,7 @@ Mybizz Shop is built from two parts:
 
 - A business that sells online pays for a shop platform, then for a stack of add-on apps: email marketing, reviews, customer service inbox, accounting, legal policies, tax calculation, label printing and business email. The add-ons often cost more than the shop platform.
 - The add-ons do not share one customer record, so the business has no single view of a customer.
-- Shop platforms add a surcharge on every sale when the business uses Stripe or PayPal instead of the platform's own payment service.
+- Shop platforms add a surcharge on every sale when the business uses Stripe instead of the platform's own payment service.
 - Business customers who buy on account (30-day terms, credit limits) are poorly served by consumer shop platforms.
 - The business does not own the business's data: leaving the platform means losing history.
 
@@ -56,7 +57,7 @@ Mybizz Shop is built from two parts:
 | Client | The business that subscribes to Mybizz Shop and runs a shop |
 | Team member | A person who works for the client and signs in to the client's application |
 | Customer | A person or a business that buys from the client's shop; a private customer buys as a private person, a business customer buys for a business |
-| Provider | An outside service the client connects with the client's own account: Stripe, PayPal, Stripe Tax, Sendcloud, Shippo, Cloudflare |
+| Provider | An outside service the client connects with the client's own account: Stripe, Stripe Tax, Sendcloud, Shippo, Cloudflare |
 
 ---
 
@@ -133,13 +134,13 @@ The common part is defined by the project template when Mybizz CS is finished. T
 
 | Competitor | Shop plan | What the client adds on top |
 |---|---|---|
-| Shopify | Basic £19, Grow £49, Advanced £259 a month; monthly billing £25, £65 and £344 | Apps (email marketing, reviews, customer service, accounting, legal policies), business email, and a 2% (Basic) to 0.6% (Advanced) surcharge on every sale paid through Stripe or PayPal |
+| Shopify | Basic £19, Grow £49, Advanced £259 a month; monthly billing £25, £65 and £344 | Apps (email marketing, reviews, customer service, accounting, legal policies), business email, and a 2% (Basic) to 0.6% (Advanced) surcharge on every sale paid through Stripe |
 | Wix | Core £16, Business £25, Business Elite £119 a month | Business email, accounting, CRM depth, apps |
 | Squarespace | Core £17, Plus £29, Advanced £79 a month | Business email, accounting, CRM, email marketing at scale |
 
 UK shop owners on Shopify commonly spend a further £50 to £500 a month on apps, themes, domain and business email, beyond the plan itself.
 
-**The comparison Mybizz Shop sells on:** a small UK shop on Shopify Grow (£49 to £65 a month) with an email marketing app, a reviews app, a customer service inbox, accounting software and business email for a small team pays roughly £150 to £250 a month, plus a 1% surcharge on every Stripe or PayPal sale. Mybizz Shop is £119 a month with all of that included and no surcharge.
+**The comparison Mybizz Shop sells on:** a small UK shop on Shopify Grow (£49 to £65 a month) with an email marketing app, a reviews app, a customer service inbox, accounting software and business email for a small team pays roughly £150 to £250 a month, plus a 1% surcharge on every Stripe sale. Mybizz Shop is £119 a month with all of that included and no surcharge.
 
 **Mybizz Shop does not compete** with the £5 to £25 entry plans. A business at that level is not the client.
 
@@ -150,7 +151,7 @@ UK shop owners on Shopify commonly spend a further £50 to £500 a month on apps
 - Unlimited team members and a team inbox on the client's own domain.
 - The client's own data in the client's own storage, kept on leaving.
 - AI assists and voice across the business.
-- No transaction surcharge for using Stripe or PayPal.
+- No transaction surcharge for using Stripe.
 - Selling in the customer's own currency, product feeds to Google, Facebook, Instagram and TikTok, and gift cards, all included.
 
 ---

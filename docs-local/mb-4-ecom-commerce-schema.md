@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-commerce-schema"
-updated: "2026-11-30"
+updated: "2026-12-08"
 doc-id: "mb-2e51c452"
 ---
 # Mybizz Shop — Commerce Schema
@@ -11,7 +11,7 @@ Every table and column of the shop: the trade part of `mb-4-ecom`. Name, type an
 
 **Features:** feature numbers (F-S01 to F-S16) are those of `mb-4-ecom-commerce-feature-list.md`. The step-by-step states of carts, orders, payments, shipments, returns, discounts and stock are in `mb-4-ecom-commerce-lifecycles.md`.
 
-**Total tables:** 41
+**Total tables:** 39
 **Platform:** Anvil Data Tables. Every table has `client: none` and `server: full`: the browser never reads a table directly; server functions return rows and results.
 
 ---
@@ -26,7 +26,7 @@ Every document of the shop names the parties by these terms only.
 | Client | The business that subscribes to Mybizz and runs the shop |
 | Team member | A person who works for the client and signs in to the client's application; the Owner and the Managers are team members |
 | Customer | A person or a business that buys from the client's shop. A private customer buys as a private person (a consumer, in law); a business customer buys for a business |
-| Provider | An outside service the client connects with the client's own account: the payment providers Stripe and PayPal, the tax provider Stripe Tax, and the courier providers Sendcloud and Shippo |
+| Provider | An outside service the client connects with the client's own account: the payment provider Stripe, the tax provider Stripe Tax, and the courier providers Sendcloud and Shippo |
 
 ---
 
@@ -34,11 +34,11 @@ Every document of the shop names the parties by these terms only.
 
 - **The common rules apply.** One instance per client, UTC datetimes, money in whole cents of the currency named on the record, credentials only in the Vault, and the naming and standard columns of [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md).
 - **One direction.** A shop table may link to a common table. No common table links to a shop table. Where a shop record needs a common record (a payment, an invoice, a contact), the shop table holds the link.
-- **Currencies.** The rule of System Currency and Local Currencies: one system currency, set at onboarding, for books, reports and tax returns; the client prices every product in the system currency; the client sells in the system currency or, market by market on the Settings page, in a customer's local currency; for a local currency the client sets the local price, the shop shows that price and Stripe or PayPal charges that price; each sale is recorded at the system-currency amount Stripe or PayPal pays in; refunds are paid in the currency the customer paid in. The local currencies are the common table `local_currencies`; a customer's country decides the customer's currency, and a country with no local currency pays in the system currency.
-- **Prices in a local currency.** A variant's local price is the price typed in `variant_local_prices`, or else the system price at the local currency's `rate`, rounded by the local currency's `rounding`. Delivery charges, fixed-amount discounts and minimum order amounts are set in the system currency and shown in a local currency the same way. Sale prices in a local currency come from a price list in that currency.
-- **The books.** Carts, orders, refunds and gift cards carry the customer's `currency`, and the amounts of those records are in that currency. Each order's `system_amount` is the sum of the `system_amount` of the order's payments less refunds, as Stripe or PayPal report the payments through the common `payments` table. Accounts, reports, performance figures and credit limits use the system currency only.
+- **Currencies.** One system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every product once, in the system currency; the storefront shows and charges the system currency, one nominated currency for all regions, or region-by-region currency; refunds are paid in the currency the customer paid in.
+- **Display prices.** Product prices, delivery charges, fixed-amount discounts and minimum order amounts are set in the system currency and converted for display at the official rate, with the client's rounding and margin.
+- **The books.** Carts, orders, refunds and gift cards carry the customer's `currency`, and the amounts of those records are in that currency. Each order's `system_amount` is the sum of the `system_amount` of the order's payments less refunds, as Stripe reports the payments through the common `payments` table. Accounts, reports, performance figures and credit limits use the system currency only.
 - **Snapshots.** An order line stores the product title, variant title, SKU, unit price and tax rate as these were when the order was placed. Later changes to the product never change a placed order.
-- **Never deleted.** Rows of `orders`, `order_items`, `shipments`, `returns`, `stock_movements` and `discount_redemptions` are never deleted; the row's status changes. A product, variant or discount that has been sold or used is archived, never deleted.
+- **Never deleted.** Rows of `shop_orders`, `order_items`, `shipments`, `returns`, `stock_movements` and `discount_redemptions` are never deleted; the row's status changes. A product, variant or discount that has been sold or used is archived, never deleted.
 - **Stock changes in transactions.** Every change to `stock_levels` runs inside one Anvil Data Tables transaction together with the `stock_movements` or `stock_reservations` row that explains the change, so stock can never be sold twice.
 - **Customers are contacts.** A shop customer is one row of the common `contacts` table ([[[default:adr-global/adr-single-contacts-table|Single Contacts Table]]](C:/dev/project-library-global/adr-global/adr-single-contacts-table.md)), created or matched by email at checkout.
 
@@ -52,7 +52,8 @@ As in the common schema: `string`, `number`, `bool`, `date`, `datetime`, `media`
 |---|---|
 | `contacts` | The customer of a cart, order, return or review |
 | `users` | The team member who acted (created an order, packed a shipment, received a return) |
-| `payments` | Every payment and refund of an order, held by the common payments feature |
+| `payments` | Every payment, refund and chargeback of an order, held by the common payments feature |
+| `credit_notes` | Corrections to an order's invoices |
 | `invoice` | The paid invoice (receipt) issued for every order, so accounts and tax reports include shop sales |
 | `files` | Product images and digital product files, held in the client's R2 bucket |
 | `segments` | A CRM segment that a price list or a discount is limited to |
@@ -67,12 +68,12 @@ As in the common schema: `string`, `number`, `bool`, `date`, `datetime`, `media`
 | Group | Tables | Count |
 |---|---|---|
 | Shop settings | `shop_settings`, `shop_counters`, `courier_connections`, `product_feeds` | 4 |
-| Catalogue | `products`, `product_options`, `product_option_values`, `product_variants`, `variant_local_prices`, `product_images`, `product_categories`, `product_collections` | 8 |
+| Catalogue | `products`, `product_options`, `product_option_values`, `product_variants`, `product_images`, `product_categories`, `product_collections` | 7 |
 | Pricing | `price_lists`, `price_list_prices` | 2 |
 | Stock | `stock_locations`, `stock_levels`, `stock_reservations`, `stock_movements` | 4 |
-| Zones, tax and delivery | `sales_zones`, `consumer_rule_sets`, `zone_tax_rates`, `shipping_options` | 4 |
+| Zones, tax and delivery | `sales_zones`, `consumer_rule_sets`, `shipping_options` | 3 |
 | Cart | `carts`, `cart_items` | 2 |
-| Orders | `orders`, `order_items`, `order_disputes` | 3 |
+| Orders | `shop_orders`, `order_items`, `order_disputes` | 3 |
 | Shipments | `shipments`, `shipment_items` | 2 |
 | Returns | `returns`, `return_items` | 2 |
 | Discounts | `discounts`, `discount_redemptions` | 2 |
@@ -80,7 +81,7 @@ As in the common schema: `string`, `number`, `bool`, `date`, `datetime`, `media`
 | Gift cards | `gift_cards`, `gift_card_transactions` | 2 |
 | Reviews and performance | `product_reviews`, `product_performance` | 2 |
 | Shop policies | `returns_policy`, `delivery_policy` | 2 |
-| **Total** | | **41** |
+| **Total** | | **39** |
 
 ---
 
@@ -94,11 +95,7 @@ One row: how the client's shop works (F-S01, F-S03, F-S04, F-S05, F-S08, F-S09, 
 | `shop_open` | bool | When False, the storefront shows the catalogue but checkout is closed |
 | `sells_to` | string | `consumers` / `businesses` / `both` |
 | `governing_law_country` | string | ISO 3166-1 alpha-2; the law of the Terms; set to `business_profile.country` at onboarding |
-| `tax_engine` | string | `manual` (the shop's own zone rates) / `stripe_tax` (rates worked out by Stripe Tax) |
-| `tax_responsibility_accepted_at` | datetime | When a team member last accepted the tax responsibility dialog for the `manual` tax method |
-| `tax_responsibility_accepted_by` | link → users | The team member who accepted |
 | `credit_accounts_enabled` | bool | True: customers may apply for a credit account and pay on invoice |
-| `prices_include_tax` | bool | True: catalogue prices include tax (usual for consumer shops in the UK and EU). False: tax is added at checkout |
 | `guest_checkout` | bool | True: customers may buy without creating an account |
 | `default_stock_location_id` | link → stock_locations | Where stock is taken from when a variant has stock in several locations and no other rule applies |
 | `low_stock_threshold` | number | Default threshold for the low-stock alert; a variant may set a threshold of the variant's own |
@@ -176,7 +173,7 @@ What the shop sells (F-S01). A product has one or more variants; the variant is 
 | `collection_id` | link → product_collections | Optional |
 | `tags` | simpleObject | List of tags, used for search and discount rules |
 | `thumbnail_id` | link → product_images | The image shown in listings |
-| `tax_class` | string | `standard` / `reduced` / `zero` / `exempt`; default `standard` |
+| `tax_code` | string | The Stripe tax code of the product; required |
 | `discountable` | bool | False: no discount applies to this product |
 | `seo_title` | string | |
 | `seo_description` | string | |
@@ -219,7 +216,7 @@ One buyable version of a product: one value for each of the product's options (F
 | `option_value_ids` | links → product_option_values | One value per option of the product |
 | `sku` | string | Unique when set |
 | `barcode` | string | EAN, UPC or other; unique when set |
-| `price` | number | The base price, in cents of the system currency; tax included or not as `shop_settings.prices_include_tax` sets |
+| `price` | number | The base price, in cents of the system currency; excluding tax; the storefront display follows the statutory tax display rule |
 | `compare_at_price` | number | Optional; shown struck through when higher than the price |
 | `manage_stock` | bool | True: stock is counted. False: always available (made to order, services, digital) |
 | `allow_backorder` | bool | True: may be sold when no stock is available |
@@ -236,18 +233,6 @@ One buyable version of a product: one value for each of the product's options (F
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
-
-### 2.4a `variant_local_prices`
-A local price the client types for one variant in one local currency (F-S12). Where no row exists, the local price is the system price at the local currency's `rate`, rounded.
-
-| Column | Type | Notes |
-|---|---|---|
-| `variant_id` | link → product_variants | |
-| `currency` | string | A `local_currencies.currency` |
-| `price` | number | In cents of `currency` |
-| `compare_at_price` | number | Optional, in cents of `currency` |
-| `created_at` | datetime | |
-| `updated_at` | datetime | |
 
 ### 2.5 `product_images`
 Images of a product (F-S01).
@@ -307,7 +292,6 @@ A set of prices that replaces variant base prices: a timed sale, or prices for o
 | `status` | string | `draft` / `active` / `ended` |
 | `starts_at` | datetime | Empty: from activation |
 | `ends_at` | datetime | Empty: until ended |
-| `currency` | string | ISO 4217: the system currency or a local currency; the price list applies only to customers who pay in this currency |
 | `segment_id` | link → segments | Optional; empty: every customer |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
@@ -320,7 +304,7 @@ One price for one variant in one price list (F-S02).
 |---|---|---|
 | `price_list_id` | link → price_lists | |
 | `variant_id` | link → product_variants | |
-| `price` | number | In cents of the price list's currency |
+| `price` | number | In cents of the system currency |
 | `min_quantity` | number | Optional; the price applies from this quantity in the cart (bulk pricing) |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
@@ -390,7 +374,7 @@ Every change to `on_hand`, with the reason for the change (F-S03). The stock his
 ## 5. Zones, Tax and Delivery
 
 ### 5.1 `sales_zones`
-A group of countries the shop sells to, with the zone's own tax rates and delivery options (F-S08, F-S10, F-S12). Every country the shop sells to belongs to exactly one zone.
+A group of countries the shop sells to, with the zone's own delivery options (F-S08, F-S10, F-S12). Every country the shop sells to belongs to exactly one zone.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -416,19 +400,7 @@ The minimum consumer protections of a group of countries, applied to private cus
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 
-### 5.3 `zone_tax_rates`
-The tax rate for one tax class in one zone, used when `shop_settings.tax_engine` is `manual` (F-S10).
-
-| Column | Type | Notes |
-|---|---|---|
-| `zone_id` | link → sales_zones | |
-| `tax_class` | string | `standard` / `reduced` / `zero` / `exempt` |
-| `rate` | number | Percentage, e.g. `20` |
-| `applies_to_shipping` | bool | True for the class whose rate is charged on delivery (usually `standard`) |
-| `created_at` | datetime | |
-| `updated_at` | datetime | |
-
-### 5.4 `shipping_options`
+### 5.3 `shipping_options`
 A delivery choice offered at checkout in one zone (F-S08).
 
 | Column | Type | Notes |
@@ -436,7 +408,7 @@ A delivery choice offered at checkout in one zone (F-S08).
 | `zone_id` | link → sales_zones | |
 | `name` | string | Shown at checkout, e.g. `Standard delivery (2–4 days)` |
 | `kind` | string | `flat` / `weight_band` / `live_rate` (the courier provider's price for the parcel) / `collection` |
-| `price` | number | In cents of the system currency, shown in a local currency at the local currency's rate; `0` for free; for `live_rate`, an amount added to the courier's price |
+| `price` | number | In cents of the system currency, converted for display; `0` for free; for `live_rate`, an amount added to the courier's price |
 | `free_over_amount` | number | Optional, in the system currency; the option is free when the cart's items total reaches this amount |
 | `min_weight_grams` | number | For `weight_band` |
 | `max_weight_grams` | number | For `weight_band` |
@@ -465,9 +437,9 @@ A shopping cart (F-S04, F-S05). A cart becomes an order when the cart's payment 
 | `status` | string | `active` / `at_payment` / `completed` / `abandoned` / `expired` |
 | `shipping_address` | simpleObject | Keys as `stock_locations.address`, plus `first_name`, `last_name`, `phone` |
 | `billing_address` | simpleObject | As `shipping_address`; empty: same as shipping |
-| `zone_id` | link → sales_zones | Set from the shipping country; decides tax and delivery |
+| `zone_id` | link → sales_zones | Set from the shipping country; decides delivery |
 | `shipping_option_id` | link → shipping_options | |
-| `currency` | string | The customer's currency: the local currency of the customer's country, otherwise the system currency |
+| `currency` | string | The storefront display currency |
 | `discount_codes` | simpleObject | List of codes entered |
 | `gift_card_ids` | links → gift_cards | Gift cards applied to the cart |
 | `items_subtotal` | number | Recomputed on every change; all totals in cents of the cart's currency |
@@ -477,7 +449,7 @@ A shopping cart (F-S04, F-S05). A cart becomes an order when the cart's payment 
 | `total` | number | |
 | `gateway_session_ref` | string | The payment provider's checkout or payment intent id while `at_payment` |
 | `abandoned_email_sent_at` | datetime | |
-| `order_id` | link → orders | Set when the cart is completed |
+| `order_id` | link → shop_orders | Set when the cart is completed |
 | `last_activity_at` | datetime | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
@@ -500,7 +472,7 @@ One line of a cart (F-S04).
 
 ## 7. Orders
 
-### 7.1 `orders`
+### 7.1 `shop_orders`
 A customer's order (F-S07). Placed when the order's payment succeeds, or created by a team member.
 
 | Column | Type | Notes |
@@ -519,7 +491,7 @@ A customer's order (F-S07). Placed when the order's payment succeeds, or created
 | `currency` | string | The customer's currency at placing |
 | `shipping_option_id` | link → shipping_options | |
 | `shipping_name` | string | Snapshot of the option's name |
-| `prices_include_tax` | bool | Snapshot of `shop_settings.prices_include_tax` |
+| `prices_include_tax` | bool | True when the order's prices were shown including tax |
 | `items_subtotal` | number | All amounts in cents of the order's currency, fixed at placing |
 | `discount_total` | number | |
 | `shipping_total` | number | |
@@ -530,13 +502,13 @@ A customer's order (F-S07). Placed when the order's payment succeeds, or created
 | `system_amount` | number | In the system currency: the sum of the `system_amount` of the order's payments less refunds, from the common `payments` table |
 | `pay_on_invoice` | bool | True: paid against the invoice on the customer's credit account |
 | `customer_account_id` | link → customer_accounts | For `pay_on_invoice` |
-| `tax_engine` | string | Snapshot of `shop_settings.tax_engine` |
 | `tax_reference` | string | The Stripe Tax transaction id, when `stripe_tax` |
 | `consumer_rule_set_id` | link → consumer_rule_sets | Snapshot at placing; empty for a business customer |
 | `digital_waiver_accepted_at` | datetime | When the customer waived the cancellation right for digital items |
 | `discount_ids` | links → discounts | |
 | `payment_ids` | links → payments | Every payment and refund of the order |
-| `invoice_id` | link → invoice | The paid invoice issued for the order |
+| `invoice_ids` | links → invoice | The invoices issued for the order |
+| `credit_note_ids` | links → credit_notes | The order's Credit Notes |
 | `customer_note` | string | Note from the customer at checkout |
 | `internal_note` | string | |
 | `created_by` | link → users | For a `team` order |
@@ -553,7 +525,7 @@ One line of an order, with the line's snapshot (F-S07).
 
 | Column | Type | Notes |
 |---|---|---|
-| `order_id` | link → orders | |
+| `order_id` | link → shop_orders | |
 | `variant_id` | link → product_variants | |
 | `product_title` | string | Snapshot |
 | `variant_title` | string | Snapshot |
@@ -562,7 +534,7 @@ One line of an order, with the line's snapshot (F-S07).
 | `quantity` | number | |
 | `unit_price` | number | Snapshot, in cents of the order's currency |
 | `discount_amount` | number | This line's share of discounts |
-| `tax_class` | string | Snapshot |
+| `tax_code` | string | Snapshot |
 | `tax_rate` | number | Snapshot |
 | `tax_amount` | number | |
 | `line_total` | number | |
@@ -578,9 +550,9 @@ A dispute or chargeback opened against an order's payment (F-S14).
 
 | Column | Type | Notes |
 |---|---|---|
-| `order_id` | link → orders | |
+| `order_id` | link → shop_orders | |
 | `payment_id` | link → payments | The disputed payment |
-| `gateway` | string | `stripe` / `paypal` |
+| `gateway` | string | `stripe` |
 | `gateway_dispute_ref` | string | The payment provider's dispute id |
 | `reason` | string | `not_received` / `not_as_described` / `unauthorised` / `duplicate` / `other` |
 | `amount` | number | In cents of the order's currency |
@@ -602,7 +574,7 @@ One parcel sent, or one collection handed over (F-S08). An order may have severa
 
 | Column | Type | Notes |
 |---|---|---|
-| `order_id` | link → orders | |
+| `order_id` | link → shop_orders | |
 | `location_id` | link → stock_locations | Where the parcel left from |
 | `status` | string | `preparing` / `shipped` / `delivered` / `cancelled` |
 | `courier_connection_id` | link → courier_connections | When the label was bought through a courier provider |
@@ -640,7 +612,7 @@ A return of items from one order (F-S09).
 | Column | Type | Notes |
 |---|---|---|
 | `return_number` | string | `RET-{year}-{sequence}` |
-| `order_id` | link → orders | |
+| `order_id` | link → shop_orders | |
 | `contact_id` | link → contacts | |
 | `status` | string | `requested` / `approved` / `received` / `closed` / `rejected` / `cancelled` |
 | `requested_by` | string | `customer` / `team` |
@@ -654,7 +626,7 @@ A return of items from one order (F-S09).
 | `proof_of_posting_at` | datetime | When the customer gave proof of sending the goods back |
 | `refund_due_by` | datetime | For a cancellation: the earlier of received date and proof of posting, plus `refund_deadline_days` |
 | `refund_payment_id` | link → payments | The refund, once made |
-| `replacement_order_id` | link → orders | For `replacement` |
+| `replacement_order_id` | link → shop_orders | For `replacement` |
 | `customer_note` | string | |
 | `internal_note` | string | |
 | `handled_by` | link → users | |
@@ -694,14 +666,14 @@ A discount code or an automatic discount (F-S11).
 | `title` | string | Shown to the customer |
 | `is_automatic` | bool | True: applied without a code when the discount's conditions are met |
 | `type` | string | `percentage` / `fixed_amount` / `free_shipping` / `buy_x_get_y` |
-| `value` | number | Percentage, or amount in cents of the system currency, shown in a local currency at the local currency's rate |
+| `value` | number | Percentage, or amount in cents of the system currency, converted for display |
 | `applies_to` | string | `order` / `products` / `categories` / `collections` |
 | `product_ids` | links → products | For `products` |
 | `category_ids` | links → product_categories | For `categories` |
 | `collection_ids` | links → product_collections | For `collections` |
 | `buy_quantity` | number | For `buy_x_get_y`: units to buy |
 | `get_quantity` | number | For `buy_x_get_y`: units given at the `value` percentage off (100 = free) |
-| `min_order_amount` | number | Optional, in the system currency; the items total needed, at the local currency's rate for a local-currency cart |
+| `min_order_amount` | number | Optional, in the system currency; the items total needed, converted for display |
 | `segment_id` | link → segments | Optional; only customers in this CRM segment |
 | `first_order_only` | bool | Only a customer's first order |
 | `usage_limit` | number | Optional; total uses allowed |
@@ -721,7 +693,7 @@ Each use of a discount by an order (F-S11).
 | Column | Type | Notes |
 |---|---|---|
 | `discount_id` | link → discounts | |
-| `order_id` | link → orders | |
+| `order_id` | link → shop_orders | |
 | `contact_id` | link → contacts | |
 | `amount` | number | In cents of the order's currency |
 | `status` | string | `applied` / `reversed` (the order was cancelled) |
@@ -803,7 +775,7 @@ Every change to a gift card's balance (F-S16).
 | `gift_card_id` | link → gift_cards | |
 | `change` | number | In cents; negative when spent, positive when issued or refunded |
 | `reason` | string | `issued` / `spent` / `refunded` / `adjusted` / `expired` |
-| `order_id` | link → orders | For `spent` and `refunded` |
+| `order_id` | link → shop_orders | For `spent` and `refunded` |
 | `user_id` | link → users | For `adjusted` |
 | `created_at` | datetime | |
 
@@ -841,7 +813,7 @@ Daily sales figures per product, written by a nightly task for the dashboard and
 
 ## 14. Shop Policies
 
-Two Clause Builder documents added by the shop, built, versioned, published and kept exactly as the Clause Builder's standard documents ([[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md)). Both are linked at checkout, beside the acceptance box, and in the Stripe and PayPal checkout settings (F-S14).
+Two Clause Builder documents added by the shop, built, versioned, published and kept exactly as the Clause Builder's standard documents ([[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md)). Both are linked at checkout, beside the acceptance box, and in the Stripe checkout settings (F-S14).
 
 ### 14.1 `returns_policy`
 The shop's Returns Policy: the cancellation period, how a return is started, return delivery costs, the refund deadline and the refund currency.

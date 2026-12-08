@@ -1,6 +1,7 @@
 ---
 title: "mb-4-ecom-commerce-feature-list"
-updated: "2026-11-24"
+updated: "2026-12-08"
+doc-id: "mb-3bf9089c"
 ---
 # Mybizz Shop — Commerce Feature List
 
@@ -22,7 +23,7 @@ Every document of the shop names the parties by these terms only.
 | Client | The business that subscribes to Mybizz and runs the shop |
 | Team member | A person who works for the client and signs in to the client's application; the Owner and the Managers are team members |
 | Customer | A person or a business that buys from the client's shop. A private customer buys as a private person (a consumer, in law); a business customer buys for a business |
-| Provider | An outside service the client connects with the client's own account: the payment providers Stripe and PayPal, the tax provider Stripe Tax, and the courier providers Sendcloud and Shippo |
+| Provider | An outside service the client connects with the client's own account: the payment provider Stripe, the tax provider Stripe Tax, and the courier providers Sendcloud and Shippo |
 
 ---
 
@@ -35,8 +36,8 @@ Every document of the shop names the parties by these terms only.
 ## Buying
 
 - **F-S04 Cart:** a cart that follows a signed-in customer across devices, with prices, discounts, delivery and tax worked out on the server at every change. An abandoned cart with an email address triggers one recovery email, through the common email sequences, with a link that restores the cart.
-- **F-S05 Checkout:** one page: email, delivery address, private or business customer, delivery option with live courier prices, discount code, order summary, acceptance of the Terms, Privacy, Returns and Delivery policies, and payment through the client's own Stripe or PayPal account, or Pay on invoice for a customer with a credit account, with gift cards accepted as part or full payment. Guest checkout can be switched on or off. Card details never touch Mybizz. Every customer becomes, or is matched to, a contact in the CRM.
-- **F-S06 Storefront:** shop home with featured products, category and collection pages with filters (price, option values, tags) and sorting, search, product pages with an image gallery and variant picker, cart and checkout. Verified-purchase product reviews, approved by the client before the reviews show, through the common reviews feature. Prices shown in the customer's currency, with a country selector.
+- **F-S05 Checkout:** one page: email, delivery address, private or business customer, delivery option with live courier prices, discount code, order summary, acceptance of the Terms, Privacy, Returns and Delivery policies, and payment through the client's own Stripe account, or Pay on invoice for a customer with a credit account, with gift cards accepted as part or full payment. Guest checkout can be switched on or off. Card details never touch Mybizz. Every customer becomes, or is matched to, a contact in the CRM.
+- **F-S06 Storefront:** shop home with featured products, category and collection pages with filters (price, option values, tags) and sorting, search, product pages with an image gallery and variant picker, cart and checkout. Verified-purchase product reviews, approved by the client before the reviews show, through the common reviews feature. Prices shown in the storefront display currency, with a country selector for region-by-region mode.
 
 ## After the sale
 
@@ -46,9 +47,9 @@ Every document of the shop names the parties by these terms only.
 
 ## Rules of sale
 
-- **F-S10 Tax:** two ways to work out tax, chosen at onboarding and changeable in Settings: the shop's own rate tables, or Stripe Tax on the client's own Stripe account, which works out the correct rate for every address and records every sale and refund for the client's tax returns, whichever payment provider took the payment. VAT numbers of business customers are accepted, with reverse charge where reverse charge applies. Choosing Stripe Tax shows a link to the Stripe Tax documentation. Choosing the shop's own tables opens a dialog that cannot be closed until the Owner clicks Accept, confirming that Mybizz is not responsible for the client's VAT obligations; the dialog links to the client's legal responsibility acknowledgement. Prices are entered with tax included or excluded, as the client chooses. Each product has a tax class (standard, reduced, zero or exempt); with the shop's own tables, each zone has a rate for each class, including the rate charged on delivery. With tax included, the customer pays the same price in every zone, and the tax inside the price is worked out at the zone's rate. Tax is shown on every order and invoice with the client's tax label and registration number.
+- **F-S10 Tax:** Stripe Tax on the client's own Stripe account works out the correct rate for every address and records every sale and refund for the client's tax returns. Each product has a Stripe tax code. VAT numbers of business customers are accepted, with reverse charge where reverse charge applies. UK and EU private customers see prices including VAT; every other customer sees prices excluding tax, with tax added at checkout. Tax is shown on every order and invoice with the client's tax label and registration number.
 - **F-S11 Discounts:** codes and automatic discounts: a percentage off, a fixed amount off, free delivery, or buy X get Y. A discount can apply to the whole order or to chosen products, categories or collections, with a minimum order value, a CRM segment, first orders only, start and end dates, a total usage limit and a per-customer limit. Team members choose whether a discount combines with others.
-- **F-S12 Zones and currency:** the client groups the countries the shop sells to into zones, each zone with the zone's own tax rates and delivery options. The client prices every product in the system currency, and on the Settings page turns on a local currency for any market, such as US dollars for the USA, with local prices the client types or works out at the client's own rate. Customers in that market see, pay and are refunded in that currency, at exactly the price shown; every other customer pays in the system currency. Each sale enters the client's books at the system-currency amount Stripe or PayPal pays in. An address outside every active zone cannot check out.
+- **F-S12 Zones and currency:** the client groups the countries the shop sells to into zones, each zone with the zone's own delivery options. The client prices every product once, in the system currency. On the Settings page the client chooses what customers see and pay in: the system currency, one nominated currency for all regions, or region-by-region currency. Other currencies are converted daily at the official rate, with the client's rounding and margin. Customers are refunded in the currency paid. Each payment enters the client's books at the system-currency amount actually received. An address outside every active zone cannot check out.
 
 ## Selling further
 
@@ -58,7 +59,7 @@ Every document of the shop names the parties by these terms only.
 ## Business customers and the law
 
 - **F-S13 Credit accounts:** customers apply for a credit account through a standard credit application form: company, registration and VAT numbers, trading address, accounts contact, trade references, and the credit limit and payment terms requested. The client approves or declines, and sets each customer's limit and terms. Approved customers pay on invoice at checkout, within the customer's credit limit; invoices carry the customer's payment terms, overdue reminders go out automatically, and an account with an invoice 30 days overdue is put on hold. Credit accounts are switched on or off by the client.
-- **F-S14 Legal terms and disputes:** at onboarding the client chooses who the shop sells to (private customers, business customers or both), and the Terms are governed by the client's own country's law. Private customers in each zone receive at least the consumer protections of the customer's own country, from rule sets Mybizz supplies for the UK, the EU and other regions; the client may be more generous, never less. The Clause Builder adds a Returns Policy and a Delivery Policy to the client's legal documents, linked at checkout and in the payment providers' checkout settings. Digital items carry the customer's waiver of the cancellation period where the law requires the waiver. Stripe and PayPal disputes arrive automatically, with the evidence deadline, an alert, and an evidence pack built from the order, the accepted policies and the tracking record. The client accepts responsibility for the client's own policies through the common legal acknowledgement at onboarding.
+- **F-S14 Legal terms and disputes:** at onboarding the client chooses who the shop sells to (private customers, business customers or both), and the Terms are governed by the client's own country's law. Private customers in each zone receive at least the consumer protections of the customer's own country, from rule sets Mybizz supplies for the UK, the EU and other regions; the client may be more generous, never less. The Clause Builder adds a Returns Policy and a Delivery Policy to the client's legal documents, linked at checkout and in the payment providers' checkout settings. Digital items carry the customer's waiver of the cancellation period where the law requires the waiver. Stripe disputes arrive automatically, with the evidence deadline, an alert, and an evidence pack built from the order, the accepted policies and the tracking record. The client accepts responsibility for the client's own policies through the common legal acknowledgement at onboarding.
 
 ---
 
@@ -68,7 +69,7 @@ Every document of the shop names the parties by these terms only.
 |---|---|
 | Contacts and CRM | Every customer is a contact; orders count towards lifetime value and total transactions; segments limit price lists and discounts |
 | Email and sequences | Order confirmation, shipping, return and abandoned-cart emails, sent from the client's own domain |
-| Invoicing and payments | Stripe and PayPal, payments and refunds, the invoice issued for every order, payment terms and overdue reminders |
+| Invoicing and payments | Stripe, payments and refunds, Credit Notes, the invoice issued for every order, payment terms and overdue reminders |
 | Reviews | Product reviews, approved by the client |
 | Legal documents and consents | The Clause Builder, the legal acknowledgement at onboarding, and the record of every acceptance at checkout |
 | Customer portal | My Orders, order tracking, downloads and return requests |
