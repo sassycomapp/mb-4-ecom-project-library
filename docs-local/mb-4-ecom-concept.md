@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-concept"
-updated: "2026-12-08"
+updated: "2026-12-10"
 doc-id: "mb-2d42fd98"
 ---
 # Mybizz Shop — Concept
@@ -13,7 +13,7 @@ doc-id: "mb-2d42fd98"
 
 This document is the concept of Mybizz Shop: what the business is, who Mybizz Shop serves, what the product does, the rules Mybizz Shop never breaks, the price and the market position. Every statement in this document is a decision.
 
-The shop features are named and numbered (F-S01 to F-S16) in `mb-4-ecom-commerce-feature-list.md`, specified in `mb-4-ecom-commerce-schema.md` and `mb-4-ecom-commerce-lifecycles.md`, and placed in the architecture by `mb-4-ecom-architecture-report.md`.
+The shop features are named and numbered (F-S01 to F-S16) in `mb-4-ecom-commerce-feature-list.md`, specified in `authoritative-schema.md` (sections 13 to 26) and `mb-4-ecom-commerce-lifecycles.md`, and placed in the architecture by `mb-4-ecom-architecture-report.md`.
 
 ---
 

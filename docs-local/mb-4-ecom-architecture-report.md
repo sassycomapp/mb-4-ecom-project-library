@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-architecture-report"
-updated: "2026-12-08"
+updated: "2026-12-10"
 doc-id: "mb-c54ed60b"
 ---
 # mb-4-ecom — Architecture Report
@@ -9,7 +9,7 @@ doc-id: "mb-c54ed60b"
 
 This report states the architecture decisions and facts that govern `mb-4-ecom`, the e-commerce application of Mybizz. This report is part of the context `mb-4-ecom` brings into PDLF. Everything `mb-4-ecom` shares with other Mybizz applications is governed by [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md); this report states only how those aspects apply to e-commerce and what is particular to e-commerce.
 
-The shop itself is specified in three documents: `mb-4-ecom-commerce-feature-list.md`, `mb-4-ecom-commerce-schema.md` and `mb-4-ecom-commerce-lifecycles.md`.
+The shop itself is specified in three documents: `mb-4-ecom-commerce-feature-list.md`, `authoritative-schema.md` (sections 13 to 26) and `mb-4-ecom-commerce-lifecycles.md`.
 
 ## Parties
 
@@ -58,7 +58,7 @@ The shop's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an open-
 ## 4. Data design
 
 - The schema is designed in App 1, published through App 2 and carried by App 3. No code creates or alters tables.
-- The schema is designed up front for the whole commerce domain (`mb-4-ecom-commerce-schema.md`), with room to grow:
+- The schema is designed up front for the whole commerce domain (`authoritative-schema.md` (sections 13 to 26)), with room to grow:
   - every core table (products, variants, orders and so on) carries a metadata column for client-level attributes, such as extra checkout fields;
   - product choices such as colour or size use option tables: an option table and an option value table, with each variant linked to the option values the variant carries.
 - A later schema change adds only new tables or nullable columns. The change is applied by hand to App 3 and to every client instance from a migration plan written before release ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)).

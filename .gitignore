@@ -33,3 +33,6 @@ _capability_check_*.md
 .opencode/
 .gstack/
 wip/
+
+# Archive folders stay on the PC only
+archive/

@@ -1,11 +1,11 @@
 ---
 title: "mb-4-ecom-commerce-lifecycles"
-updated: "2026-12-08"
+updated: "2026-12-10"
 doc-id: "mb-d483b49a"
 ---
 # Mybizz Shop — Commerce Lifecycles
 
-The states every shop record passes through, what moves the record from one state to the next, and what each state allows. Tables and columns are those of `mb-4-ecom-commerce-schema.md`; feature numbers are those of `mb-4-ecom-commerce-feature-list.md`.
+The states every shop record passes through, what moves the record from one state to the next, and what each state allows. Tables and columns are those of `authoritative-schema.md` (sections 13 to 26); feature numbers are those of `mb-4-ecom-commerce-feature-list.md`.
 
 **Part:** trade.
 
@@ -69,7 +69,7 @@ A product is deleted only when the product has never been in a cart or an order.
 `carts.status`: `active`, `at_payment`, `completed`, `abandoned`, `expired`.
 
 - **Created `active`** when a customer first adds an item. The browser keeps `cart_token`. A signed-in customer's cart also carries `contact_id`, so the cart follows the customer to another device.
-- **Currency.** The cart's currency is the storefront display currency: the system currency, one nominated currency for all regions, or region-by-region currency. In region-by-region mode the country comes from the delivery address, or before an address is given, from the shop's country selector. Prices are the system prices, converted at the official rate with the client's rounding and margin. The customer sees, pays, is invoiced and is refunded in the cart's currency, at exactly the price shown.
+- **Currency.** The cart's currency is the storefront display currency: the system currency, one nominated currency, or the currency of the customer's region. In customer-region mode the country comes from the delivery address, or before an address is given, from the shop's country selector. Prices are the system prices, converted at the official rate with the client's rounding and margin. The customer sees, pays, is invoiced and is refunded in the cart's currency, at exactly the price shown.
 - **Every change** (item added, quantity changed, address, delivery option or discount code changed) recomputes the line prices, discounts, delivery charge, tax and totals on the server, in that order. The browser never sends a price.
 - **Tax.** Stripe Tax works out all tax: the server sends the lines, tax codes, delivery charge and address to the Stripe Tax calculation service once the address is complete. A business customer who gives a valid VAT number is charged tax as Stripe Tax returns it (reverse charge where reverse charge applies). UK and EU private customers see prices including VAT; every other customer sees prices excluding tax, with tax added at checkout. The customer's country is confirmed before payment.
 - **Who is buying.** When `shop_settings.sells_to` is `both`, checkout asks whether the customer is buying as a private person or for a business. A business customer gives a company name and may give a VAT number. When `sells_to` is `consumers` or `businesses`, the question is not asked.

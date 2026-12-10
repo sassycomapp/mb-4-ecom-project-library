@@ -1,11 +1,11 @@
 ---
 title: "mb-4-ecom-commerce-feature-list"
-updated: "2026-12-08"
+updated: "2026-12-10"
 doc-id: "mb-3bf9089c"
 ---
 # Mybizz Shop — Commerce Feature List
 
-Every feature of the shop: the trade part of `mb-4-ecom`, the part that makes a Mybizz application an online shop. Feature numbers F-S01 to F-S16 are used by `mb-4-ecom-commerce-schema.md` and `mb-4-ecom-commerce-lifecycles.md`; the `S` marks a shop feature.
+Every feature of the shop: the trade part of `mb-4-ecom`, the part that makes a Mybizz application an online shop. Feature numbers F-S01 to F-S16 are used by `authoritative-schema.md` (sections 13 to 26) and `mb-4-ecom-commerce-lifecycles.md`; the `S` marks a shop feature.
 
 **Part:** trade. Everything else a client of `mb-4-ecom` receives (website, team and roles, CRM, email, marketing, invoicing and payments, accounts, AI and voice, customer portal, dashboard, data ownership, security, design and support) is the common part of every Mybizz application, carried by the project template.
 
@@ -37,7 +37,7 @@ Every document of the shop names the parties by these terms only.
 
 - **F-S04 Cart:** a cart that follows a signed-in customer across devices, with prices, discounts, delivery and tax worked out on the server at every change. An abandoned cart with an email address triggers one recovery email, through the common email sequences, with a link that restores the cart.
 - **F-S05 Checkout:** one page: email, delivery address, private or business customer, delivery option with live courier prices, discount code, order summary, acceptance of the Terms, Privacy, Returns and Delivery policies, and payment through the client's own Stripe account, or Pay on invoice for a customer with a credit account, with gift cards accepted as part or full payment. Guest checkout can be switched on or off. Card details never touch Mybizz. Every customer becomes, or is matched to, a contact in the CRM.
-- **F-S06 Storefront:** shop home with featured products, category and collection pages with filters (price, option values, tags) and sorting, search, product pages with an image gallery and variant picker, cart and checkout. Verified-purchase product reviews, approved by the client before the reviews show, through the common reviews feature. Prices shown in the storefront display currency, with a country selector for region-by-region mode.
+- **F-S06 Storefront:** shop home with featured products, category and collection pages with filters (price, option values, tags) and sorting, search, product pages with an image gallery and variant picker, cart and checkout. Verified-purchase product reviews, approved by the client before the reviews show, through the common reviews feature. Prices shown in the storefront display currency, with a country selector for customer-region mode.
 
 ## After the sale
 
@@ -49,7 +49,7 @@ Every document of the shop names the parties by these terms only.
 
 - **F-S10 Tax:** Stripe Tax on the client's own Stripe account works out the correct rate for every address and records every sale and refund for the client's tax returns. Each product has a Stripe tax code. VAT numbers of business customers are accepted, with reverse charge where reverse charge applies. UK and EU private customers see prices including VAT; every other customer sees prices excluding tax, with tax added at checkout. Tax is shown on every order and invoice with the client's tax label and registration number.
 - **F-S11 Discounts:** codes and automatic discounts: a percentage off, a fixed amount off, free delivery, or buy X get Y. A discount can apply to the whole order or to chosen products, categories or collections, with a minimum order value, a CRM segment, first orders only, start and end dates, a total usage limit and a per-customer limit. Team members choose whether a discount combines with others.
-- **F-S12 Zones and currency:** the client groups the countries the shop sells to into zones, each zone with the zone's own delivery options. The client prices every product once, in the system currency. On the Settings page the client chooses what customers see and pay in: the system currency, one nominated currency for all regions, or region-by-region currency. Other currencies are converted daily at the official rate, with the client's rounding and margin. Customers are refunded in the currency paid. Each payment enters the client's books at the system-currency amount actually received. An address outside every active zone cannot check out.
+- **F-S12 Zones and currency:** the client groups the countries the shop sells to into zones, each zone with the zone's own delivery options. The client prices every product once, in the system currency. On the Settings page the client chooses what customers see and pay in: the system currency, one nominated currency, or the currency of the customer's region. Other currencies are converted daily at the official rate, with the client's rounding and margin. Customers are refunded in the currency paid. Each payment enters the client's books at the system-currency amount actually received. An address outside every active zone cannot check out.
 
 ## Selling further
 
