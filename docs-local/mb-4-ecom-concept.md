@@ -102,7 +102,7 @@ The common part is defined by the project template when Mybizz CS is finished. T
 
 ## 7. Price and Terms
 
-- **£119 a month, or £1,190 a year** on the annual plan (two months free), charged in the client's own currency at the Mybizz price points.
+- **£119 a month, or £1,190 a year** on the annual plan (two months free).
 - Unlimited team members at no extra cost.
 - Month-to-month, no contract; cancel at any time, effective at the end of the paid month.
 - No Mybizz transaction fee and no add-ons.
