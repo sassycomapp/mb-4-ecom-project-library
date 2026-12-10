@@ -24,7 +24,7 @@ Mybizz Shop is an online shop and a complete back office for businesses that sel
 Mybizz Shop is built from two parts:
 
 - **The common part**, shared by every Mybizz application and carried by the project template: website, blog and landing pages, CRM, email on the client's own domain with a team inbox, marketing sequences, invoicing and payments, built-in accounts, the Clause Builder, reviews, AI assists and voice, the customer portal, the dashboard, backups and data ownership, security, design and support.
-- **The shop part** (the trade part): catalogue, pricing, stock, cart, checkout, orders, delivery with courier providers, returns, tax, discounts, zones and selling currencies, product feeds to Google, Facebook, Instagram and TikTok, gift cards, credit accounts for business customers, and dispute handling.
+- **The shop part** (the trade part): the selling module shared with Mybizz CS (catalogue, stock, orders including counter sales, collection and digital downloads: F-S01, F-S03, F-S07, F-S08), and the features that only a shop has: pricing, cart, checkout, delivery with courier providers, returns, tax, discounts, delivery zones and selling currencies, product feeds to Google, Facebook, Instagram and TikTok, gift cards, credit accounts for business customers, and dispute handling.
 
 **Promise:** one subscription runs the whole shop business: the shop, the customers, the marketing, the email and the books, with nothing extra to buy.
 
