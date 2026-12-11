@@ -2,7 +2,7 @@
 title: "README"
 document: README — project-library [mb4ecom]
 doc-id: "mb-41a7b3cc"
-updated: "2026-12-10"
+updated: "2026-12-11"
 state: Live
 date-created: 2026-07-27T115406+0200
 ---
@@ -15,11 +15,11 @@ The documentation repository of Mybizz Shop, the e-commerce application of Mybiz
 
 | Document | What the document holds |
 |---|---|
-| `docs-local/mb-4-ecom-concept.md` | What Mybizz Shop is, who Mybizz Shop serves, the hard rules, the price (£119 a month, £1,190 a year) and the market position |
+| `docs-local/mb-4-ecom-concept.md` | What Mybizz Shop is, who Mybizz Shop serves, the hard rules, the price (£119 a month, £1,190 a year; Enterprise £299 a month, £2,990 a year) and the market position |
 | `docs-local/mb-4-ecom-architecture-report.md` | The architecture decisions and facts that govern mb-4-ecom |
-| `docs-local/mb-4-ecom-commerce-feature-list.md` | Every feature of the shop part, F-S01 to F-S14 |
-| `docs-local/mb-4-ecom-schema-scope.md` | The tables and columns of the shop part (the schema itself is in `project-library-global/docs-platform/authoritative-schema.md`, sections 13 to 26) |
-| `docs-local/mb-4-ecom-commerce-lifecycles.md` | Every state and transition of carts, orders, payments, shipments, returns, discounts, credit accounts, disputes and the tax method |
+| `docs-local/mb-4-ecom-commerce-feature-list.md` | Every feature of the shop part, in the numbers of the suite feature register |
+| `docs-local/mb-4-ecom-schema-scope.md` | The tables and columns Mybizz Shop applies (the schema itself is in `project-library-global/docs-platform/authoritative-schema.md`, sections 13 to 26) |
+| `docs-local/mb-4-ecom-commerce-lifecycles.md` | Every state and transition of carts, orders, payments, shipments, returns, discounts, disputes and the tax method |
 
 ## Folders
 

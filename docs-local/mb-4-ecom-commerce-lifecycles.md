@@ -1,11 +1,11 @@
 ---
 title: "mb-4-ecom-commerce-lifecycles"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-d483b49a"
 ---
-# Mybizz Shop — Commerce Lifecycles
+# Mybizz-Shop — Commerce Lifecycles
 
-The states every shop record passes through, what moves the record from one state to the next, and what each state allows. Tables and columns are those of `authoritative-schema.md` (sections 13 to 26); feature numbers are those of `mb-4-ecom-commerce-feature-list.md`.
+The states every shop record passes through, what moves the record from one state to the next, and what each state allows. Tables and columns are those of `authoritative-schema.md` (sections 13 to 26); feature numbers are those of the suite feature register, as `mb-4-ecom-commerce-feature-list.md` uses them.
 
 **Part:** trade.
 
@@ -21,7 +21,7 @@ Every document of the shop names the parties by these terms only.
 | Client | The business that subscribes to Mybizz and runs the shop |
 | Team member | A person who works for the client and signs in to the client's application; the Owner and the Managers are team members |
 | Customer | A person or a business that buys from the client's shop. A private customer buys as a private person (a consumer, in law); a business customer buys for a business |
-| Provider | An outside service the client connects with the client's own account: the payment provider Stripe, the tax provider Stripe Tax, and the courier providers Sendcloud and Shippo |
+| Provider | An outside service the client connects with the client's own account: the payment provider Stripe, the tax provider Stripe Tax, and the shipping provider Easyship |
 
 ---
 
@@ -96,7 +96,7 @@ An order has three statuses, each answering one question:
 ### 4.1 Status
 
 - **Created `placed`** when an online cart's payment succeeds, or when gift cards cover the cart's whole total. In the same transaction: the order number is taken from `shop_counters`, the order's currency is recorded, the lines are copied with the lines' snapshots, reservations are committed, discount redemptions are recorded and `used_count` raised, the customer is matched to a contact by email or a new contact is created (source `order`), the paid invoice is issued through the common invoicing feature, and the order confirmation email is queued.
-- **Created `placed` on invoice** when a signed-in customer with an `active` credit account chooses Pay on invoice and the order total, converted to the system currency, plus `customer_accounts.balance_outstanding` is within `credit_limit`. No payment provider payment is opened. In one transaction the order is placed as above, with `payment_status` `unpaid` and `pay_on_invoice` set; the invoice is issued with the account's payment terms and sent; and the account's balance rises. The common invoicing feature sends overdue reminders, and the recorded payment of the invoice moves the order to `paid` and lowers the balance. When the total would pass the limit, Pay on invoice is not offered for that order.
+- **Created `placed` on invoice** when a signed-in business customer whose contact has `pay_on_invoice_allowed` set chooses Pay on invoice (G-32). No payment provider payment is opened. In one transaction the order is placed as above, with `payment_status` `unpaid` and `pay_on_invoice` set, and the invoice is issued with the contact's `payment_terms_days` and sent. The common invoicing feature sends overdue reminders, and the recorded payment of the invoice moves the order to `paid`. Mybizz offers no credit applications, credit accounts or credit limits; whether a customer may pay on invoice terms is the client's decision, per contact.
 - **Created `draft`** when a team member builds an order for a customer (by phone, in person or for a trade customer). A draft holds no stock and can be edited freely.
 - `draft` → `placed`: the team member places the order. Stock is reserved and committed at once. The order is either paid by a payment link sent to the customer, or marked paid by cash or bank transfer through the common payments feature.
 - `placed` → `completed`: every physical line is delivered or collected, and every digital line has been made available. Sets `completed_at`. Returns remain possible within the return window.
@@ -153,9 +153,9 @@ The shop uses the common payments feature and the payment provider Stripe. Every
 `shipments.status`: `preparing`, `shipped`, `delivered`, `cancelled`.
 
 - **Created `preparing`** when a team member chooses which unshipped units of an order go in a parcel, and from which location. A packing slip can be printed.
-- **Buying the label.** When the order's delivery option uses a courier provider (Sendcloud or Shippo), the team member presses Buy label: the server sends the parcel's weight, size, addresses and service to the courier provider, and stores the returned label, tracking number, tracking link and label cost on the shipment. The label prints from the shipment. The courier provider charges the client's own account. When no courier provider is connected, the team member types the carrier and tracking number.
+- **Buying the label.** When Easyship is connected (G-42), the team member presses Buy label: the server sends the parcel's weight, size, addresses and chosen courier service to Easyship, and stores the returned label, tracking number, tracking link and label cost on the shipment. The label prints from the shipment. Easyship charges the client's own Easyship account; a label on the client's own courier account, linked through Easyship, is charged by that courier. When Easyship is not connected, the team member types the carrier and tracking number.
 - `preparing` → `shipped`: the team member enters the carrier and tracking number (or the collection is handed over). In one transaction, `on_hand` falls at the shipment's location, the reservations are released, `stock_movements` rows of reason `shipped` are written, `order_items.shipped_quantity` rises, and the customer receives the shipping email with the tracking link.
-- `shipped` → `delivered`: set when the courier provider's tracking update reports delivery; marked by a team member; or automatically 14 days after shipping when neither has happened.
+- `shipped` → `delivered`: set when Easyship's tracking webhook reports delivery; marked by a team member; or automatically 14 days after shipping when neither has happened.
 - `preparing` → `cancelled`: the parcel is not sent; the parcel's units become unshipped again.
 - `delivered` and `cancelled` are terminal.
 
@@ -171,7 +171,7 @@ The shop uses the common payments feature and the payment provider Stripe. Every
 
 - **Created `requested`** by the customer in the customer portal, for delivered units, within `shop_settings.return_window_days` of delivery, with a reason per line; or by a team member at any time.
 - **Cancellation by a consumer.** A return requested by a consumer within the `min_cancellation_days` of the order's consumer rule set is a cancellation (`is_cancellation` set). A cancellation needs no reason, cannot be rejected, and is approved automatically with resolution `refund`. The refund covers the items and, when `refund_basic_delivery` is set and every item of the order comes back, the standard delivery charge. `refund_due_by` is set as soon as the goods are received or the customer gives proof of posting, whichever is first; the Owner and Managers are alerted two days before `refund_due_by` passes.
-- `requested` → `approved`: a team member approves the return, sets the resolution (`refund` or `replacement`) and, for a refund, the refund amount. The customer is emailed the return address and instructions, and a prepaid return label when `shop_settings.return_shipping_paid_by` is `business` and a courier provider is connected.
+- `requested` → `approved`: a team member approves the return, sets the resolution (`refund` or `replacement`) and, for a refund, the refund amount. The customer is emailed the return address and instructions, and a prepaid return label when `shop_settings.return_shipping_paid_by` is `business` and Easyship is connected.
 - `requested` → `rejected`: a team member declines the return, with a reason emailed to the customer. A cancellation cannot be rejected. Terminal.
 - `approved` → `received`: the items arrive. For each line the team member records the quantity received and the condition of the items. `restock` units raise `on_hand` with a `returned` stock movement; `damaged` units are recorded on the return line only and do not change stock. `order_items.returned_quantity` rises.
 - `received` → `closed`: the resolution is carried out. For `refund`, the refund is made (section 5) and linked in `refund_payment_id`. For `replacement`, a new order is placed for the same items at a price of zero, linked in `replacement_order_id`, and shipped as normal. The customer is emailed.
@@ -212,23 +212,7 @@ The shop uses the common payments feature and the payment provider Stripe. Every
 
 ---
 
-## 10. Credit application and credit account
-
-`credit_applications.status`: `submitted`, `approved`, `declined`, `withdrawn`.
-`customer_accounts.status`: `active`, `on_hold`, `closed`.
-
-- **Offered** on the storefront and in the customer portal when `shop_settings.credit_accounts_enabled` is set. Only a signed-in customer may apply; the application form is the standard credit application form of `credit_applications`.
-- **Created `submitted`.** The Owner and Managers are notified.
-- `submitted` → `approved`: a team member sets the credit limit and payment terms, which may differ from those requested. The customer account is created `active`, and the customer is emailed the terms.
-- `submitted` → `declined`: with a note; the customer is emailed. Terminal.
-- `submitted` → `withdrawn`: by the customer. Terminal.
-- Account `active` → `on_hold`: set by a team member, or automatically when an invoice of the account is 30 days overdue. Pay on invoice is not offered while on hold.
-- `on_hold` → `active`: set by a team member, or automatically when no invoice of the account is overdue.
-- `active` / `on_hold` → `closed`: set by a team member. Terminal. Unpaid invoices stay due.
-
----
-
-## 11. Dispute
+## 10. Dispute
 
 `order_disputes.status`: `open`, `evidence_submitted`, `won`, `lost`, `accepted`.
 
@@ -241,7 +225,7 @@ The shop uses the common payments feature and the payment provider Stripe. Every
 
 ---
 
-## 12. Gift card
+## 11. Gift card
 
 `gift_cards.status`: `active`, `used`, `expired`, `disabled`.
 
@@ -256,7 +240,7 @@ The shop uses the common payments feature and the payment provider Stripe. Every
 
 ---
 
-## 13. Product feed
+## 12. Product feed
 
 - **Built every hour** by a scheduled task, for every enabled feed: one line per published variant of each product with `in_product_feeds` set, with the title, description, link to the product page, image, price and sale price in the target country's currency, availability from stock, brand, condition, barcode, Google product category, and the delivery charge of the zone and the Stripe Tax figure for the target country. The file is stored in the client's R2 bucket through `files`.
 - **Read by the channel.** The client pastes the feed's web address into Google Merchant Center, Meta Commerce Manager or TikTok Catalog Manager once. Each channel then fetches the feed on the channel's own schedule, and `last_read_at` records each fetch.

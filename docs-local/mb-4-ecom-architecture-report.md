@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-architecture-report"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-c54ed60b"
 ---
 # mb-4-ecom — Architecture Report
@@ -18,13 +18,13 @@ The shop itself is specified in three documents: `mb-4-ecom-commerce-feature-lis
 | Mybizz | The business that provides the application to clients |
 | Client | The business that subscribes to Mybizz and runs a shop |
 | Customer | A person or a business that buys from a client's shop |
-| Provider | An outside service the client connects with the client's own account: Stripe, Stripe Tax, Sendcloud, Shippo, Cloudflare |
+| Provider | An outside service the client connects with the client's own account: Stripe, Stripe Tax, Easyship, Cloudflare |
 
 ## 1. What mb-4-ecom is
 
 `mb-4-ecom` is Mybizz Shop, the e-commerce application that Mybizz provides to businesses that sell products. The concept, price and market position are in `mb-4-ecom-concept.md`. Each client receives an online shop and a back office: catalogue, cart, checkout, orders, delivery, returns, customers, discounts and payments. `mb-4-ecom` is built on Anvil.works, in Python, by PDLF.
 
-`mb-4-ecom` shares the architecture and infrastructure of `mb-3-cs` (Mybizz Consulting and Services). The two applications differ in the trade part: `mb-3-cs` centres on scheduling and bookings, `mb-4-ecom` on the shop. Whatever can be common between the two applications is kept common, in both directions ([[[default:adr-global/adr-common-architecture-across-mybizz-applications|Common Architecture Across Mybizz Applications]]](C:/dev/project-library-global/adr-global/adr-common-architecture-across-mybizz-applications.md)).
+`mb-4-ecom` shares the architecture and infrastructure of every Mybizz application (`mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`). The applications differ in the trade part: `mb-4-ecom` centres on the shop. Every feature common to several applications is designed once in `project-library-global` and built the same way in each application, which shares nothing with another at runtime ([[[default:adr-global/adr-common-architecture-across-mybizz-applications|Common Architecture Across Mybizz Applications]]](C:/dev/project-library-global/adr-global/adr-common-architecture-across-mybizz-applications.md)).
 
 ## 2. The reference platform
 
@@ -53,7 +53,7 @@ The shop's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an open-
 - **Where a client instance runs.** Each client instance is a Docker container running the Anvil App Server on a Mybizz Hetzner Cloud application server (`CPX42`: 8 vCPU, 16 GB memory), with the client's own database in Mybizz's Ubicloud managed PostgreSQL service. An application server holds 12 places; a standard container has 1 GiB of memory and takes one place, and App 5 raises a busy container to 2 GiB (two places) automatically. Each client database user holds at most 3 database connections, with a 60-second statement timeout.
 - **Load stays in each client instance.** A client's transactions run in the client's own instance. App 2 is a code dependency and carries no client traffic, so 100 clients running 100 transactions each place 100 transactions on each instance and none on App 2.
 - **Isolation.** One client's traffic, fault or heavy query cannot slow down or expose another client.
-- **Mybizz Shop Enterprise.** A shop that is large all year runs on a Hetzner `CCX33` application server of the client's own (8 dedicated vCPU, 32 GB memory), with an 8 GiB container, the client's database connections sized to the shop, and a private test copy of the shop (catalogue and settings, no customer data) in a second container on the same server. The price, £299 a month, and the reasons for the price are in the concept document, section 7. The client instance is built from the same release image as every other client instance, so App 2 and every release stay the same.
+- **Enterprise.** A shop that is large all year runs on the suite-wide Enterprise hosting plan, a dedicated server of the client's own, as `adr-tiers-model.md` in `project-library-global` sets out. The client instance is built from the same release image as every other client instance, so App 2 and every release stay the same.
 
 ## 4. Data design
 
@@ -62,7 +62,7 @@ The shop's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an open-
   - every core table (products, variants, orders and so on) carries a metadata column for client-level attributes, such as extra checkout fields;
   - product choices such as colour or size use option tables: an option table and an option value table, with each variant linked to the option values the variant carries.
 - A later schema change adds only new tables or nullable columns. The change is applied by hand to App 3 and to every client instance from a migration plan written before release ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)).
-- Lifecycles (cart, order, payment, shipment, return, dispute, credit account) are designed as explicit state machines in `mb-4-ecom-commerce-lifecycles.md`.
+- Lifecycles (cart, order, payment, shipment, return, dispute) are designed as explicit state machines in `mb-4-ecom-commerce-lifecycles.md`.
 
 ## 5. Storage and client exit
 
@@ -73,7 +73,7 @@ The shop's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an open-
 ## 6. Management and health
 
 - Each client instance pushes a heartbeat of the instance's health and resource use (load, errors, order volume, storage) to App 5 on a schedule. App 5 never polls the instances, so App 5 does not slow down as the number of clients grows.
-- App 5 raises a container to 2 GiB when the container's memory use passes 80%, and messages the developer. A client instance that stays near the 2 GiB limit or the database connection limit is a candidate for Mybizz Shop Enterprise.
+- App 5 raises a container to 2 GiB when the container's memory use passes 80%, and messages the developer. A client instance that stays near the 2 GiB limit or the database connection limit is a candidate for Enterprise.
 
 ## 7. Resilience
 
@@ -99,4 +99,4 @@ These are candidate features that use the five-app structure and Python to set `
 
 ## 10. What is particular to mb-4-ecom
 
-Everything in sections 3 to 8 applies the common aspects, except Mybizz Shop Enterprise, which is particular to `mb-4-ecom`. What is particular to `mb-4-ecom` is the shop: the commerce domain mapped to Anvil (section 2), the schema, the lifecycles and the features of the three shop documents, and the product directions (section 9).
+Everything in sections 3 to 8 applies the common aspects. What is particular to `mb-4-ecom` is the shop: the commerce domain mapped to Anvil (section 2), the schema, the lifecycles and the features of the three shop documents, and the product directions (section 9).
