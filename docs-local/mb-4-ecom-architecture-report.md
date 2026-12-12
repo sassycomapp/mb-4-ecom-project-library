@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-architecture-report"
-updated: "2026-12-11"
+updated: "2026-12-12"
 doc-id: "mb-c54ed60b"
 ---
 # mb-4-ecom — Architecture Report
@@ -41,7 +41,7 @@ The shop's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an open-
 | Scheduled jobs | Anvil scheduled tasks |
 | Locking | Anvil Data Tables transactions |
 | File storage | The client's own R2 buckets |
-| Notifications | Anvil email and Brevo |
+| Notifications | Amazon SES; Anvil's system email through SES |
 | Analytics | The application's own metrics tables, reported to App 5 |
 | Admin dashboard | The application's admin forms, in Material 3 |
 
@@ -100,3 +100,25 @@ These are candidate features that use the five-app structure and Python to set `
 ## 10. What is particular to mb-4-ecom
 
 Everything in sections 3 to 8 applies the common aspects. What is particular to `mb-4-ecom` is the shop: the commerce domain mapped to Anvil (section 2), the schema, the lifecycles and the features of the three shop documents, and the product directions (section 9).
+
+## 11. App 3 and `mb-4-ecom-deploy`
+
+The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md). App 3 holds no form, no server module and no data; App 3's repository and `mb-4-ecom-deploy` carry a README stating this rule, and the image build stops if App 3 holds a form or server module. Mybizz-Shop's own contents:
+
+| Item | Mybizz-Shop |
+|---|---|
+| Tables applied | 99, as [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-schema-scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-schema-scope.md) sets out |
+| Startup form | `auth.LoginForm` in `master_template` |
+| Anvil dependencies | `master_template`; through it, `m3` and Anvil Routing |
+| Users service settings | Email and password; two-factor authentication for every account holder, customers with an account included, the Owner on FIDO2 |
+| Python packages | `cryptography` (the Vault), `reportlab` (invoices and quotes) |
+| Container and address | `[client-name]-shop` at the client's own domain |
+
+Scheduled tasks, in addition to those every App 3 holds:
+
+| Task | Schedule (UTC) | Feature |
+|---|---|---|
+| Demo reset: empties every table and reloads the sample data; acts only in a demo instance | Daily at 00:30 | G-14 |
+| Email archive: bodies older than 90 days moved to R2, the row kept as an index | Daily at 03:30 | G-18 |
+| Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | G-32 |
+| Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | G-34 |
