@@ -3,11 +3,11 @@ title: "mb-4-ecom-architecture-reference"
 updated: "2026-12-13"
 doc-id: "mb-c54ed60b"
 ---
-# Mybizz-Shop — Architecture Reference
+# Mybizz-Ecom — Architecture Reference
 
 ## Authority
 
-This document is the build standard for the architecture of Mybizz-Shop (`mb-4-ecom`). Agents build from this document. Where `mb-4-ecom-concept.md` or `mb-4-ecom-architecture-explainer.md` differs from this document on a technical fact, this document is correct. Where this document differs from `mb-4-ecom-concept.md` on intent, the concept is correct and this document is corrected.
+This document is the build standard for the architecture of Mybizz-Ecom (`mb-4-ecom`). Agents build from this document. Where `mb-4-ecom-concept.md` or `mb-4-ecom-architecture-explainer.md` differs from this document on a technical fact, this document is correct. Where this document differs from `mb-4-ecom-concept.md` on intent, the concept is correct and this document is corrected.
 
 This document states the architecture decisions and facts that govern `mb-4-ecom`, the e-commerce application of Mybizz. Everything `mb-4-ecom` shares with the other Mybizz projects is governed by [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md); this document states only how those aspects apply to e-commerce and what is particular to e-commerce.
 
@@ -24,7 +24,7 @@ The shop itself is specified in three documents: `mb-4-ecom-feature-list.md`, `a
 
 ## 1. What mb-4-ecom is
 
-`mb-4-ecom` is Mybizz Shop, the e-commerce application that Mybizz provides to businesses that sell products. The concept, price and market position are in `mb-4-ecom-concept.md`. Each client receives an online shop and a back office: catalogue, cart, checkout, orders, delivery, returns, customers, discounts and payments. `mb-4-ecom` is built on Anvil.works, in Python, by PDLF.
+`mb-4-ecom` is Mybizz-Ecom, the e-commerce application that Mybizz provides to businesses that sell products. The concept, price and market position are in `mb-4-ecom-concept.md`. Each client receives an online shop and a back office: catalogue, cart, checkout, orders, delivery, returns, customers, discounts and payments. `mb-4-ecom` is built on Anvil.works, in Python, by PDLF.
 
 `mb-4-ecom` shares the architecture and infrastructure of every Mybizz application (`mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`). The applications differ in the trade part: `mb-4-ecom` centres on the shop. Every feature common to several applications is designed once in `project-library-global` and built the same way in each application, which shares nothing with another at runtime ([[[default:adr-global/adr-common-architecture-across-mybizz-applications|Common Architecture Across Mybizz Applications]]](C:/dev/project-library-global/adr-global/adr-common-architecture-across-mybizz-applications.md)).
 
@@ -105,9 +105,9 @@ Sections 3 to 8 apply the common aspects. What is particular to `mb-4-ecom` is t
 
 ## 11. App 3 and `mb-4-ecom-deploy`
 
-The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md). App 3 holds no form, no server module and no data; App 3's repository and `mb-4-ecom-deploy` carry a README stating this rule, and the image build stops if App 3 holds a form or server module. Mybizz-Shop's own contents:
+The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md). App 3 holds no form, no server module and no data; App 3's repository and `mb-4-ecom-deploy` carry a README stating this rule, and the image build stops if App 3 holds a form or server module. Mybizz-Ecom's own contents:
 
-| Item | Mybizz-Shop |
+| Item | Mybizz-Ecom |
 |---|---|
 | Tables applied | 99, as [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-schema-scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-schema-scope.md) sets out |
 | Startup form | `auth.LoginForm` in `master_template` |
@@ -124,6 +124,6 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Email archive: bodies older than 90 days moved to R2, the row kept as an index | Daily at 03:30 | G-18 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | G-32 |
 | Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | G-34 |
-| Commerce timed changes (`mb-4-ecom-commerce-lifecycles.md`): stock holds released at expiry, carts marked abandoned with the one recovery email, carts expired after 30 days, gift cards expired | Every 5 minutes | G-39, SHOP-02, SHOP-10 |
+| Commerce timed changes (`mb-4-ecom-commerce-lifecycles.md`): stock holds released at expiry, carts marked abandoned with the one recovery email, carts expired after 30 days, gift cards expired | Every 5 minutes | G-39, ECOM-02, ECOM-10 |
 | Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | G-19 |
 | Automation: runs each due automation rule and task reminder | Every 15 minutes | G-21 |

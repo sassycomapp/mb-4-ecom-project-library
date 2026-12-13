@@ -3,7 +3,7 @@ title: "mb-4-ecom-commerce-lifecycles"
 updated: "2026-12-13"
 doc-id: "mb-d483b49a"
 ---
-# Mybizz-Shop — Commerce Lifecycles
+# Mybizz-Ecom — Commerce Lifecycles
 
 The states every shop record passes through, what moves the record from one state to the next, and what each state allows. Tables and columns are those of `authoritative-schema.md` (sections 13 to 26); feature numbers are those of the suite feature register, as `mb-4-ecom-feature-list.md` uses them.
 

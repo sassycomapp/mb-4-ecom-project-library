@@ -3,9 +3,9 @@ title: "mb-4-ecom-schema-scope"
 updated: "2026-12-13"
 doc-id: "mb-d26e12e6"
 ---
-# Mybizz-Shop — Schema Scope
+# Mybizz-Ecom — Schema Scope
 
-The schema of every Mybizz application is held once, in [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) in `project-library-global`. This document records which of its tables and columns Mybizz-Shop applies. The selection follows the features Mybizz-Shop takes from the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`).
+The schema of every Mybizz application is held once, in [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) in `project-library-global`. This document records which of its tables and columns Mybizz-Ecom applies. The selection follows the features Mybizz-Ecom takes from the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`).
 
 **Tables applied:** 99
 

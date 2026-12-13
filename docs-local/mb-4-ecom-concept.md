@@ -3,7 +3,7 @@ title: "mb-4-ecom-concept"
 updated: "2026-12-13"
 doc-id: "mb-2d42fd98"
 ---
-# Mybizz Shop — Concept
+# Mybizz-Ecom — Concept
 
 **Online shop and back office · mybizz.live**
 
@@ -11,26 +11,26 @@ doc-id: "mb-2d42fd98"
 
 ## Purpose of this document
 
-This document is the concept of Mybizz Shop: what the business is, who Mybizz Shop serves, what the product does, the rules Mybizz Shop never breaks, the price and the market position. Every statement in this document is a decision.
+This document is the concept of Mybizz-Ecom: what the business is, who Mybizz-Ecom serves, what the product does, the rules Mybizz-Ecom never breaks, the price and the market position. Every statement in this document is a decision.
 
 The shop features are named in `mb-4-ecom-feature-list.md` under the numbers of the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`), specified in `authoritative-schema.md` (sections 13 to 26) and `mb-4-ecom-commerce-lifecycles.md`, and placed in the architecture by `mb-4-ecom-architecture-reference.md`.
 
 ---
 
-## 1. What Mybizz Shop Is
+## 1. What Mybizz-Ecom Is
 
-Mybizz Shop is an online shop and a complete back office for businesses that sell goods, sold as a subscription. Mybizz Shop is one of the four Mybizz applications (Mybizz-FDA, Mybizz-Subs, Mybizz-CS and Mybizz-Shop), with the slug `mb-4-ecom`. Each application is separate and shares nothing with another at runtime; features common to several applications are designed once.
+Mybizz-Ecom is an online shop and a complete back office for businesses that sell goods, sold as a subscription. Mybizz-Ecom is one of the four Mybizz applications (Mybizz-FDA, Mybizz-Subs, Mybizz-CS and Mybizz-Ecom), with the slug `mb-4-ecom`. Each application is separate and shares nothing with another at runtime; features common to several applications are designed once.
 
-Mybizz Shop is built from two parts:
+Mybizz-Ecom is built from two parts:
 
 - **The common part**, designed once in `project-library-global` for every Mybizz application (features `G-nn` of the suite feature register): website, blog and landing pages, CRM, email on the client's own domain with a team inbox, marketing sequences, invoicing and payments with invoice terms, built-in accounts, the Clause Builder, reviews, AI assists and voice, the customer portal, the dashboard, backups and data ownership, security with two-factor authentication, design and support.
-- **The shop part** (the trade part): the selling module shared with Mybizz-Subs and Mybizz-CS (catalogue, stock, orders including counter sales, collection and digital downloads: G-38 to G-41), shipping by Easyship shared with Mybizz-Subs (G-42), and the features that only a shop has (SHOP-01 to SHOP-12): pricing, cart, checkout, storefront, returns, discounts, delivery zones, product feeds to Google, Facebook, Instagram and TikTok, gift cards, the Returns and Delivery policies, and website layouts for shops.
+- **The shop part** (the trade part): the selling module shared with Mybizz-Subs and Mybizz-CS (catalogue, stock, orders including counter sales, collection and digital downloads: G-38 to G-41), shipping by Easyship shared with Mybizz-Subs (G-42), and the features that only a shop has (ECOM-01 to ECOM-12): pricing, cart, checkout, storefront, returns, discounts, delivery zones, product feeds to Google, Facebook, Instagram and TikTok, gift cards, the Returns and Delivery policies, and website layouts for shops.
 
 **Promise:** one subscription runs the whole shop business: the shop, the customers, the marketing, the email and the books, with nothing extra to buy.
 
 ---
 
-## 2. The Problem Mybizz Shop Solves
+## 2. The Problem Mybizz-Ecom Solves
 
 - A business that sells online pays for a shop platform, then for a stack of add-on apps: email marketing, reviews, customer service inbox, accounting, legal policies, tax calculation, label printing and business email. The add-ons often cost more than the shop platform.
 - The add-ons do not share one customer record, so the business has no single view of a customer.
@@ -40,11 +40,11 @@ Mybizz Shop is built from two parts:
 
 ---
 
-## 3. Who Mybizz Shop Serves
+## 3. Who Mybizz-Ecom Serves
 
 - **Any business that sells goods online,** physical or digital, of any kind except property, in the UK, Europe, the USA and Canada.
 - **Sales model:** to private customers (B2C), to business customers (B2B), or both.
-- **Size:** from a business taking the business's first orders to an established business with a large catalogue and a full team. A client whose shop outgrows a standard client instance moves to Mybizz Shop Enterprise (section 7).
+- **Size:** from a business taking the business's first orders to an established business with a large catalogue and a full team. A client whose shop outgrows a standard client instance moves to Mybizz-Ecom Enterprise (section 7).
 - **Typical client:** a business that sells on a shop platform with a stack of paid apps, and wants one system the whole team runs.
 
 ---
@@ -53,8 +53,8 @@ Mybizz Shop is built from two parts:
 
 | Party | Who |
 |---|---|
-| Mybizz | The business that provides Mybizz Shop to clients |
-| Client | The business that subscribes to Mybizz Shop and runs a shop |
+| Mybizz | The business that provides Mybizz-Ecom to clients |
+| Client | The business that subscribes to Mybizz-Ecom and runs a shop |
 | Team member | A person who works for the client and signs in to the client's application |
 | Customer | A person or a business that buys from the client's shop; a private customer buys as a private person, a business customer buys for a business |
 | Provider | An outside service the client connects with the client's own account: Stripe, Stripe Tax, Easyship, Cloudflare |
@@ -88,17 +88,17 @@ The product is the common part of every Mybizz application plus the shop part. T
 | G-34 | System and display currencies |
 | G-36 | Stripe disputes |
 | G-37 | Consumer protection rule sets |
-| SHOP-01 | Pricing and price lists |
-| SHOP-02 | Cart |
-| SHOP-03 | Checkout |
-| SHOP-04 | Storefront |
-| SHOP-06 | Returns and refunds |
-| SHOP-07 | Discounts |
-| SHOP-08 | Delivery zones |
-| SHOP-09 | Product feeds |
-| SHOP-10 | Gift cards |
-| SHOP-11 | Returns Policy and Delivery Policy |
-| SHOP-12 | Website layouts for shops |
+| ECOM-01 | Pricing and price lists |
+| ECOM-02 | Cart |
+| ECOM-03 | Checkout |
+| ECOM-04 | Storefront |
+| ECOM-06 | Returns and refunds |
+| ECOM-07 | Discounts |
+| ECOM-08 | Delivery zones |
+| ECOM-09 | Product feeds |
+| ECOM-10 | Gift cards |
+| ECOM-11 | Returns Policy and Delivery Policy |
+| ECOM-12 | Website layouts for shops |
 
 The common part is defined in `project-library-global` (the suite feature register and `mybizz-suite-design.md`). The features of the common part that the shop uses are listed in `mb-4-ecom-feature-list.md`, section "What the shop uses from the common part".
 
@@ -119,7 +119,7 @@ The common part is defined in `project-library-global` (the suite feature regist
 
 ## 8. Market Position
 
-**Position:** the all-in-one shop for small businesses that are paying for a shop platform plus a stack of apps. Mybizz Shop is priced above entry-level shop builders and below the real monthly cost of a shop platform with the apps a working shop needs.
+**Position:** the all-in-one shop for small businesses that are paying for a shop platform plus a stack of apps. Mybizz-Ecom is priced above entry-level shop builders and below the real monthly cost of a shop platform with the apps a working shop needs.
 
 **The market at 2026-11 (UK prices, annual billing):**
 
@@ -131,11 +131,11 @@ The common part is defined in `project-library-global` (the suite feature regist
 
 UK shop owners on Shopify commonly spend a further £50 to £500 a month on apps, themes, domain and business email, beyond the plan itself.
 
-**The comparison Mybizz Shop sells on:** a small UK shop on Shopify Grow (£49 to £65 a month) with an email marketing app, a reviews app, a customer service inbox, accounting software and business email for a small team pays roughly £150 to £250 a month, plus a 1% surcharge on every Stripe sale. Mybizz Shop is £119 a month with all of that included and no surcharge.
+**The comparison Mybizz-Ecom sells on:** a small UK shop on Shopify Grow (£49 to £65 a month) with an email marketing app, a reviews app, a customer service inbox, accounting software and business email for a small team pays roughly £150 to £250 a month, plus a 1% surcharge on every Stripe sale. Mybizz-Ecom is £119 a month with all of that included and no surcharge.
 
-**Mybizz Shop does not compete** with the £5 to £25 entry plans. A business at that level is not the client.
+**Mybizz-Ecom does not compete** with the £5 to £25 entry plans. A business at that level is not the client.
 
-**What sets Mybizz Shop apart:**
+**What sets Mybizz-Ecom apart:**
 
 - Everything in one system, with one customer record across shop, email, marketing, invoices and accounts.
 - Pay on invoice terms for the business customers the client chooses.
@@ -147,7 +147,7 @@ UK shop owners on Shopify commonly spend a further £50 to £500 a month on apps
 
 ---
 
-## 9. What Mybizz Shop Is Not
+## 9. What Mybizz-Ecom Is Not
 
 - Not a marketplace: each client runs the client's own shop on the client's own domain.
 - Not a merchant of record: the client is the seller, collects the client's own payments and accounts for the client's own tax.
@@ -162,7 +162,7 @@ UK shop owners on Shopify commonly spend a further £50 to £500 a month on apps
 
 ---
 
-## 11. How Mybizz Shop Is Built
+## 11. How Mybizz-Ecom Is Built
 
 1. Every Mybizz application is scoped, and the one authoritative schema is final, before the Mybizz-CS build resumes.
 2. The build order and method are set in `project-library-global/project-suite-scope/mybizz-suite-design.md`, section 3.
@@ -180,12 +180,12 @@ UK shop owners on Shopify commonly spend a further £50 to £500 a month on apps
 
 ---
 
-## 13. Risks and How Mybizz Shop Answers Them
+## 13. Risks and How Mybizz-Ecom Answers Them
 
 | Risk | Answer |
 |---|---|
-| Shopify's brand and app choice draw the market | Mybizz Shop sells on total monthly cost and one system, not on the shop alone; the comparison in section 8 is the core sales message |
-| A client's sales spike slows the client's shop | Each client runs in a separate container; App 5 raises a busy container's memory automatically, and a shop that outgrows a standard client instance moves to Mybizz Shop Enterprise on a dedicated server |
+| Shopify's brand and app choice draw the market | Mybizz-Ecom sells on total monthly cost and one system, not on the shop alone; the comparison in section 8 is the core sales message |
+| A client's sales spike slows the client's shop | Each client runs in a separate container; App 5 raises a busy container's memory automatically, and a shop that outgrows a standard client instance moves to Mybizz-Ecom Enterprise on a dedicated server |
 | Tax and consumer law vary by country | Stripe Tax Basic for automatic rates, consumer rule sets per zone, and the client's acceptance of the client's own legal and tax responsibility |
 | Providers change terms or prices | The client's own provider accounts carry the providers' terms. Stripe is the one payment provider of every Mybizz application. Easyship reaches many couriers, and the client's own courier can be linked through Easyship or entered by hand, so no single courier is essential |
 | Disputes and chargebacks | Disputes arrive automatically with deadlines, alerts and an evidence pack built from the order, the accepted policies and the tracking record |

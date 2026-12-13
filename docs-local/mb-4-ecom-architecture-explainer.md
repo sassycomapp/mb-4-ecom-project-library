@@ -3,17 +3,17 @@ title: "mb-4-ecom-architecture-explainer"
 updated: "2026-12-13"
 doc-id: "mb-8d1d6cd2"
 ---
-# Mybizz-Shop — Architecture Explainer
+# Mybizz-Ecom — Architecture Explainer
 
-This document explains, in plain language, how Mybizz-Shop is built and why it is built that way. It is written for the developer. The build does not depend on it: the build standard is `mb-4-ecom-architecture-reference.md`.
+This document explains, in plain language, how Mybizz-Ecom is built and why it is built that way. It is written for the developer. The build does not depend on it: the build standard is `mb-4-ecom-architecture-reference.md`.
 
 ---
 
 ## 1. The Big Picture
 
-Mybizz-Shop is the Mybizz project for businesses that sell products. Each client receives an online shop and a back office: catalogue, cart, checkout, orders, delivery, returns, customers, discounts and payments. Like every Mybizz project, it is made of five apps: App 1, where the shop is developed; App 2, `master_template`, which holds all the shop's code; App 3, the client app every client instance runs; App 4, each client's own instance; and App 5, the management app `mb-5-mgmt`, shared by every project.
+Mybizz-Ecom is the Mybizz project for businesses that sell products. Each client receives an online shop and a back office: catalogue, cart, checkout, orders, delivery, returns, customers, discounts and payments. Like every Mybizz project, it is made of five apps: App 1, where the shop is developed; App 2, `master_template`, which holds all the shop's code; App 3, the client app every client instance runs; App 4, each client's own instance; and App 5, the management app `mb-5-mgmt`, shared by every project.
 
-Everything Mybizz-Shop shares with the other projects (website, team and roles, CRM, email, invoicing and payments, accounts, AI, security, design and support) is designed once in `project-library-global`. What is Mybizz-Shop's own is the shop: the catalogue, cart, checkout, delivery, returns, discounts, gift cards and product feeds.
+Everything Mybizz-Ecom shares with the other projects (website, team and roles, CRM, email, invoicing and payments, accounts, AI, security, design and support) is designed once in `project-library-global`. What is Mybizz-Ecom's own is the shop: the catalogue, cart, checkout, delivery, returns, discounts, gift cards and product feeds.
 
 ## 2. Where the Design Comes From
 
