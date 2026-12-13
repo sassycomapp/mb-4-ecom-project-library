@@ -1,15 +1,17 @@
 ---
-title: "mb-4-ecom-architecture-report"
-updated: "2026-12-12"
+title: "mb-4-ecom-architecture-reference"
+updated: "2026-12-13"
 doc-id: "mb-c54ed60b"
 ---
-# mb-4-ecom — Architecture Report
+# Mybizz-Shop — Architecture Reference
 
-## What this document is
+## Authority
 
-This report states the architecture decisions and facts that govern `mb-4-ecom`, the e-commerce application of Mybizz. This report is part of the context `mb-4-ecom` brings into PDLF. Everything `mb-4-ecom` shares with other Mybizz applications is governed by [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md); this report states only how those aspects apply to e-commerce and what is particular to e-commerce.
+This document is the build standard for the architecture of Mybizz-Shop (`mb-4-ecom`). Agents build from this document. Where `mb-4-ecom-concept.md` or `mb-4-ecom-architecture-explainer.md` differs from this document on a technical fact, this document is correct. Where this document differs from `mb-4-ecom-concept.md` on intent, the concept is correct and this document is corrected.
 
-The shop itself is specified in three documents: `mb-4-ecom-commerce-feature-list.md`, `authoritative-schema.md` (sections 13 to 26) and `mb-4-ecom-commerce-lifecycles.md`.
+This document states the architecture decisions and facts that govern `mb-4-ecom`, the e-commerce application of Mybizz. Everything `mb-4-ecom` shares with the other Mybizz projects is governed by [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md); this document states only how those aspects apply to e-commerce and what is particular to e-commerce.
+
+The shop itself is specified in three documents: `mb-4-ecom-feature-list.md`, `authoritative-schema.md` (sections 13 to 26) and `mb-4-ecom-commerce-lifecycles.md`.
 
 ## Parties
 
@@ -61,7 +63,7 @@ The shop's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an open-
 - The schema is designed up front for the whole commerce domain (`authoritative-schema.md` (sections 13 to 26)), with room to grow:
   - every core table (products, variants, orders and so on) carries a metadata column for client-level attributes, such as extra checkout fields;
   - product choices such as colour or size use option tables: an option table and an option value table, with each variant linked to the option values the variant carries.
-- A later schema change adds only new tables or nullable columns. The change is applied by hand to App 3 and to every client instance from a migration plan written before release ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)).
+- A later schema change adds only new tables or nullable columns. The change reaches App 3 at release and every client instance through the release image, whose build stops on any table or column removed, renamed or retyped ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)).
 - Lifecycles (cart, order, payment, shipment, return, dispute) are designed as explicit state machines in `mb-4-ecom-commerce-lifecycles.md`.
 
 ## 5. Storage and client exit
@@ -80,7 +82,7 @@ The shop's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an open-
 - **Webhooks** from providers (payments, shipping, tax, disputes) return 200 at once, are processed in a background task, and are idempotent by event id, so a provider's retry never charges or ships an order twice.
 - **Outbound calls** to providers retry with backoff when rate-limited. Rate limits apply per client instance.
 - **Background tasks** (stock alerts, product feeds, reports, imports) run inside the client's container and share the container's memory and database connections with the shop, so heavy tasks run in the quiet hours.
-- **Traffic spikes.** Product images and digital files are served from the client's R2 bucket, outside the container. A sudden spike of shoppers (for example a flash sale) queues on the container's 3 database connections, so the shop responds slowly at the peak; App 5 raises the container to 2 GiB when the spike pushes memory use past 80%. Mybizz Shop Enterprise is for a shop that is large all year, not for a short spike.
+- **Traffic spikes.** Product images and digital files are served from the client's R2 bucket, outside the container. A sudden spike of shoppers (for example a flash sale) queues on the container's 3 database connections, so the shop responds slowly at the peak; App 5 raises the container to 2 GiB when the spike pushes memory use past 80%. The Enterprise hosting plan is for a shop that is large all year, not for a short spike.
 
 ## 8. Anvil's limits, accepted
 
@@ -99,7 +101,7 @@ These are candidate features that use the five-app structure and Python to set `
 
 ## 10. What is particular to mb-4-ecom
 
-Everything in sections 3 to 8 applies the common aspects. What is particular to `mb-4-ecom` is the shop: the commerce domain mapped to Anvil (section 2), the schema, the lifecycles and the features of the three shop documents, and the product directions (section 9).
+Sections 3 to 8 apply the common aspects. What is particular to `mb-4-ecom` is the shop: the commerce domain mapped to Anvil (section 2), the schema, the lifecycles and the features of the three shop documents, and the product directions (section 9).
 
 ## 11. App 3 and `mb-4-ecom-deploy`
 
@@ -122,3 +124,6 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Email archive: bodies older than 90 days moved to R2, the row kept as an index | Daily at 03:30 | G-18 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | G-32 |
 | Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | G-34 |
+| Commerce timed changes (`mb-4-ecom-commerce-lifecycles.md`): stock holds released at expiry, carts marked abandoned with the one recovery email, carts expired after 30 days, gift cards expired | Every 5 minutes | G-39, SHOP-02, SHOP-10 |
+| Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | G-19 |
+| Automation: runs each due automation rule and task reminder | Every 15 minutes | G-21 |

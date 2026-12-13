@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-concept"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-2d42fd98"
 ---
 # Mybizz Shop — Concept
@@ -13,7 +13,7 @@ doc-id: "mb-2d42fd98"
 
 This document is the concept of Mybizz Shop: what the business is, who Mybizz Shop serves, what the product does, the rules Mybizz Shop never breaks, the price and the market position. Every statement in this document is a decision.
 
-The shop features are named in `mb-4-ecom-commerce-feature-list.md` under the numbers of the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`), specified in `authoritative-schema.md` (sections 13 to 26) and `mb-4-ecom-commerce-lifecycles.md`, and placed in the architecture by `mb-4-ecom-architecture-report.md`.
+The shop features are named in `mb-4-ecom-feature-list.md` under the numbers of the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`), specified in `authoritative-schema.md` (sections 13 to 26) and `mb-4-ecom-commerce-lifecycles.md`, and placed in the architecture by `mb-4-ecom-architecture-reference.md`.
 
 ---
 
@@ -75,7 +75,7 @@ Mybizz Shop is built from two parts:
 
 ## 6. The Product
 
-The product is the common part of every Mybizz application plus the shop part. The shop part, in the numbers of the suite feature register, is described in `mb-4-ecom-commerce-feature-list.md`:
+The product is the common part of every Mybizz application plus the shop part. The shop part, in the numbers of the suite feature register, is described in `mb-4-ecom-feature-list.md`:
 
 | Feature | Name |
 |---|---|
@@ -100,7 +100,7 @@ The product is the common part of every Mybizz application plus the shop part. T
 | SHOP-11 | Returns Policy and Delivery Policy |
 | SHOP-12 | Website layouts for shops |
 
-The common part is defined in `project-library-global` (the suite feature register and `mybizz-suite-design.md`). The features of the common part that the shop uses are listed in `mb-4-ecom-commerce-feature-list.md`, section "What the shop uses from the common part".
+The common part is defined in `project-library-global` (the suite feature register and `mybizz-suite-design.md`). The features of the common part that the shop uses are listed in `mb-4-ecom-feature-list.md`, section "What the shop uses from the common part".
 
 ---
 
@@ -158,7 +158,7 @@ UK shop owners on Shopify commonly spend a further £50 to £500 a month on apps
 
 ## 10. Architectural Parameters
 
-`mb-4-ecom-architecture-report.md` states the architecture: the five-app structure, one instance and one database per client, client data in the client's own R2 storage, the heartbeat to App 5, resilience and Anvil's accepted limits. Client instances (App 4) are hosted as every Mybizz client instance is hosted.
+`mb-4-ecom-architecture-reference.md` states the architecture: the five-app structure, one instance and one database per client, client data in the client's own R2 storage, the heartbeat to App 5, resilience and Anvil's accepted limits. Client instances (App 4) are hosted as every Mybizz client instance is hosted.
 
 ---
 

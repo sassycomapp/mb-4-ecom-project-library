@@ -1,9 +1,9 @@
 ---
-title: "mb-4-ecom-commerce-feature-list"
-updated: "2026-12-11"
+title: "mb-4-ecom-feature-list"
+updated: "2026-12-13"
 doc-id: "mb-3bf9089c"
 ---
-# Mybizz-Shop — Commerce Feature List
+# Mybizz-Shop — Feature List
 
 Every feature of the shop: the trade part of `mb-4-ecom`, the part that makes a Mybizz application an online shop. Feature numbers come from the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`): `G-nn` is a feature shared with another Mybizz application and designed once; `SHOP-nn` belongs to Mybizz-Shop alone. The same numbers are used by `authoritative-schema.md` and `mb-4-ecom-commerce-lifecycles.md`.
 
@@ -71,25 +71,25 @@ Every document of the shop names the parties by these terms only.
 
 | Common feature | What the shop uses |
 |---|---|
-| Contacts and CRM | Every customer is a contact; orders count towards lifetime value and total transactions; segments limit price lists and discounts |
-| Email and sequences | Order confirmation, shipping, return and abandoned-cart emails, sent from the client's own domain |
-| Invoicing and payments | Stripe, payments and refunds, Credit Notes, the invoice issued for every order, invoice terms (G-32) and overdue reminders |
-| Reviews | Product reviews, approved by the client |
-| Legal documents and consents | The Clause Builder, the legal acknowledgement at onboarding, and the record of every acceptance at checkout |
-| Customer portal | My Orders, order tracking, downloads and return requests |
-| Dashboard and reports | Shop figures alongside the common revenue and customer figures |
-| Files and R2 storage | Product images and digital product files |
-| Sample data | A shop sample set: a catalogue, stock, customers and three months of orders |
+| Contacts and CRM (G-16) | Every customer is a contact; orders count towards lifetime value and total transactions; segments limit price lists and discounts |
+| Email and sequences (G-18, G-19) | Order confirmation, shipping, return and abandoned-cart emails, sent from the client's own domain |
+| Invoicing and payments (G-32) | Stripe, payments and refunds, Credit Notes, the invoice issued for every order, invoice terms (G-32) and overdue reminders |
+| Reviews (G-24) | Product reviews, approved by the client |
+| Legal documents and consents (G-26) | The Clause Builder, the legal acknowledgement at onboarding, and the record of every acceptance at checkout |
+| Customer portal (G-25) | My Orders, order tracking, downloads and return requests |
+| Dashboard and reports (G-05) | Shop figures alongside the common revenue and customer figures |
+| Files and R2 storage (G-08) | Product images and digital product files |
+| Sample data (G-15) | A shop sample set: a catalogue, stock, customers and three months of orders |
 
 ---
 
 ## Outside the shop part
 
-- **Marketplace selling** (Amazon, eBay, Etsy), **company buying teams** (several people buying on one business customer's account, with spending limits and approvals) and **built-in demand forecasting** are product directions of `mb-4-ecom` (`mb-4-ecom-architecture-report.md`, section 9).
+- **Marketplace selling** (Amazon, eBay, Etsy), **company buying teams** (several people buying on one business customer's account, with spending limits and approvals) and **built-in demand forecasting** are product directions of `mb-4-ecom` (`mb-4-ecom-architecture-reference.md`, section 9).
 - **Tax filing.** The shop works out and records tax; the client files the client's own tax returns, or has a filing service or an accountant file the returns.
 - **Selling inside other platforms' own checkouts** (TikTok Shop, marketplace checkouts): customers buy in the client's own shop.
 - **Subscriptions, memberships and subscription boxes,** which belong to Mybizz-Subs.
 
 ---
 
-*End of `mb-4-ecom-commerce-feature-list`*
+*End of `mb-4-ecom-feature-list`*
