@@ -159,7 +159,6 @@ The market position, the competitor prices and the comparison Mybizz-Ecom sells 
 
 | Risk | Answer |
 |---|---|
-| Shopify's brand and app choice draw the market | Mybizz-Ecom sells on total monthly cost and one system, not on the shop alone; the comparison in section 8 is the core sales message |
 | A client's sales spike slows the client's shop | Each client runs in a separate container; App 5 raises a busy container's memory automatically, and a shop that outgrows a standard client instance moves to Mybizz-Ecom Enterprise on a dedicated server |
 | Tax and consumer law vary by country | Stripe Tax Basic for automatic rates, consumer rule sets per zone, and the client's acceptance of the client's own legal and tax responsibility |
 | Providers change terms or prices | The client's own provider accounts carry the providers' terms. Stripe is the one payment provider of every Mybizz application. Easyship reaches many couriers, and the client's own courier can be linked through Easyship or entered by hand, so no single courier is essential |
