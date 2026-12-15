@@ -2,7 +2,7 @@
 title: "README"
 document: README — project-library [mb4ecom]
 doc-id: "mb-41a7b3cc"
-updated: "2026-12-13"
+updated: "2026-12-15"
 state: Live
 date-created: 2026-07-27T115406+0200
 ---
@@ -37,4 +37,4 @@ The documentation repository of Mybizz-Ecom, the e-commerce application of Mybiz
 
 ## Status
 
-The shop part and the concept of Mybizz-Ecom are fully scoped. Mybizz-Ecom enters PDLF once Mybizz-CS is finished and the common part of Mybizz-CS is in the project template.
+The shop part and the concept of Mybizz-Ecom are fully scoped. Mybizz-Ecom builds every global feature it uses from its one design in `project-library-global`.

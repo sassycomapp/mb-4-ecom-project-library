@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-concept"
-updated: "2026-12-14"
+updated: "2026-12-15"
 doc-id: "mb-2d42fd98"
 ---
 # Mybizz-Ecom — Concept
@@ -11,7 +11,7 @@ doc-id: "mb-2d42fd98"
 
 ## Purpose of this document
 
-This document is the concept of Mybizz-Ecom: what the business is, who Mybizz-Ecom serves, what the product does, the rules Mybizz-Ecom never breaks, the price and the market position. Every statement in this document is a decision.
+This document is the concept of Mybizz-Ecom: what the business is, who Mybizz-Ecom serves, what the product does, the rules Mybizz-Ecom never breaks and the price. Every statement in this document is a decision.
 
 The shop features are named in `mb-4-ecom-feature-list.md` under the numbers of the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`), specified in `authoritative-schema.md` (sections 13 to 26) and `mb-4-ecom-commerce-lifecycles.md`, and placed in the architecture by `mb-4-ecom-architecture-reference.md`.
 
@@ -24,7 +24,7 @@ Mybizz-Ecom is an online shop and a complete back office for businesses that sel
 Mybizz-Ecom is built from two parts:
 
 - **The common part**, designed once in `project-library-global` for every Mybizz application (features `G-nn` of the suite feature register): website, blog and landing pages, CRM, email on the client's own domain with a team inbox, marketing sequences, invoicing and payments with invoice terms, built-in accounts, the Clause Builder, reviews, AI assists and voice, the customer portal, the dashboard, backups and data ownership, security with two-factor authentication, design and support.
-- **The shop part** (the trade part): the selling module shared with Mybizz-Subs and Mybizz-CS (catalogue, stock, orders including counter sales, collection and digital downloads: G-38 to G-41), shipping by Easyship shared with Mybizz-Subs (G-42), and the features that only a shop has (ECOM-01 to ECOM-12): pricing, cart, checkout, storefront, returns, discounts, delivery zones, product feeds to Google, Facebook, Instagram and TikTok, gift cards, the Returns and Delivery policies, and website layouts for shops.
+- **The shop part** (the trade part): the global selling module (catalogue, stock, orders including counter sales, collection and digital downloads: G-38 to G-41), the global shipping feature, by Easyship (G-42), and the features that only a shop has (ECOM-01 to ECOM-12): pricing, cart, checkout, storefront, returns, discounts, delivery zones, product feeds to Google, Facebook, Instagram and TikTok, gift cards, the Returns and Delivery policies, and website layouts for shops.
 
 **Promise:** one subscription runs the whole shop business: the shop, the customers, the marketing, the email and the books, with nothing extra to buy.
 
@@ -106,14 +106,13 @@ The common part is defined in `project-library-global` (the suite feature regist
 
 ## 7. Price and Terms
 
-- **£119 a month, or £1,190 a year** on the annual plan (two months free).
+- **£119 a month, or £1,190 a year** on the annual plan.
 - Unlimited team members at no extra cost.
 - Month-to-month, no contract; cancel at any time, effective at the end of the paid month.
 - No Mybizz transaction fee and no add-ons.
 - Assisted setup, where Mybizz loads the catalogue and configures the shop, costs one month's subscription, once.
 - **Enterprise: £299 a month, or £2,990 a year.** A shop that is large all year (a very large catalogue, heavy daily traffic, high order volumes) runs on a dedicated Hetzner server of the client's own. Enterprise is one suite-wide hosting plan for every Mybizz platform application, defined in `project-library-global` (`adr-tiers-model.md`); every feature and every release arrives on the same day as for every other client instance, with no custom features.
 - **Referral concession:** one free month on the client's next annual subscription for each referred new client who takes an annual plan, at most 5, as `spec-client-billing.md` sets out.
-- The same price as Mybizz-CS and Mybizz-Subs. The Mybizz price list is one rule: £119 a month or £1,190 a year for a platform application; £45 a month for the AI solution Mybizz Front Desk Assistant, with no annual plan.
 
 ---
 
@@ -140,8 +139,8 @@ The market position, the competitor prices and the comparison Mybizz-Ecom sells 
 
 ## 11. How Mybizz-Ecom Is Built
 
-1. Every Mybizz application is scoped, and the one authoritative schema is final, before the Mybizz-CS build resumes.
-2. The build order and method are set in `project-library-global/project-suite-scope/mybizz-suite-design.md`, section 3.
+1. Every Mybizz application is scoped, and the one authoritative schema is final, before any application is built.
+2. The build method is set in `project-library-global/project-suite-scope/mybizz-suite-design.md`, section 3.
 3. PDLF builds `mb-4-ecom` from this concept, the shop documents and the common designs in `project-library-global`, and runs it through every phase to release.
 
 ---
