@@ -2,7 +2,7 @@
 title: "README"
 document: README — project-library [mb4ecom]
 doc-id: "mb-41a7b3cc"
-updated: "2026-12-15"
+updated: "2026-12-16"
 state: Live
 date-created: 2026-07-27T115406+0200
 ---
@@ -18,8 +18,7 @@ The documentation repository of Mybizz-Ecom, the e-commerce application of Mybiz
 | `docs-local/mb-4-ecom-concept.md` | What Mybizz-Ecom is, who Mybizz-Ecom serves, the hard rules, the price (£119 a month, £1,190 a year; Enterprise £299 a month, £2,990 a year) and the market position |
 | `docs-local/mb-4-ecom-architecture-reference.md` | The architecture decisions and facts that govern mb-4-ecom: the build standard |
 | `docs-local/mb-4-ecom-architecture-explainer.md` | How Mybizz-Ecom is built and why, in plain language |
-| `docs-local/mb-4-ecom-feature-list.md` | Every feature of the shop part, in the numbers of the suite feature register |
-| `docs-local/mb-4-ecom-schema-scope.md` | The tables and columns Mybizz-Ecom applies (the schema itself is in `project-library-global/docs-platform/authoritative-schema.md`, sections 13 to 26) |
+| `docs-local/mb-4-ecom-feature-list.md` | Every feature of the Ecom part, in the numbers of the suite feature register |
 | `docs-local/mb-4-ecom-commerce-lifecycles.md` | Every state and transition of carts, orders, payments, shipments, returns, discounts, disputes and the tax method |
 
 ## Folders
@@ -37,4 +36,4 @@ The documentation repository of Mybizz-Ecom, the e-commerce application of Mybiz
 
 ## Status
 
-The shop part and the concept of Mybizz-Ecom are fully scoped. Mybizz-Ecom builds every global feature it uses from its one design in `project-library-global`.
+The Ecom part and the concept of Mybizz-Ecom are fully scoped. Mybizz-Ecom builds every global feature it uses from its one design in `project-library-global`.

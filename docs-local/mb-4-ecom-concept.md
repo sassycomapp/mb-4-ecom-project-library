@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-concept"
-updated: "2026-12-15"
+updated: "2026-12-16"
 doc-id: "mb-2d42fd98"
 ---
 # Mybizz-Ecom — Concept
@@ -13,7 +13,7 @@ doc-id: "mb-2d42fd98"
 
 This document is the concept of Mybizz-Ecom: what the business is, who Mybizz-Ecom serves, what the product does, the rules Mybizz-Ecom never breaks and the price. Every statement in this document is a decision.
 
-The shop features are named in `mb-4-ecom-feature-list.md` under the numbers of the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`), specified in `authoritative-schema.md` (sections 13 to 26) and `mb-4-ecom-commerce-lifecycles.md`, and placed in the architecture by `mb-4-ecom-architecture-reference.md`.
+Mybizz-Ecom's features carry the numbers of the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`); its own features are scoped and specified in their feature folders, `features/mb-4-ecom-f-nnn/`, and its use of the shared features is in `mb-4-ecom-feature-list.md` and `mb-4-ecom-commerce-lifecycles.md`, and placed in the architecture by `mb-4-ecom-architecture-reference.md`.
 
 ---
 
@@ -23,8 +23,8 @@ Mybizz-Ecom is an online shop and a complete back office for businesses that sel
 
 Mybizz-Ecom is built from two parts:
 
-- **The common part**, designed once in `project-library-global` for every Mybizz application (features `G-nn` of the suite feature register): website, blog and landing pages, CRM, email on the client's own domain with a team inbox, marketing sequences, invoicing and payments with invoice terms, built-in accounts, the Clause Builder, reviews, AI assists and voice, the customer portal, the dashboard, backups and data ownership, security with two-factor authentication, design and support.
-- **The shop part** (the trade part): the global selling module (catalogue, stock, orders including counter sales, collection and digital downloads: G-38 to G-41), the global shipping feature, by Easyship (G-42), and the features that only a shop has (ECOM-01 to ECOM-12): pricing, cart, checkout, storefront, returns, discounts, delivery zones, product feeds to Google, Facebook, Instagram and TikTok, gift cards, the Returns and Delivery policies, and website layouts for shops.
+- **The common part**, designed once in `project-library-global` for every Mybizz application (the shared features of the suite feature register): website, blog and landing pages, CRM, email on the client's own domain with a team inbox, marketing sequences, invoicing and payments with invoice terms, built-in accounts, the Clause Builder, reviews, AI assists and voice, the customer portal, the dashboard, backups and data ownership, security with two-factor authentication, design and support.
+- **The Ecom part** (the trade part): the global selling module (catalogue, stock, orders including counter sales, collection and digital downloads: f-038 to f-041), the global shipping feature, by Easyship (f-042), and the features that only Mybizz-Ecom has (f-059 to f-069): pricing, cart, checkout, storefront, returns, discounts, delivery zones, product feeds to Google, Facebook, Instagram and TikTok, gift cards, the Returns and Delivery policies, and website layouts for shops.
 
 **Promise:** one subscription runs the whole shop business: the shop, the customers, the marketing, the email and the books, with nothing extra to buy.
 
@@ -75,32 +75,32 @@ Mybizz-Ecom is built from two parts:
 
 ## 6. The Product
 
-The product is the common part of every Mybizz application plus the shop part. The shop part, in the numbers of the suite feature register, is described in `mb-4-ecom-feature-list.md`:
+The product is the common part of every Mybizz application plus the Ecom part. The Ecom part, in the numbers of the suite feature register, is described in the feature folders of Mybizz-Ecom's own features and in `mb-4-ecom-feature-list.md`:
 
 | Feature | Name |
 |---|---|
-| G-38 | Catalogue (selling module) |
-| G-39 | Stock (selling module) |
-| G-40 | Orders and counter sales (selling module) |
-| G-41 | Collection and digital downloads (selling module) |
-| G-42 | Shipping by Easyship |
-| G-33 | Tax by Stripe Tax Basic |
-| G-34 | System and display currencies |
-| G-36 | Stripe disputes |
-| G-37 | Consumer protection rule sets |
-| ECOM-01 | Pricing and price lists |
-| ECOM-02 | Cart |
-| ECOM-03 | Checkout |
-| ECOM-04 | Storefront |
-| ECOM-06 | Returns and refunds |
-| ECOM-07 | Discounts |
-| ECOM-08 | Delivery zones |
-| ECOM-09 | Product feeds |
-| ECOM-10 | Gift cards |
-| ECOM-11 | Returns Policy and Delivery Policy |
-| ECOM-12 | Website layouts for shops |
+| f-038 | Catalogue (selling module) |
+| f-039 | Stock (selling module) |
+| f-040 | Orders and counter sales (selling module) |
+| f-041 | Collection and digital downloads (selling module) |
+| f-042 | Shipping by Easyship |
+| f-033 | Tax by Stripe Tax Basic |
+| f-034 | System and display currencies |
+| f-036 | Stripe disputes |
+| f-037 | Consumer protection rule sets |
+| f-059 | Pricing and price lists |
+| f-060 | Cart |
+| f-061 | Checkout |
+| f-062 | Storefront |
+| f-063 | Returns and refunds |
+| f-064 | Discounts |
+| f-065 | Delivery zones |
+| f-066 | Product feeds |
+| f-067 | Gift cards |
+| f-068 | Returns Policy and Delivery Policy |
+| f-069 | Website layouts for shops |
 
-The common part is defined in `project-library-global` (the suite feature register and `mybizz-suite-design.md`). The features of the common part that the shop uses are listed in `mb-4-ecom-feature-list.md`, section "What the shop uses from the common part".
+The common part is defined in `project-library-global` (the suite feature register and `mybizz-suite-design.md`). The features of the common part that Mybizz-Ecom uses are listed in `mb-4-ecom-feature-list.md`, section "What Mybizz-Ecom uses from the common part".
 
 ---
 
@@ -112,7 +112,7 @@ The common part is defined in `project-library-global` (the suite feature regist
 - No Mybizz transaction fee and no add-ons.
 - Assisted setup, where Mybizz loads the catalogue and configures the shop, costs one month's subscription, once.
 - **Enterprise: £299 a month, or £2,990 a year.** A shop that is large all year (a very large catalogue, heavy daily traffic, high order volumes) runs on a dedicated Hetzner server of the client's own. Enterprise is one suite-wide hosting plan for every Mybizz platform application, defined in `project-library-global` (`adr-tiers-model.md`); every feature and every release arrives on the same day as for every other client instance, with no custom features.
-- **Referral concession:** one free month on the client's next annual subscription for each referred new client who takes an annual plan, at most 5, as `spec-client-billing.md` sets out.
+- **Referral concession:** one free month on the client's next annual subscription for each referred new client who takes an annual plan, at most 5, as `shared-features/shared-f-013/specification.md` sets out.
 
 ---
 
@@ -133,7 +133,7 @@ The market position, the competitor prices and the comparison Mybizz-Ecom sells 
 
 ## 10. Architectural Parameters
 
-`mb-4-ecom-architecture-reference.md` states the architecture: the five-app structure, one instance and one database per client, client data in the client's own R2 storage, the heartbeat to App 5, resilience and Anvil's accepted limits. Client instances (App 4) are hosted as every Mybizz client instance is hosted.
+`mb-4-ecom-architecture-reference.md` states the architecture: the five-app structure, one instance and one database per client, client data in the client's own R2 storage, the heartbeat to Mgmt, resilience and Anvil's accepted limits. Client instances (App 4) are hosted as every Mybizz client instance is hosted.
 
 ---
 
@@ -141,7 +141,7 @@ The market position, the competitor prices and the comparison Mybizz-Ecom sells 
 
 1. Every Mybizz application is scoped, and the one authoritative schema is final, before any application is built.
 2. The build method is set in `project-library-global/project-suite-scope/mybizz-suite-design.md`, section 3.
-3. PDLF builds `mb-4-ecom` from this concept, the shop documents and the common designs in `project-library-global`, and runs it through every phase to release.
+3. PDLF builds `mb-4-ecom` from this concept, the Ecom documents and the common designs in `project-library-global`, and runs it through every phase to release.
 
 ---
 
@@ -151,7 +151,7 @@ The market position, the competitor prices and the comparison Mybizz-Ecom sells 
 - Monthly client churn below 3%.
 - Time from sign-up to first order taken in the client's shop: under 14 days.
 - Share of clients connecting Easyship and Stripe Tax.
-- Client instance health in App 5: no client instance at the limit of the instance's plan tier without a raise scheduled.
+- Client instance health in Mgmt: no client instance at the limit of the instance's plan tier without a raise scheduled.
 
 ---
 
@@ -159,7 +159,7 @@ The market position, the competitor prices and the comparison Mybizz-Ecom sells 
 
 | Risk | Answer |
 |---|---|
-| A client's sales spike slows the client's shop | Each client runs in a separate container; App 5 raises a busy container's memory automatically, and a shop that outgrows a standard client instance moves to Mybizz-Ecom Enterprise on a dedicated server |
+| A client's sales spike slows the client's shop | Each client runs in a separate container; Mgmt raises a busy container's memory automatically, and a shop that outgrows a standard client instance moves to Mybizz-Ecom Enterprise on a dedicated server |
 | Tax and consumer law vary by country | Stripe Tax Basic for automatic rates, consumer rule sets per zone, and the client's acceptance of the client's own legal and tax responsibility |
 | Providers change terms or prices | The client's own provider accounts carry the providers' terms. Stripe is the one payment provider of every Mybizz application. Easyship reaches many couriers, and the client's own courier can be linked through Easyship or entered by hand, so no single courier is essential |
 | Disputes and chargebacks | Disputes arrive automatically with deadlines, alerts and an evidence pack built from the order, the accepted policies and the tracking record |
