@@ -18,14 +18,15 @@ The documentation repository of Mybizz-Ecom, the e-commerce application of Mybiz
 | `docs-local/mb-4-ecom-concept.md` | What Mybizz-Ecom is, who Mybizz-Ecom serves, the hard rules, the price (£119 a month, £1,190 a year; Enterprise £299 a month, £2,990 a year) and the market position |
 | `docs-local/mb-4-ecom-architecture-reference.md` | The architecture decisions and facts that govern mb-4-ecom: the build standard |
 | `docs-local/mb-4-ecom-architecture-explainer.md` | How Mybizz-Ecom is built and why, in plain language |
-| `docs-local/mb-4-ecom-feature-list.md` | Every feature of the Ecom part, in the numbers of the suite feature register |
-| `docs-local/mb-4-ecom-commerce-lifecycles.md` | Every state and transition of carts, orders, payments, shipments, returns, discounts, disputes and the tax method |
+| `docs-local/mb-4-ecom-feature-list.md` | How Mybizz-Ecom uses the shared features, in the numbers of the suite feature register |
+| `docs-local/mb-4-ecom-commerce-lifecycles.md` | The rules for every lifecycle, and the lifecycles of products, stock reservations, orders, payments, shipments and disputes; the other records' lifecycles are in their feature folders |
 
 ## Folders
 
 | Folder | What the folder holds |
 |---|---|
 | `docs-local/` | The context documents above |
+| `features/` | Mybizz-Ecom's own features and its adaptations of shared features, one folder each (`docstd-feature-organisation` in `project-library-global`) |
 | `docs/agents/` | Agent working notes |
 | `adr/` | Architecture decision records of mb-4-ecom |
 | `pre-project/` | Pre-project documents |
