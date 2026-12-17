@@ -100,7 +100,7 @@ The product is the common part of every Mybizz application plus the Ecom part. T
 | f-068 | Returns Policy and Delivery Policy clauses |
 | f-069 | Website layouts for shops |
 
-The common part is defined in `project-library-global` (the suite feature register and `mybizz-suite-design.md`). The shared features and parts Mybizz-Ecom uses are those of its column in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
+The common part is defined in `project-library-global` (the suite feature register and `mybizz-suite-design.md`). It includes email by forwarding or domain mailboxes, as the client chooses (f-018), and the front desk (f-043 to f-049). The shared features and parts Mybizz-Ecom uses are those of its column in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
 
 ---
 
