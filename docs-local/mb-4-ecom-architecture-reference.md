@@ -74,7 +74,7 @@ Mybizz-Ecom's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an op
 ## 6. Management and health
 
 - Each client instance pushes a heartbeat of the instance's health and resource use (load, errors, order volume, storage) to Mgmt on a schedule. Mgmt never polls the instances, so Mgmt does not slow down as the number of clients grows.
-- Mgmt raises a container to 2 GiB when the container's memory use passes 80%, and messages the developer. A client instance that stays near the 2 GiB limit or the database connection limit is a candidate for Enterprise.
+- Resizing and the Enterprise plan: [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md). A client instance that stays near the 2 GiB limit or the database connection limit is a candidate for Enterprise.
 
 ## 7. Resilience
 
