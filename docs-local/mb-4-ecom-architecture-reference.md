@@ -69,9 +69,7 @@ Mybizz-Ecom's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an op
 
 ## 5. Storage and client exit
 
-- Each client has one or two Cloudflare R2 buckets, set up at onboarding, in a Cloudflare account dedicated to that client. The credentials of the buckets are platform credentials (f-002).
-- Raw webhook payloads (payments, shipping), execution logs and backups go to the client's bucket, under keys by type and date. Data Tables keep an index row for each item; index rows past the retention period are pruned.
-- When the client leaves Mybizz, all of the client's data is written to the client's bucket, and the Cloudflare account holding the bucket is transferred to the client ([[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md)).
+- Storage, backups, history and leaving Mybizz with the data are designed in [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md).
 
 ## 6. Management and health
 
@@ -122,7 +120,6 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
 | Demo reset: empties every table and reloads the sample data; acts only in a demo instance | Daily at 00:30 | f-014 |
-| Email archive: bodies older than 90 days moved to R2, the row kept as an index | Daily at 03:30 | f-018 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
 | Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | f-034 |
 | Commerce timed changes (`mb-4-ecom-commerce-lifecycles.md`): stock holds released at expiry, carts marked abandoned with the one recovery email, carts expired after 30 days, gift cards expired | Every 5 minutes | f-039, f-060, f-067 |
