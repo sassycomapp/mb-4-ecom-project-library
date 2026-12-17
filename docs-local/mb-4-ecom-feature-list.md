@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-feature-list"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-3bf9089c"
 ---
 # Mybizz-Ecom — Feature List
@@ -51,15 +51,6 @@ Mybizz-Ecom's own features, f-059 to f-069, are scoped in their feature folders,
 | Dashboard and reports (f-005) | Sales figures alongside the common revenue and customer figures |
 | Files and R2 storage (f-008) | Product images and digital product files |
 | Sample data (f-015) | An Ecom sample set: a catalogue, stock, customers and three months of orders |
-
----
-
-## Outside the Ecom part
-
-- **Marketplace selling** (Amazon, eBay, Etsy), **company buying teams** (several people buying on one business customer's account, with spending limits and approvals) and **built-in demand forecasting** are product directions of `mb-4-ecom` (`mb-4-ecom-architecture-reference.md`, section 9).
-- **Tax filing.** Mybizz-Ecom works out and records tax; the client files the client's own tax returns, or has a filing service or an accountant file the returns.
-- **Selling inside other platforms' own checkouts** (TikTok Shop, marketplace checkouts): customers buy in the client's own shop.
-- **Subscriptions, memberships and subscription boxes,** which belong to Mybizz-Subs.
 
 ---
 

@@ -2,7 +2,7 @@
 title: "README"
 document: README — project-library [mb4ecom]
 doc-id: "mb-41a7b3cc"
-updated: "2026-12-16"
+updated: "2026-12-17"
 state: Live
 date-created: 2026-07-27T115406+0200
 ---
@@ -28,13 +28,11 @@ The documentation repository of Mybizz-Ecom, the e-commerce application of Mybiz
 | `docs-local/` | The context documents above |
 | `features/` | Mybizz-Ecom's own features and its adaptations of shared features, one folder each (`docstd-feature-organisation` in `project-library-global`) |
 | `docs/agents/` | Agent working notes |
-| `adr/` | Architecture decision records of mb-4-ecom |
 | `pre-project/` | Pre-project documents |
-| `ui/` | User interface material |
 | `pdlf-outputs/` | One folder per PDLF step, for the reports each step produces |
 | `pdlf-temp/` | Temporary PDLF working files |
 | `wip/` | Work in progress; git-ignored, never committed |
 
 ## Status
 
-The Ecom part and the concept of Mybizz-Ecom are fully scoped. Mybizz-Ecom builds every global feature it uses from its one design in `project-library-global`.
+Mybizz-Ecom has no PDLF run yet; the state of its scoping is in `project-library-global\planned-work\scoping-operation.md`. Mybizz-Ecom builds every global feature it uses from its one design in `project-library-global`.

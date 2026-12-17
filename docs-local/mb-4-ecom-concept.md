@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-concept"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-2d42fd98"
 ---
 # Mybizz-Ecom — Concept
@@ -13,7 +13,7 @@ doc-id: "mb-2d42fd98"
 
 This document is the concept of Mybizz-Ecom: what the business is, who Mybizz-Ecom serves, what the product does, the rules Mybizz-Ecom never breaks and the price. Every statement in this document is a decision.
 
-Mybizz-Ecom's features carry the numbers of the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`); its own features are scoped and specified in their feature folders, `features/mb-4-ecom-f-nnn/`, and its use of the shared features is in `mb-4-ecom-feature-list.md` and `mb-4-ecom-commerce-lifecycles.md`, and placed in the architecture by `mb-4-ecom-architecture-reference.md`.
+Mybizz-Ecom's features carry the numbers of the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`); its own features are scoped and specified in their feature folders, `features/mb-4-ecom-f-nnn/`, and which shared features and parts it uses are in its column of the register, and `mb-4-ecom-feature-list.md` and `mb-4-ecom-commerce-lifecycles.md` describe how it uses them; all of these are placed in the architecture by `mb-4-ecom-architecture-reference.md`.
 
 ---
 
@@ -75,14 +75,14 @@ Mybizz-Ecom is built from two parts:
 
 ## 6. The Product
 
-The product is the common part of every Mybizz application plus the Ecom part. The Ecom part, in the numbers of the suite feature register, is described in the feature folders of Mybizz-Ecom's own features and in `mb-4-ecom-feature-list.md`:
+The product is the common part of every Mybizz application plus the Ecom part. The Ecom part, in the numbers and names of the suite feature register, is described in the feature folders of Mybizz-Ecom's own features (f-059 to f-069) and in the designs of the shared features (f-033 to f-042):
 
 | Feature | Name |
 |---|---|
-| f-038 | Catalogue (selling module) |
-| f-039 | Stock (selling module) |
-| f-040 | Orders and counter sales (selling module) |
-| f-041 | Collection and digital downloads (selling module) |
+| f-038 | Catalogue of physical and digital products |
+| f-039 | Stock |
+| f-040 | Orders and counter sales |
+| f-041 | Collection and digital downloads |
 | f-042 | Shipping by Easyship |
 | f-033 | Tax by Stripe Tax Basic |
 | f-034 | System and display currencies |
@@ -92,15 +92,15 @@ The product is the common part of every Mybizz application plus the Ecom part. T
 | f-060 | Cart |
 | f-061 | Checkout |
 | f-062 | Storefront |
-| f-063 | Returns and refunds |
+| f-063 | Returns and refunds of shipped goods |
 | f-064 | Discounts |
 | f-065 | Delivery zones |
-| f-066 | Product feeds |
+| f-066 | Product feeds to Google Shopping, Facebook, Instagram and TikTok |
 | f-067 | Gift cards |
-| f-068 | Returns Policy and Delivery Policy |
+| f-068 | Returns Policy and Delivery Policy clauses |
 | f-069 | Website layouts for shops |
 
-The common part is defined in `project-library-global` (the suite feature register and `mybizz-suite-design.md`). The features of the common part that Mybizz-Ecom uses are listed in `mb-4-ecom-feature-list.md`, section "What Mybizz-Ecom uses from the common part".
+The common part is defined in `project-library-global` (the suite feature register and `mybizz-suite-design.md`). The shared features and parts Mybizz-Ecom uses are those of its column in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
 
 ---
 
@@ -128,6 +128,10 @@ The market position, the competitor prices and the comparison Mybizz-Ecom sells 
 - Not a merchant of record: the client is the seller, collects the client's own payments and accounts for the client's own tax.
 - Not an enterprise platform: no headless storefronts, no custom code by clients.
 - Not a builder for hobby sellers.
+- **Marketplace selling** (Amazon, eBay, Etsy), **company buying teams** (several people buying on one business customer's account, with spending limits and approvals) and **built-in demand forecasting** are product directions of `mb-4-ecom` (`mb-4-ecom-architecture-reference.md`, section 9).
+- **Tax filing.** Mybizz-Ecom works out and records tax; the client files the client's own tax returns, or has a filing service or an accountant file the returns.
+- **Selling inside other platforms' own checkouts** (TikTok Shop, marketplace checkouts): customers buy in the client's own shop.
+- **Subscriptions, memberships and subscription boxes,** which belong to Mybizz-Subs.
 
 ---
 
@@ -139,7 +143,7 @@ The market position, the competitor prices and the comparison Mybizz-Ecom sells 
 
 ## 11. How Mybizz-Ecom Is Built
 
-1. Every Mybizz application is scoped, and the one authoritative schema is final, before any application is built.
+1. Every Mybizz application is scoped, and the schema of every feature it uses is final in that feature's `schema.md`, before any application is built.
 2. The build method is set in `project-library-global/project-suite-scope/mybizz-suite-design.md`, section 3.
 3. PDLF builds `mb-4-ecom` from this concept, the Ecom documents and the common designs in `project-library-global`, and runs it through every phase to release.
 
@@ -147,11 +151,10 @@ The market position, the competitor prices and the comparison Mybizz-Ecom sells 
 
 ## 12. Success Measures
 
-- Paying clients, and the share of clients on the annual plan.
-- Monthly client churn below 3%.
 - Time from sign-up to first order taken in the client's shop: under 14 days.
 - Share of clients connecting Easyship and Stripe Tax.
 - Client instance health in Mgmt: no client instance at the limit of the instance's plan tier without a raise scheduled.
+- Mybizz's business measures for Mybizz-Ecom are in [[[data-mybizz-mgt:business/mybizz-ecom/mybizz-ecom-business-plan]]](C:/data-mybizz-mgt/business/mybizz-ecom/mybizz-ecom-business-plan.md).
 
 ---
 
