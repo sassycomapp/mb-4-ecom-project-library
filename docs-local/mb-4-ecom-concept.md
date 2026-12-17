@@ -106,13 +106,9 @@ The common part is defined in `project-library-global` (the suite feature regist
 
 ## 7. Price and Terms
 
-- **£119 a month, or £1,190 a year** on the annual plan.
-- Unlimited team members at no extra cost.
-- Month-to-month, no contract; cancel at any time, effective at the end of the paid month.
-- No Mybizz transaction fee and no add-ons.
-- Assisted setup, where Mybizz loads the catalogue and configures the shop, costs one month's subscription, once.
-- **Enterprise: £299 a month, or £2,990 a year.** A shop that is large all year (a very large catalogue, heavy daily traffic, high order volumes) runs on a dedicated Hetzner server of the client's own. Enterprise is one suite-wide hosting plan for every Mybizz platform application, defined in `project-library-global` (`adr-tiers-model.md`); every feature and every release arrives on the same day as for every other client instance, with no custom features.
-- **Referral concession:** one free month on the client's next annual subscription for each referred new client who takes an annual plan, at most 5, as `shared-features/shared-f-013/specification.md` sets out.
+- Prices, plans, terms, assisted setup and the Enterprise plan: [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md).
+- Unlimited team members at no extra cost; no Mybizz transaction fee and no add-ons.
+- Billing through Paddle and the referral credit: [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md).
 
 ---
 
