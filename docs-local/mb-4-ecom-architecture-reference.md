@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-architecture-reference"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-c54ed60b"
 ---
 # Mybizz-Ecom — Architecture Reference
@@ -113,7 +113,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 | Tables applied | the tables of the features and parts the feature register gives it, each in its feature's `schema.md` |
 | Startup form | `auth.LoginForm` in `master_template` |
 | Anvil dependencies | `master_template`; through it, `m3` and Anvil Routing |
-| Users service settings | Email and password; two-factor authentication for every account holder, customers with an account included, the Owner on FIDO2 |
+| Users service settings | f-001 |
 | Python packages | `cryptography` (the Vault), `reportlab` (invoices and quotes) |
 | Container and address | `[client-name]-ecom` at the client's own domain |
 
