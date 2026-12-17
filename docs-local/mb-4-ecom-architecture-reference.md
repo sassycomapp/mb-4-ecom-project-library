@@ -69,7 +69,7 @@ Mybizz-Ecom's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an op
 
 ## 5. Storage and client exit
 
-- Each client has one or two Cloudflare R2 buckets, set up at onboarding, in a Cloudflare account dedicated to that client. The credentials of the buckets are in the client's Vault.
+- Each client has one or two Cloudflare R2 buckets, set up at onboarding, in a Cloudflare account dedicated to that client. The credentials of the buckets are platform credentials (f-002).
 - Raw webhook payloads (payments, shipping), execution logs and backups go to the client's bucket, under keys by type and date. Data Tables keep an index row for each item; index rows past the retention period are pruned.
 - When the client leaves Mybizz, all of the client's data is written to the client's bucket, and the Cloudflare account holding the bucket is transferred to the client ([[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md)).
 
@@ -114,7 +114,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 | Startup form | `auth.LoginForm` in `master_template` |
 | Anvil dependencies | `master_template`; through it, `m3` and Anvil Routing |
 | Users service settings | f-001 |
-| Python packages | `cryptography` (the Vault), `reportlab` (invoices and quotes) |
+| Python packages | `pyotp` (the Vault code), `reportlab` (invoices and quotes) |
 | Container and address | `[client-name]-ecom` at the client's own domain |
 
 Scheduled tasks, in addition to those every App 3 holds:
