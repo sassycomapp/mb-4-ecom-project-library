@@ -1,36 +1,8 @@
 ---
 title: "mb-4-ecom-f-068-schema"
-updated: "2026-12-16"
+updated: "2026-12-18"
 doc-id: "mb-b78a9961"
 ---
 # mb-4-ecom-f-068 — Schema
 
-The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
-
-## `returns_policy`
-The shop's Returns Policy: the cancellation period, how a return is started, return delivery costs, the refund deadline and the refund currency.
-
-| Column | Type | Notes |
-|---|---|---|
-| `category` | string | |
-| `title` | string | |
-| `clause` | string | |
-| `sort_order` | number | Order within the category |
-| `is_seeded` | bool | Seeded clauses can be edited, not deleted |
-| `is_active` | bool | Published |
-| `created_at` | datetime | |
-| `updated_at` | datetime | |
-
-## `delivery_policy`
-The shop's Delivery Policy: the countries delivered to, delivery options and times, delivery charges, and what happens to a lost or damaged parcel.
-
-| Column | Type | Notes |
-|---|---|---|
-| `category` | string | |
-| `title` | string | |
-| `clause` | string | |
-| `sort_order` | number | Order within the category |
-| `is_seeded` | bool | Seeded clauses can be edited, not deleted |
-| `is_active` | bool | Published |
-| `created_at` | datetime | |
-| `updated_at` | datetime | |
+f-068 owns no table for its policies. The Returns Policy and the Delivery Policy are the client's `policies` rows with `policy_key` `returns` and `delivery`, written from Mybizz-Ecom's suggested clauses in `clause_library` ([[[default:shared-features/shared-f-026/schema]]](C:/dev/project-library-global/shared-features/shared-f-026/schema.md)): the cancellation period, how a return is started, return delivery costs, the refund deadline and the refund currency; the countries delivered to, delivery options and times, delivery charges, and a lost or damaged parcel.
