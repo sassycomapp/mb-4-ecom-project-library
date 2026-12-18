@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-feature-list"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-3bf9089c"
 ---
 # Mybizz-Ecom — Feature List
@@ -50,7 +50,7 @@ Mybizz-Ecom's own features, f-059 to f-069, are scoped in their feature folders,
 | Customer portal (f-025) | My Orders, order tracking, downloads and return requests |
 | Dashboard and reports (f-005) | Sales figures alongside the common revenue and customer figures |
 | Files and R2 storage (f-008) | Product images and digital product files |
-| Sample data (f-015) | An Ecom sample set: a catalogue, stock, customers and three months of orders |
+| Sample data (f-015) | One sample business per trade group (decision 29): a physical goods shop, a digital goods shop and a trade supplier, each with a catalogue, stock, customers and three months of orders; the demo app uses the physical goods shop |
 
 ---
 
