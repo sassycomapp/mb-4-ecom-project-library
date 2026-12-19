@@ -71,9 +71,7 @@ Designed in [[[default:shared-features/shared-f-040/specification]]](C:/dev/proj
 - `preparing` → `cancelled`: the parcel is not sent; the parcel's units become unshipped again.
 - `delivered` and `cancelled` are terminal.
 
-**Collection orders** follow the same states: `shipped` means "ready for collection" (the customer is emailed), and `delivered` means collected.
-
-**Digital lines** need no shipment. When the order is placed, the customer receives a download link for each digital line. Each download is served by the server from the client's R2 bucket, counted in `download_count`, and refused after `selling_settings.digital_download_limit` downloads or after `download_expires_at`. A team member can reset the count and the date for a customer.
+**Collection orders** and **digital lines** are designed in [[[default:shared-features/shared-f-041/specification]]](C:/dev/project-library-global/shared-features/shared-f-041/specification.md): collections move `preparing`, `ready`, `collected`; downloads are served from the client's storage by signed addresses, within the line's download count and expiry date.
 
 ---
 
