@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-architecture-reference"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-c54ed60b"
 ---
 # Mybizz-Ecom — Architecture Reference
@@ -122,7 +122,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Demo reset: as [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 | Daily at 00:30 | f-014 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
 | Exchange rates fetched when published; storefront prices in other currencies recalculated at the official rate | Hourly in UTC; prices once per local date | f-034 |
-| Commerce timed changes (`mb-4-ecom-commerce-lifecycles.md`): stock holds released at expiry, carts marked abandoned with the one recovery email, carts expired after 30 days, gift cards expired | Every 5 minutes | f-039, f-060, f-067 |
+| Commerce timed changes (`mb-4-ecom-commerce-lifecycles.md`): stock holds released at expiry (`release_expired_stock_holds`, f-039 specification 1.2), carts marked abandoned with the one recovery email, carts expired after 30 days, gift cards expired | Every 5 minutes | f-039, f-060, f-067 |
 | Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
 | Automation: runs each due automation rule and task reminder | Every 15 minutes | f-021 |
 

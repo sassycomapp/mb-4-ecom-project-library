@@ -39,18 +39,7 @@ A product is deleted only when the product has never been in a cart or an order.
 
 ## 2. Stock reservation
 
-`stock_reservations.status`: `held`, `committed`, `released`.
-
-- **Created `held`** when a cart goes to payment, one row per cart line of a variant with `manage_stock` set. `stock_levels.reserved` rises by the quantity. `expires_at` = now + `selling_settings.cart_hold_minutes`.
-- `held` → `committed`: the cart's payment succeeds and the order is placed. The row gains `order_item_id`.
-- `held` → `released`: the hold expires, the payment fails, or the customer goes back to the cart. `reserved` falls by the quantity.
-- `committed` → `released`: the order line is shipped (the shipment also lowers `on_hand`) or the order is cancelled. `reserved` falls by the quantity.
-
-**Choosing the location.** Stock is reserved at `selling_settings.default_stock_location_id` when that location holds enough. Otherwise the stock is reserved at the active location with the most available stock. For a collection order, the stock is reserved at the pickup location.
-
-**Backorder.** A variant with `allow_backorder` set may be reserved beyond the variant's available stock. The order line is then shown to team members as awaiting stock.
-
-**Low-stock alert.** When available stock falls to or below the variant's threshold, the Owner and Managers receive one notification, and `low_stock_alerted_at` is set. The alert is not repeated until stock has risen above the threshold.
+Designed in [[[default:shared-features/shared-f-039/specification]]](C:/dev/project-library-global/shared-features/shared-f-039/specification.md) 1.2: a cart going to payment reserves its lines `held` until the checkout expires, `committed` when the order is placed, `released` when the payment fails or expires, the order is cancelled or the goods leave.
 
 ---
 
