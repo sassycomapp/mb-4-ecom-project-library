@@ -1,0 +1,12 @@
+---
+title: "mb-4-ecom-f-060-readme"
+updated: "2026-12-19"
+doc-id: "mb-ccf4b93d"
+---
+# mb-4-ecom-f-060 — Readme
+
+Mybizz-Ecom's own feature; its name and number are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md). The order the cart becomes is [[[default:shared-features/shared-f-040/specification]]](C:/dev/project-library-global/shared-features/shared-f-040/specification.md)'s (section 1.2 step 7); prices are [[[default:shared-features/shared-f-034/specification]]](C:/dev/project-library-global/shared-features/shared-f-034/specification.md) section 1.3.
+
+## Decisions of this feature
+
+- None of its own.
