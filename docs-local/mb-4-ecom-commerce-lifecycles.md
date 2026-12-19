@@ -62,14 +62,7 @@ Designed in [[[default:shared-features/shared-f-040/specification]]](C:/dev/proj
 
 ## 6. Shipment
 
-`shipments.status`: `preparing`, `shipped`, `delivered`, `cancelled`.
-
-- **Created `preparing`** when a team member chooses which unshipped units of an order go in a parcel, and from which location. A packing slip can be printed.
-- **Buying the label.** When Easyship is connected (f-042), the team member presses Buy label: the server sends the parcel's weight, size, addresses and chosen courier service to Easyship, and stores the returned label, tracking number, tracking link and label cost on the shipment. The label prints from the shipment. Easyship charges the client's own Easyship account; a label on the client's own courier account, linked through Easyship, is charged by that courier. When Easyship is not connected, the team member types the carrier and tracking number.
-- `preparing` → `shipped`: the team member enters the carrier and tracking number (or the collection is handed over). In one transaction, `on_hand` falls at the shipment's location, the reservations are released, `stock_movements` rows of reason `shipped` are written, `order_items.shipped_quantity` rises, and the customer receives the shipping email with the tracking link.
-- `shipped` → `delivered`: set when Easyship's tracking webhook reports delivery; marked by a team member; or automatically 14 days after shipping when neither has happened.
-- `preparing` → `cancelled`: the parcel is not sent; the parcel's units become unshipped again.
-- `delivered` and `cancelled` are terminal.
+Designed in [[[default:shared-features/shared-f-042/specification]]](C:/dev/project-library-global/shared-features/shared-f-042/specification.md): a shipment moves `preparing`, `shipped`, `delivered` or `cancelled`; Buy label through Easyship or tracking typed by hand; marking it shipped takes the goods out of stock and emails the tracking link; Easyship's tracking webhooks, a team member, or 14 days without news mark it delivered.
 
 **Collection orders** and **digital lines** are designed in [[[default:shared-features/shared-f-041/specification]]](C:/dev/project-library-global/shared-features/shared-f-041/specification.md): collections move `preparing`, `ready`, `collected`; downloads are served from the client's storage by signed addresses, within the line's download count and expiry date.
 
