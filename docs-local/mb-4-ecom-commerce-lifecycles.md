@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-commerce-lifecycles"
-updated: "2026-12-16"
+updated: "2026-12-19"
 doc-id: "mb-d483b49a"
 ---
 # Mybizz-Ecom — Commerce Lifecycles
@@ -138,13 +138,6 @@ Mybizz-Ecom uses the common payments feature and the payment provider Stripe. Ev
 
 ## 10. Dispute
 
-`order_disputes.status`: `open`, `evidence_submitted`, `won`, `lost`, `accepted`.
-
-- **Created `open`** when Stripe reports a dispute or chargeback by webhook. The Owner and Managers are alerted with the evidence deadline, and the order shows a dispute banner.
-- **Evidence.** The dispute screen gathers the order, the invoice, the accepted policy versions and acceptance time from the common consents record, the shipment's tracking number and delivery confirmation, and the customer's messages, ready to send to the payment provider.
-- `open` → `evidence_submitted`: a team member sends the evidence through the payment provider.
-- `open` → `accepted`: a team member accepts the dispute without contest. The disputed amount is recorded as a refund.
-- `evidence_submitted` → `won` / `lost`: set by the payment provider's webhook. A lost dispute is recorded as a refund. Terminal.
-- The Owner and Managers are reminded two days before `evidence_due_at` while the dispute is `open`.
+Designed in [[[default:shared-features/shared-f-036/specification]]](C:/dev/project-library-global/shared-features/shared-f-036/specification.md): the dispute follows Stripe's statuses, and a lost or accepted dispute is a chargeback with a Credit Note.
 
 ---
