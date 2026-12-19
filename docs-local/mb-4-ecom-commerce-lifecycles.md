@@ -45,66 +45,18 @@ Designed in [[[default:shared-features/shared-f-039/specification]]](C:/dev/proj
 
 ## 4. Order
 
-An order has three statuses, each answering one question:
+Designed in [[[default:shared-features/shared-f-040/specification]]](C:/dev/project-library-global/shared-features/shared-f-040/specification.md): statuses, placing, counter and team orders, pay on invoice, cancellation, completion and the order viewer. Mybizz-Ecom adds:
 
-| Column | Question | Values |
-|---|---|---|
-| `status` | Where is the order as a whole? | `draft`, `placed`, `completed`, `cancelled` |
-| `payment_status` | Has the order been paid? | `unpaid`, `paid`, `partially_refunded`, `refunded` |
-| `fulfilment_status` | Has the order been sent? | `not_shipped`, `partially_shipped`, `shipped`, `delivered` |
-
-### 4.1 Status
-
-- **Created `placed`** when an online cart's payment succeeds, or when gift cards cover the cart's whole total. In the same transaction: the order number is taken from `selling_counters`, the order's currency is recorded, the lines are copied with the lines' snapshots, reservations are committed, discount redemptions are recorded and `used_count` raised, the customer is matched to a contact by email or a new contact is created (source `order`), the paid invoice is issued through the common invoicing feature, and the order confirmation email is queued.
-- **Created `placed` on invoice** when a signed-in business customer whose contact has `pay_on_invoice_allowed` set chooses Pay on invoice (f-032). No payment provider payment is opened. In one transaction the order is placed as above, with `payment_status` `unpaid` and `pay_on_invoice` set, and the invoice is issued with the contact's `payment_terms_days` and sent. The common invoicing feature sends overdue reminders, and the recorded payment of the invoice moves the order to `paid`. Mybizz offers no credit applications, credit accounts or credit limits; whether a customer may pay on invoice terms is the client's decision, per contact.
-- **Created `draft`** when a team member builds an order for a customer (by phone, in person or for a trade customer). A draft holds no stock and can be edited freely.
-- `draft` → `placed`: the team member places the order. Stock is reserved and committed at once. The order is either paid by a payment link sent to the customer, or marked paid by cash or bank transfer through the common payments feature.
-- `placed` → `completed`: every physical line is delivered or collected, and every digital line has been made available. Sets `completed_at`. Returns remain possible within the return window.
-- `draft` → `cancelled`: discarded.
-- `placed` → `cancelled`: only while nothing has been shipped. Reservations are released, discount redemptions are reversed and `used_count` lowered, a paid order is refunded in full (section 5), and the customer is emailed. Sets `cancelled_at` and `cancel_reason`.
-- `completed` and `cancelled` are terminal.
-
-### 4.2 Payment status
-
-- `unpaid` → `paid`: the order's payments reach the order total.
-- `paid` → `partially_refunded`: a refund less than the amount paid succeeds.
-- `paid` / `partially_refunded` → `refunded`: refunds reach the amount paid.
-
-### 4.3 Fulfilment status
-
-Worked out from the order's shipments every time a shipment changes:
-
-- `not_shipped`: no line shipped.
-- `partially_shipped`: some physical units shipped, some not.
-- `shipped`: every physical unit shipped.
-- `delivered`: every shipment delivered or collected.
-
-An order with only digital lines goes straight to `delivered` when the order is placed.
-
-### 4.4 Permitted actions in the order viewer
-
-| Status | Edit lines | Place | Create shipment | Mark delivered | Refund | Start return | Cancel | Resend confirmation |
-|---|---|---|---|---|---|---|---|---|
-| Draft | Yes | Yes | No | No | No | No | Yes | No |
-| Placed, not shipped | No | No | Yes | No | Yes | No | Yes | Yes |
-| Placed, partly or fully shipped | No | No | Yes, for unshipped units | Yes | Yes | Yes | No | Yes |
-| Completed | No | No | No | No | Yes | Yes, within the return window | No | Yes |
-| Cancelled | No | No | No | No | No | No | No | No |
+- **Created from the cart.** The order is drafted from the cart when the cart goes to payment, in place of Buy now (specification 1.2 step 7), and placed when the payment succeeds or when gift cards cover the whole total.
+- **At placing**, in the same transaction: discount redemptions are recorded and `used_count` raised; gift-card amounts are taken.
+- **At cancellation**: discount redemptions are reversed and `used_count` lowered.
+- **Fulfilment status** is worked out from the order's shipments every time a shipment changes; `delivered` when every shipment is delivered or collected.
 
 ---
 
 ## 5. Payment
 
-Mybizz-Ecom uses the common payments feature and the payment provider Stripe. Every payment, refund and chargeback is a row of the common `payments` table, linked from `sales_orders.payment_ids`. Financial records never link back to orders.
-
-- **Opening a payment.** When the cart goes to payment, the server creates a checkout with the payment provider for the cart's total, less any gift card amount, in the cart's currency and stores the checkout reference in `carts.gateway_session_ref`. Card details never reach Mybizz ([[[default:adr-global/adr-payment-security-boundary-vault|Payment Security Boundary]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md)).
-- **The books.** When Stripe reports a payment or refund, the common payments feature records the system-currency amount the provider paid in or took out (`payments.system_amount`), and the order's `system_amount` follows. The client's accounts and reports use `system_amount` only.
-- **Charged at once.** The payment is captured when the customer pays. Mybizz does not hold authorised-but-uncaptured payments.
-- **Tax record.** With `stripe_tax`, the order's tax calculation is recorded as a Stripe Tax transaction when the order is placed, and reversed in proportion with every refund, so the client's tax reports in Stripe match Mybizz-Ecom.
-- **Succeeded.** The payment provider's webhook marks the payment `succeeded`. The webhook's background task places the order (section 4.1) in one transaction.
-- **Failed.** The payment is `failed`, the cart returns to `active` and the customer may try again.
-- **Late payment.** If a payment succeeds after the cart's hold has expired, the server tries to reserve the stock again inside the same transaction that places the order. If the stock is still available, the order is placed as normal. If not, the payment is refunded in full at once, and the customer and the Owner are emailed.
-- **Refunds.** A refund is made from the order or from a return, for any amount up to the amount paid less earlier refunds. The refund is made in the order's currency, through the payment provider that took the payment, or recorded as a manual refund for cash or bank transfer, and is a `payments` row of `kind` `refund`. A Credit Note is issued and linked in `sales_orders.credit_note_ids`; the invoice is never changed. `sales_orders.refunded_total` and `payment_status` follow.
+Designed in [[[default:shared-features/shared-f-040/specification]]](C:/dev/project-library-global/shared-features/shared-f-040/specification.md) 1.4 with the common payments feature: Checkout opened for the order's total less any gift-card amount, the order placed by Stripe's signed webhook, a late payment re-reserved or refunded, refunds with Credit Notes, and the order's `system_amount`.
 
 ---
 
