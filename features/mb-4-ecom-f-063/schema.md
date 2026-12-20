@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-063-schema"
-updated: "2026-12-16"
+updated: "2026-12-20"
 doc-id: "mb-17ff643e"
 ---
 # mb-4-ecom-f-063 — Schema
@@ -16,17 +16,21 @@ A return of items from one order (f-063).
 | `order_id` | link → sales_orders | |
 | `contact_id` | link → contacts | |
 | `status` | string | `requested` / `approved` / `received` / `closed` / `rejected` / `cancelled` |
+| `kind` | string | `cancellation` / `fault` / `policy` (scope rule 1) |
 | `requested_by` | string | `customer` / `team` |
-| `resolution` | string | `refund` / `replacement` |
+| `resolution` | string | `refund` / `replacement` / `repair` / `price_reduction` / `none` |
 | `return_location_id` | link → stock_locations | Where the items are sent back to |
 | `return_tracking_number` | string | |
-| `refund_amount` | number | In cents of the order's currency; set at approval, confirmed at receipt |
-| `refund_shipping` | bool | True: the original delivery charge is refunded too |
-| `is_cancellation` | bool | True: a consumer's cancellation within the statutory period of the order's consumer rule set |
-| `return_label_file_id` | link → files | A prepaid return label bought through the courier practitioner |
+| `refund_amount` | number | In cents of the order's currency; set at closing (also a price reduction) |
+| `no_remedy_reason` | string | Required for `none` |
+| `deduction_amount` | number | Cancellation only: loss of value from handling, in cents |
+| `deduction_reason` | string | |
+| `refund_shipping` | bool | True: delivery is refunded too (specification 1.2 step 3) |
+| `return_label_file_id` | link → files | A prepaid return label (f-042) |
+| `return_label_cost` | number | In cents of the system currency |
 | `proof_of_posting_at` | datetime | When the customer gave proof of sending the goods back |
-| `refund_due_by` | datetime | For a cancellation: the earlier of received date and proof of posting, plus `refund_deadline_days` |
-| `refund_payment_id` | link → payments | The refund, once made |
+| `refund_due_by` | datetime | For a cancellation: the earlier of receipt and proof of posting, plus f-037's refund deadline days |
+| `credit_note_id` | link → credit_notes | The refund's Credit Note (f-040 `refund_order`) |
 | `replacement_order_id` | link → sales_orders | For `replacement` |
 | `customer_note` | string | |
 | `internal_note` | string | |
@@ -48,8 +52,17 @@ The order lines and quantities in one return (f-063).
 | `order_item_id` | link → order_items | |
 | `quantity` | number | Requested |
 | `received_quantity` | number | |
-| `reason` | string | `wrong_size` / `not_as_described` / `damaged` / `faulty` / `changed_mind` / `other` |
+| `reason` | string | `wrong_size` / `not_as_described` / `damaged` / `faulty` / `changed_mind` / `other`; empty for a cancellation |
 | `condition` | string | Set at receipt: `restock` / `damaged` |
 | `note` | string | |
+| `photo_file_ids` | links → files | Up to 3, in `returns/{id}/` |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
+
+## Settings
+
+Keys of the common `config` table (f-004) that this feature owns.
+
+| Key | Type | Notes |
+|---|---|---|
+| `return_photos_last_run` | date | Local date of the last `remove_return_photos` run |
