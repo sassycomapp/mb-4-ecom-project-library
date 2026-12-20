@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-061-specification"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-65cd91cc"
 ---
 # mb-4-ecom-f-061 — Specification
@@ -28,7 +28,7 @@ Rule numbers are those of `scope.md`.
 1. Pay calls `place_checkout(cart_token, choices)`, counted against `check_rate("checkout:"+IP hash, 20, 1 hour)` (f-009). On the server it:
    - re-reads the cart and re-prices every line (f-060), the delivery option (f-042), the discount (f-064) and the gift card (f-067); a change is shown to the shopper with "Prices or availability have changed" and Pay must be pressed again;
    - checks the zone, the acceptances (`acceptance_needed`) and the f-037 box where needed;
-   - calls f-040 `start_order_checkout` with the cart's lines (f-060 `cart_lines_for_order`), the buyer, delivery method, address, delivery line, the discount and gift-card lines and the note; f-040 drafts the order, holds stock, records the acceptances and opens Stripe Checkout (f-032) with `expires_at`;
+   - calls f-040 `start_order_checkout` with the cart's lines (f-060 `cart_lines_for_order`), the buyer, delivery method, address, delivery line, the discount shares (f-064 `price_discounts`), the gift-card amount (f-067) and the note; f-040 drafts the order, holds stock, records the acceptances and opens Stripe Checkout (f-032) with `expires_at`;
    - calls f-060 `attach_order(cart, order)` and returns the Checkout address.
 2. A gift card covering the whole total, or Pay on invoice for a signed-in contact with `pay_on_invoice_allowed`, places the order without Checkout (f-040 specification 1.2 step 5; f-067).
 3. Stripe returns the shopper to `/checkout/done/{order_token}`, which shows "Payment received, confirming your order" until f-040 places the order on the signed webhook, then the order number and summary; the page polls every 3 seconds for up to 2 minutes, then says the confirmation email will follow. Cancel on Stripe's page returns to `/checkout` with the cart.

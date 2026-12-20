@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-064-schema"
-updated: "2026-12-16"
+updated: "2026-12-20"
 doc-id: "mb-dc8f6570"
 ---
 # mb-4-ecom-f-064 — Schema
@@ -12,12 +12,14 @@ A discount code or an automatic discount (f-064).
 
 | Column | Type | Notes |
 |---|---|---|
-| `code` | string | Unique, upper case; empty for an automatic discount |
+| `code` | string | Unique ignoring case, stored upper case; empty for an automatic discount |
 | `title` | string | Shown to the customer |
 | `is_automatic` | bool | True: applied without a code when the discount's conditions are met |
+| `public_sale` | bool | Set on save (specification 1.1 step 2): applied through the price |
 | `type` | string | `percentage` / `fixed_amount` / `free_shipping` / `buy_x_get_y` |
-| `value` | number | Percentage, or amount in cents of the system currency, converted for display |
-| `applies_to` | string | `order` / `products` / `categories` / `collections` |
+| `value` | number | Percentage, or amount in minor units of the system currency (per unit for product discounts), converted by f-034 |
+| `applies_to` | string | `order` / `products` / `categories` / `collections` / `delivery` (for `free_shipping`) |
+| `zone_ids` | links → sales_zones | For `free_shipping`: the zones it applies to; empty: all |
 | `product_ids` | links → products | For `products` |
 | `category_ids` | links → product_categories | For `categories` |
 | `collection_ids` | links → product_collections | For `collections` |
@@ -28,9 +30,8 @@ A discount code or an automatic discount (f-064).
 | `first_order_only` | bool | Only a customer's first order |
 | `usage_limit` | number | Optional; total uses allowed |
 | `usage_limit_per_customer` | number | Optional |
-| `used_count` | number | |
 | `combinable` | bool | True: may be used with other discounts |
-| `status` | string | `draft` / `active` / `ended` |
+| `status` | string | `draft` / `active` / `ended`; scheduled, expired and used up are worked out (specification 1.1 step 1) |
 | `starts_at` | datetime | |
 | `ends_at` | datetime | |
 | `created_at` | datetime | |
@@ -45,7 +46,8 @@ Each use of a discount by an order (f-064).
 | `discount_id` | link → discounts | |
 | `order_id` | link → sales_orders | |
 | `contact_id` | link → contacts | |
-| `amount` | number | In cents of the order's currency |
-| `status` | string | `applied` / `reversed` (the order was cancelled) |
+| `amount` | number | Saving, in minor units of the order's currency |
+| `status` | string | `held` (checkout open) / `applied` (order placed) / `released` |
+| `code` | string | The code entered, as typed |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
