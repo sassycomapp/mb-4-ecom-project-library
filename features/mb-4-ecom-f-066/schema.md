@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-066-schema"
-updated: "2026-12-16"
+updated: "2026-12-20"
 doc-id: "mb-85bc07fa"
 ---
 # mb-4-ecom-f-066 — Schema
@@ -13,12 +13,12 @@ A product feed: the list of the shop's products that a sales channel reads on a 
 | Column | Type | Notes |
 |---|---|---|
 | `channel` | string | `google` (Google Merchant Center: Google Shopping and free listings) / `meta` (Facebook and Instagram shops) / `tiktok` (TikTok catalogue) |
-| `country_code` | string | ISO 3166-1 alpha-2; the target country, whose currency, prices, tax and delivery the feed shows |
-| `feed_token` | string | Random, unguessable part of the feed's web address |
+| `country_code` | string | ISO 3166-1 alpha-2; the target country, whose currency, prices, tax display and delivery the feed shows |
+| `feed_token` | string | 32 random bytes, URL-safe; the feed's address part; replaceable |
 | `enabled` | bool | |
-| `file_id` | link → files | The latest feed file, rebuilt every hour |
 | `built_at` | datetime | |
 | `last_read_at` | datetime | When the channel last fetched the feed |
-| `item_count` | number | Products in the latest feed |
+| `item_count` | number | Lines in the latest feed (f-008 `feeds/{feed_id}`) |
+| `warnings` | simpleObject | Lines left out and their reasons; delivery and language warnings |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |

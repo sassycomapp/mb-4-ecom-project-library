@@ -1,17 +1,62 @@
 ---
 title: "mb-4-ecom-f-066-specification"
-updated: "2026-12-16"
+updated: "2026-12-20"
 doc-id: "mb-3caaed1f"
 ---
 # mb-4-ecom-f-066 — Specification
 
-The record's lifecycle, under the rules for every lifecycle in `mb-4-ecom-commerce-lifecycles.md`.
+Rule numbers are those of `scope.md`.
 
-- **Built every hour** by a scheduled task, for every enabled feed: one line per published variant of each product with `in_product_feeds` set, with the title, description, link to the product page, image, price and sale price in the target country's currency, availability from stock, brand, condition, barcode, Google product category, and the delivery charge of the zone and the Stripe Tax figure for the target country. The file is stored in the client's R2 bucket through `files`.
-- **Read by the channel.** The client pastes the feed's web address into Google Merchant Center, Meta Commerce Manager or TikTok Catalog Manager once. Each channel then fetches the feed on the channel's own schedule, and `last_read_at` records each fetch.
-- **Selling.** Shoppers who click a product on Google, Facebook, Instagram or TikTok land on the product page of the client's own shop and buy there, through the client's own checkout.
-- **Changes reach the channels** within an hour plus the channel's own fetch interval: a price change, a sold-out variant or an archived product.
+## 1. Behaviour
 
----
+### 1.1 Feeds (f-066.1)
 
-*End of `mb-4-ecom-commerce-lifecycles`*
+1. Marketing → Product feeds lists feeds with channel, country, line count, last built, last read and warnings. `save_feed(channel, country)` refuses a country with no active zone or no active posting option (`no_delivery`, f-065 `zone_for`) and a second feed for the same channel and country (`exists`). On save, `feed_token` is 32 random bytes, URL-safe; the screen shows the address `/_/api/feeds/{feed_token}` and the steps for the channel.
+2. `new_feed_address(feed)` replaces the token; the old address answers 404.
+3. The task `build_feeds` runs hourly, and does nothing in demo mode (f-014): for each enabled feed it writes the file to f-008 `feeds/{feed_id}` (replacing the last), and sets `built_at`, `item_count` and `warnings` (lines left out, with the reason: no image, no price, live-rate delivery only).
+4. The endpoint `/_/api/feeds/{token}` returns the latest file with its content type, sets `last_read_at`, and counts against f-009 `check_rate("feed:"+token, 60, 1 hour)`. A feed not read for 30 days shows a warning.
+
+### 1.2 What a feed contains (f-066.2)
+
+1. Lines: each `active` variant of each `published` product with `in_product_feeds`, with at least one image and a price above zero, that requires shipping (rule 2), and is not a sample row (f-015 `is_sample`; f-015 specification 1.3 leaves sample rows out of feeds).
+2. Fields, Google format (RSS 2.0 with the `g:` namespace; Google and Meta):
+   - `id`: the SKU, else the variant id; `item_group_id`: the product id; `title` (product title and the variant's option values), `description` (text only, 5,000 characters), `link` (the product page with the variant chosen), `image_link` and up to 10 `additional_image_link` (the images' public addresses, f-029);
+   - `availability`: `in_stock`, `out_of_stock` or `backorder` (f-039); `condition`, `brand`, `google_product_category` (f-038);
+   - `gtin` when `barcode` is a valid GTIN-8, -12, -13 or -14 (check digit), else `identifier_exists` `no`;
+   - `color`, `size`, `material`, `pattern` from options with those names in any of the five languages (f-006 phrase keys);
+   - `price` and `sale_price` (rules 3 and 4): f-034 `price_in(variant, customer_currency(country), country)` with no contact and quantity 1; when f-037 `reference_price(variant)` returns a price, `price` is it, converted at the same rate, and `sale_price` the current price;
+   - `shipping` (country, service, price): the lowest-priced flat or weight-band option of the country's zone for the variant's `weight_grams`, 0 where the item's price reaches its `free_over_amount`; left out where the zone has live-rate options only (a warning tells the client to set delivery in the channel);
+   - `shipping_weight` from `weight_grams`.
+3. Fields, TikTok format (CSV with TikTok's catalogue parameter names): the same values under TikTok's names (`sku_id`, `item_group_id`, `title`, `description`, `availability`, `condition`, `price`, `sale_price`, `link`, `image_link`, `additional_image_link`, `brand`, `gtin`), without `shipping`.
+4. Text is escaped for XML or quoted for CSV; a CSV cell beginning with `=`, `+`, `-`, `@`, a tab or a carriage return is prefixed with `'`.
+
+## 2. Server functions
+
+| Function | Roles | Inputs | Result | Errors |
+|---|---|---|---|---|
+| `list_feeds` | Owner, Manager, Admin | — | Feeds | — |
+| `save_feed`, `set_feed_enabled`, `new_feed_address`, `delete_feed` | Owner, Manager | Feed | Feed with address | `no_delivery`, `exists`, `too_many` |
+
+Server-only: the task `build_feeds` (hourly); the endpoint `/_/api/feeds/{token}`.
+
+## 3. Data flow
+
+| Data | Read | Written |
+|---|---|---|
+| Products, variants, images (f-038, f-029), stock (f-039), prices (f-034, f-037), delivery (f-042, f-065) | `build_feeds` | Their features |
+| `product_feeds` | Feed screen, endpoint | This feature |
+| f-008 `feeds/{feed_id}` | Endpoint | `build_feeds` |
+
+## 4. Integrations
+
+| Service | Use | When it fails |
+|---|---|---|
+| Google Merchant Center, Meta Commerce Manager, TikTok Catalog Manager | Fetch the feed on their schedules | Mybizz is not told; the screen shows "not read for 30 days" |
+
+## 5. Security
+
+- A feed holds only public catalogue data. Its address has a random part so it is not crawled, can be replaced, and is rate-limited.
+
+## 6. Text and languages
+
+Feed text in the language the products are written in (f-038); a warning shows when the target country's main language differs, since a channel may refuse it.
