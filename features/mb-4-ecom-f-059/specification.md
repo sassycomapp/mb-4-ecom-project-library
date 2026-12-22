@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-059-specification"
-updated: "2026-12-19"
+updated: "2026-12-22"
 doc-id: "mb-567faf0c"
 ---
 # mb-4-ecom-f-059 — Specification
@@ -11,7 +11,7 @@ Rule numbers are those of `scope.md`. Transitions follow the rules for every lif
 
 ### 1.1 Price lists (f-059.1)
 
-1. Products → Price lists (Owner, Manager) lists price lists by status. `save_price_list(list)` sets title, description, `type` (`sale` / `override`), `segment_id` (empty: every customer), `starts_at` and `ends_at`; `save_list_prices(list, rows)` sets per variant a `price` in minor units of the system currency excluding tax, and an optional `min_quantity` (2 or more). A CSV import takes SKU, price and minimum quantity. A `sale` list has no segment and no minimum quantity (`invalid`).
+1. Products → Price lists (Owner, Manager) lists price lists by status. `save_price_list(list)` sets title, description, `type` (`sale` / `override`), `segment_id` (empty: every customer), `starts_at` and `ends_at`; `save_list_prices(list, rows)` sets per variant a `price` in minor units of the system currency excluding tax, and an optional `min_quantity` (2 or more). A CSV import takes SKU, price and minimum quantity, and is refused while f-012 `imports_paused()`. A `sale` list has no segment and no minimum quantity (`invalid`).
 2. Lifecycle of `price_lists.status`:
    - `draft` → `scheduled` by `activate_price_list` when `starts_at` is in the future, or → `active` when it is empty or past;
    - `scheduled` → `active` when `starts_at` passes;
@@ -37,7 +37,7 @@ Rule numbers are those of `scope.md`. Transitions follow the rules for every lif
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
 | `list_price_lists`, `get_price_list` | Owner, Manager | Filters | Lists with prices | — |
-| `save_price_list`, `save_list_prices`, `import_list_prices` | Owner, Manager | List, rows | List | `invalid`, `limit_reached`, `unknown_sku` |
+| `save_price_list`, `save_list_prices`, `import_list_prices` | Owner, Manager | List, rows | List | `invalid`, `limit_reached`, `unknown_sku`, `imports_paused` |
 | `activate_price_list`, `end_price_list` | Owner, Manager | List | List | `invalid_transition` |
 
 Server-only: `price_for` and its registration; the task `advance_price_lists` (every 5 minutes).
