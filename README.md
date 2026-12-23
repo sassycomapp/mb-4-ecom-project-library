@@ -1,38 +1,55 @@
 ---
 title: "README"
-document: README — project-library [mb4ecom]
 doc-id: "mb-41a7b3cc"
-updated: "2026-12-17"
-state: Live
-date-created: 2026-07-27T115406+0200
+updated: "2026-12-23"
 ---
-
 # Mybizz-Ecom (mb-4-ecom) — Project Library
 
-The documentation repository of Mybizz-Ecom, the e-commerce application of Mybizz. The code is built by PDLF into the `mb-4-ecom` app repositories.
+The project library of Mybizz-Ecom (`mb-4-ecom`), the Mybizz online shop and back office for businesses that sell goods. It holds every document, decision and PDLF record of the project, and is the GBrain source `mb-4-ecom-project-library`. It holds no application code: the code is in `mb-4-ecom-app1`, `mb-4-ecom-app2`, `mb-4-ecom-app3` and `mb-4-ecom-deploy`, in the folders beside it.
 
-## Context documents
+The repository is public. No secret, key or client data is ever committed to it.
 
-| Document | What the document holds |
+## Start here
+
+| Document | What it holds |
 |---|---|
-| `docs-local/mb-4-ecom-concept.md` | What Mybizz-Ecom is, who Mybizz-Ecom serves, the hard rules, the price (£119 a month, £1,190 a year; Enterprise £299 a month, £2,990 a year) and the market position |
-| `docs-local/mb-4-ecom-architecture-reference.md` | The architecture decisions and facts that govern mb-4-ecom: the build standard |
-| `docs-local/mb-4-ecom-architecture-explainer.md` | How Mybizz-Ecom is built and why, in plain language |
-| `docs-local/mb-4-ecom-feature-list.md` | How Mybizz-Ecom uses the shared features, in the numbers of the suite feature register |
-| `docs-local/mb-4-ecom-commerce-lifecycles.md` | The rules for every lifecycle, and the lifecycles of products, stock reservations, orders, payments, shipments and disputes; the other records' lifecycles are in their feature folders |
+| `AGENTS.md` | The rules every agent follows in this library |
+| [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-concept]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-concept.md) | What Mybizz-Ecom is, who it serves, its hard rules and its price |
+| [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-architecture-reference]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-architecture-reference.md) | The architecture decisions and facts that govern the build: the build standard |
+| [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-architecture-explainer]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-architecture-explainer.md) | How Mybizz-Ecom is built and why, in plain language |
+| [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-feature-list]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-feature-list.md) | How Mybizz-Ecom uses the shared features, in the numbers of the suite feature register |
+| [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-commerce-lifecycles]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-commerce-lifecycles.md) | The rules for every lifecycle, and the lifecycles of products, stock reservations, orders, payments, shipments and disputes; the other records' lifecycles are in their feature folders |
 
 ## Folders
 
-| Folder | What the folder holds |
+| Folder | What it holds |
 |---|---|
-| `docs-local/` | The context documents above |
-| `features/` | Mybizz-Ecom's own features and its adaptations of shared features, one folder each (`docstd-feature-organisation` in `project-library-global`) |
-| `docs/agents/` | Agent working notes |
-| `pre-project/` | Pre-project documents |
-| `pdlf-outputs/` | One folder per PDLF step, for the reports each step produces |
-| `pdlf-temp/` | Temporary PDLF working files |
-| `wip/` | Work in progress; git-ignored, never committed |
+| `adr-local\` | Decisions about the project as a whole. A decision about one feature is in that feature's folder |
+| `assets-local\` | The source files of the brand: logos, images and fonts |
+| `docs\` | `agents\`: the configuration of the Matt Pocock skills |
+| `docs-local\` | The project's own working documents, listed above; the design folder of every run in `design\`; the documents of each release in `releases\` |
+| `docs-standard-local\` | The standard documents every project keeps, modelled on `project-library-global\docs-standard-global\` |
+| `features\` | The project's own features and its adaptations of shared features, one folder each |
+| `guides-local\` | The client-facing guides and the video scripts |
+| `legal-local\` | The default clauses the clause builder offers the client, and Mybizz's agreements with the client: blank texts only, never a signed agreement or a client's details |
+| `pdlf-outputs\` | One folder per PDLF step (`a01` to `f46`): the Step Receipt, the test evidence and a copy of every output |
+| `pdlf-tickets\` | The build tickets, one markdown file each |
+| `planned-work\` | The project's planned work, one file per task, each stating why it waits and what releases it. A finished task's file is deleted |
+| `policy-local\` | Policies that belong to this project only |
+| `pre-project\` | The three pre-project files of a new application |
+| `prompts-local\` | Prompts that belong to this project only |
+| `reference-platform-local\` | A reference platform's source code, documentation and notes. Never committed |
+| `reports-local\` | Reports from skills run outside a PDLF step, one folder per skill family |
+| `sessions\` | Session pages written at close-out |
+| `specifications-local\` | Specifications that belong to this project only |
+| `standard-operating-procedures-local\` | Procedures that belong to this project only |
+| `temp\` | Temporary files. Never committed |
+| `templates-local\` | Templates that belong to this project only |
+| `wip\` | Work not yet in its permanent place |
+| `.out-of-scope\` | Ideas the triage skill set aside as out of scope |
 
-## Status
+## How this library is worked on
 
-Mybizz-Ecom has no PDLF run yet; the state of its scoping is in `project-library-global\planned-work\scoping-operation.md`. Mybizz-Ecom builds every global feature it uses from its one design in `project-library-global`.
+Claude Code works on the project in its workspace, `Projects-Ecom`, which loads `AGENTS.md`. PDLF runs from `C:\pdlf` and writes here only what belongs to this project. Only David commits, with `commit-all.sh`.
+
+The features each project uses are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md). How feature folders are organised is in [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md).

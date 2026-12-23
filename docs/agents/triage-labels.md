@@ -1,23 +1,16 @@
 ---
 title: "triage-labels"
-document: Triage Labels
 doc-id: "mb-f56caed2"
-updated: "2026-10-06"
-state: Live
-date-created: 2026-07-25T214644+0200
+updated: "2026-12-23"
 ---
-# Triage Labels
+# Triage labels
 
-The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings used in this repo's issue tracker.
+The skills use five triage roles. This library uses the same five strings, which are also the values the PDLF ledger's `triage_findings` table accepts.
 
-| Label in skills | Label in our tracker | Meaning                                  |
-| ---------------- | -------------------- | ---------------------------------------- |
-| `needs-triage`   | `needs-triage`       | Maintainer needs to evaluate this issue  |
-| `needs-info`     | `needs-info`         | Waiting on reporter for more information |
-| `ready-for-agent`| `ready-for-agent`    | Fully specified, ready for an AFK agent  |
-| `ready-for-human`| `ready-for-human`    | Requires human implementation            |
-| `wontfix`        | `wontfix`            | Will not be actioned                     |
-
-When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
-
-Edit the right-hand column to match whatever vocabulary you actually use.
+| Label in skills | Label in this library | Meaning |
+|---|---|---|
+| `needs-triage` | `needs-triage` | David needs to evaluate it |
+| `needs-info` | `needs-info` | Waiting for more information |
+| `ready-for-agent` | `ready-for-agent` | Fully specified, ready for an agent |
+| `ready-for-human` | `ready-for-human` | Needs David's own work |
+| `wontfix` | `wontfix` | Will not be done |

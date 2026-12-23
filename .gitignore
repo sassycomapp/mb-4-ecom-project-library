@@ -32,7 +32,10 @@ _capability_check_*.md
 
 .opencode/
 .gstack/
-wip/
+graphify-out/
+
+# Reference platform material: research only, never committed
+reference-platform-local/*
 
 # Archive folders stay on the PC only
 archive/

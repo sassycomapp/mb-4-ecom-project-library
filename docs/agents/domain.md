@@ -1,52 +1,27 @@
 ---
 title: "domain"
-document: Domain Docs
 doc-id: "mb-7efb8e65"
-updated: "2026-10-06"
-state: Live
-date-created: 2026-07-25T214644+0200
+updated: "2026-12-23"
 ---
-# Domain Docs
+# Domain docs
 
-How the engineering skills should consume this repo's domain documentation when exploring the codebase.
+How the engineering skills read this business's domain documents.
 
-## Two-repo architecture
+## Layout
 
-This application spans two repos:
+Single context. The business has one vocabulary and one set of decisions, shared by all its apps.
 
-- **`mb4ecom-project-library`** (this repo) — planning, documentation, ADRs, wireframes, design artefacts. PDLF-managed.
-- **`mb4ecom`** — live application code (Python/Anvil). Built on Anvil.works.
-
-Both repos apply to the same application. When a skill needs implementation context, read from `mb4ecom`. When it needs architectural decisions or design context, read from this repo.
+- **The glossary:** `docs-local/GLOSSARY.md`.
+- **The decisions:** `adr-local/`. Global decisions are in `project-library-global` and are referenced, never copied. Each decision is one file, `adr-{kebab-case-name}.md`, as `spec-nomenclature` names it, written in the format of the `domain-modeling` skill's `ADR-FORMAT.md`.
+- **The code:** in the app folders beside this library, `mb-4-ecom-app1`, `mb-4-ecom-app2`, `mb-4-ecom-app3` and `mb-4-ecom-deploy`. Read code there directly.
 
 ## Before exploring, read these
 
-- **`CONTEXT.md`** at the repo root — domain glossary and key concepts (create lazily via `/domain-modeling` when needed).
-- **`adr/`** at the repo root — Architecture Decision Records.
+- `docs-local/GLOSSARY.md`
+- the decisions in `adr-local/` that concern the task
 
-If any of these files don't exist, **proceed silently**. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms or decisions actually get resolved.
+If either does not exist yet, carry on without it. Step 16 creates the glossary and the decisions as terms and decisions are settled.
 
-## File structure
+## Use the glossary's words
 
-Single-context repo:
-
-```
-/
-├── CONTEXT.md                ← domain glossary (created lazily)
-├── adr/                      ← Architecture Decision Records
-├── docs/
-│   └── agents/               ← Agent configuration
-├── pre-project/              ← Developer's first-thoughts (PDLF input)
-├── pdlf/                     ← PDLF orchestrator artifacts
-├── wireframes/               ← HTML wireframes
-├── screens/                  ← Screen HTML mockups
-└── wip/                      ← Work in progress
-```
-
-## Use the glossary's vocabulary
-
-When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in `CONTEXT.md`. Don't drift to synonyms the glossary explicitly avoids.
-
-## Flag ADR conflicts
-
-If your output contradicts an existing ADR, surface it explicitly rather than silently overriding.
+When anything you write names a domain concept (a ticket title, a proposal, a test name), use the term exactly as `GLOSSARY.md` defines it, never a synonym.

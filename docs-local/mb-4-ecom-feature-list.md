@@ -1,11 +1,11 @@
 ---
 title: "mb-4-ecom-feature-list"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-3bf9089c"
 ---
 # Mybizz-Ecom — Feature List
 
-Every feature of Mybizz-Ecom: the trade part of `mb-4-ecom`, the part that makes a Mybizz application an online shop. Feature numbers are those of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`, which leads the build to each feature's folder.
+Every feature of Mybizz-Ecom: the trade part of `mb-4-ecom`, the part that makes a Mybizz application an online shop. Feature numbers are those of the suite feature register, `project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`, which leads the build to each feature's folder.
 
 **Part:** trade. Everything else a client of `mb-4-ecom` receives (website, team and roles, CRM, email, marketing, invoicing and payments, accounts, AI and voice, customer portal, dashboard, data ownership, security, design and support) is the common part of every Mybizz application, designed once in `project-library-global` for every Mybizz application.
 

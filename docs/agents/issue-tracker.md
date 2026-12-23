@@ -1,47 +1,40 @@
 ---
 title: "issue-tracker"
-document: "Issue tracker: Local markdown"
 doc-id: "mb-ad3c1b94"
-updated: "2026-10-06"
-state: Live
-date-created: 2026-07-25T214644+0200
+updated: "2026-12-23"
 ---
-# Issue tracker: Local markdown
+# Issue tracker: local markdown
 
-Issues and specs for this repo live as markdown files under `.scratch/`. This is a PDLF-managed project — PDLF's `/to-tickets` step (`to-tickets` skill) uses this tracker.
+Tickets for this business live as markdown files in `pdlf-tickets/`, in this project library. They are never placed in an app repository: tickets are documentation, and code and documentation are never mixed. Every repository is public, so a ticket never holds a secret, a key or client data.
 
 ## Conventions
 
-- **Create an issue**: create a markdown file at `.scratch/<feature>/<issue-slug>.md`. Use YAML frontmatter for metadata (title, status, labels).
-- **Read an issue**: read the markdown file directly.
-- **List issues**: glob `.scratch/**/` for markdown files; filter by frontmatter fields.
-- **Comment on an issue**: append to the markdown file under a `## Comments` section with a timestamp.
-- **Apply / remove labels**: edit the `labels` field in the frontmatter.
-- **Close**: set `status: closed` in the frontmatter.
+- **Create a ticket:** create `pdlf-tickets/<run>/<ticket-slug>.md`, where `<run>` is `app{n}` for the whole application or the feature's short name. Use the frontmatter below.
+- **Read a ticket:** read the file.
+- **List tickets:** list the markdown files in `pdlf-tickets/` and filter by their frontmatter.
+- **Comment:** append to the file under `## Comments`, with the date.
+- **Labels:** edit the `labels` field. The labels are in `docs/agents/triage-labels.md`.
+- **Close:** set `status: closed`.
 
 ## File template
 
 ```yaml
 ---
-title: "Issue title"
+title: "Ticket title"
 status: open          # open | closed
-labels: []            # see docs/agents/triage-labels.md
-created: 2026-07-06
+labels: []
+created: YYYY-MM-DD
 ---
 
 ## Description
 
-Issue description here.
-
 ## Comments
-
-<!-- Append comments with timestamps -->
 ```
 
 ## When a skill says "publish to the issue tracker"
 
-Create a markdown file under `.scratch/`.
+Create a file in `pdlf-tickets/`.
 
 ## When a skill says "fetch the relevant ticket"
 
-Read the corresponding markdown file from `.scratch/`.
+Read the file from `pdlf-tickets/`.
