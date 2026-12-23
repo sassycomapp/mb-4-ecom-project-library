@@ -5,7 +5,7 @@ doc-id: "mb-e1bbac3d"
 ---
 # mb-4-ecom-f-069 — Readme
 
-Mybizz-Ecom's own feature; its name and number are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md). It builds on [[[default:shared-features/shared-f-027/specification]]](C:/dev/project-library-global/shared-features/shared-f-027/specification.md) section 1.2, and its product cards are [[[default:shared-features/shared-f-038/specification]]](C:/dev/project-library-global/shared-features/shared-f-038/specification.md) section 1.3.
+Mybizz-Ecom's own feature; its name and number are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md). It builds on [[[default:shared-features/shared-f-027/specification]]](C:/dev/project-library-global/shared-features/shared-f-027/specification.md) section 1.2, and its product cards are [[[default:shared-features/shared-f-038/specification]]](C:/dev/project-library-global/shared-features/shared-f-038/specification.md) section 1.3. This feature owns no table.
 
 ## Decisions of this feature
 
