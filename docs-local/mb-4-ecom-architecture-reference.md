@@ -127,6 +127,23 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Cart expiry: `expire_carts` expires carts unchanged for 30 days | Hourly | f-060 |
 | Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
 | Automation: runs each due automation rule and task reminder | Every 15 minutes | f-021 |
+| Quote expiry: `expire_quotes` | Hourly | f-017 |
+| Review requests: `send_review_requests` | Hourly | f-024 |
+| Blog: `publish_scheduled_posts` | Every 15 minutes | f-030 |
+| Stripe status: `refresh_stripe_status` | Daily | f-032 |
+| Stripe events: `retry_stripe_events` | Every 5 minutes | f-032 |
+| Tax: `refresh_tax_display` (once per local date) and `refresh_tax_numbers` | Hourly | f-033 |
+| Disputes: `remind_disputes` | Hourly | f-036 |
+| Downloads: `release_downloads` | Hourly | f-041 |
+| Shipment tracking: `check_tracking` | Daily at 05:30 | f-042 |
+| Courier events: `retry_easyship_events` | Every 5 minutes | f-042 |
+| Price lists: `advance_price_lists` | Every 5 minutes | f-059 |
+| Return photos: `remove_return_photos`, once per local date | Hourly | f-063 |
+| Discounts and sales: `advance_discounts` | Every 5 minutes | f-064 |
+| Product feeds: `build_feeds` | Hourly | f-066 |
+| Gift cards: `send_gift_cards` | Every 15 minutes | f-067 |
+| Lead follow-up: `run_followups` | Hourly | f-021 |
+| Device check: `check_sms_device` | Every 15 minutes | f-047 |
 
 ## 12. Schema Rules
 
