@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-064-specification"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-ef045ccd"
 ---
 # mb-4-ecom-f-064 — Specification
@@ -66,4 +66,4 @@ Stripe Checkout receives each line at its amount after its discount share (strip
 
 ## 6. Text and languages
 
-Discount titles as the client writes them; refusals and fixed texts in the visitor's language (f-006).
+Discount titles as the client writes them; refusals and fixed texts in the business language (f-006).

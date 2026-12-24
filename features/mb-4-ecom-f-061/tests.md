@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-061-tests"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-be4627c6"
 ---
 # mb-4-ecom-f-061 — Acceptance tests
@@ -26,4 +26,4 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-061-AT-15 | Stripe's page | Press back | Checkout with the cart; draft released on expiry | 7 | BR |
 | f-061-AT-16 | 21 Pay attempts from one address in an hour | Pay again | `rate_limited` | 7 | SC |
 | f-061-AT-17 | The result page | Webhook delayed 10 seconds | "Confirming your order", then the order number | 7 | IN |
-| f-061-AT-18 | Visitor language German | View the final button | Reads "Zahlungspflichtig bestellen" (f-037 `order_and_pay`) | 7 | SC |
+| f-061-AT-18 | Business language German | View the final button | Reads "Zahlungspflichtig bestellen" (f-037 `order_and_pay`) | 7 | SC |

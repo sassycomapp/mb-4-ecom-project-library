@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-060-specification"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-aa2a0fbe"
 ---
 # mb-4-ecom-f-060 — Specification
@@ -63,4 +63,4 @@ None of its own.
 
 ## 6. Text and languages
 
-Cart texts in the visitor's language (f-006).
+Cart texts in the business language (f-006).

@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-059-specification"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-567faf0c"
 ---
 # mb-4-ecom-f-059 — Specification
@@ -61,4 +61,4 @@ None of its own.
 
 ## 6. Text and languages
 
-List names are internal; the "From {n}" and saving texts are in the visitor's language (f-006).
+List names are internal; the "From {n}" and saving texts are in the business language (f-006).

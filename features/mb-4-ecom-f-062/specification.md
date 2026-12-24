@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-062-specification"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-d2d84938"
 ---
 # mb-4-ecom-f-062 — Specification
@@ -57,4 +57,4 @@ None of its own.
 
 ## 6. Text and languages
 
-Filter labels and fixed texts in the visitor's language (f-006); option names and values, tags and review texts as written.
+Filter labels and fixed texts in the business language (f-006); option names and values, tags and review texts as written.

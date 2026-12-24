@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-061-specification"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-65cd91cc"
 ---
 # mb-4-ecom-f-061 — Specification
@@ -21,7 +21,7 @@ Rule numbers are those of `scope.md`.
 8. **Summary.** Lines, delivery, discounts, gift card, and the total: for a UK or EU consumer with VAT included; otherwise "plus any tax, shown on the payment page".
 9. **Agreements.** f-026 `acceptance_box()`; for a consumer with a digital line, the f-037 early-access box; the links "Returns Policy" and "Delivery Policy" to the published f-068 policies.
 10. An optional order note, up to 500 characters.
-11. The final button reads f-037's `order_and_pay` in the visitor's language (f-037 specification 1.2 step 9); with Pay on invoice it reads the same, since the order is still an obligation to pay.
+11. The final button reads f-037's `order_and_pay` in the language of the page (f-037 specification 1.2 step 9); with Pay on invoice it reads the same, since the order is still an obligation to pay.
 
 ### 1.2 Payment and the return (f-061.2)
 
@@ -31,7 +31,7 @@ Rule numbers are those of `scope.md`.
    - calls f-040 `start_order_checkout` with the cart's lines (f-060 `cart_lines_for_order`), the buyer, delivery method, address, delivery line, the discount shares (f-064 `price_discounts`), the gift-card amount (f-067) and the note; f-040 drafts the order, holds stock, records the acceptances and opens Stripe Checkout (f-032) with `expires_at`;
    - calls f-060 `attach_order(cart, order)` and returns the Checkout address.
 2. A gift card covering the whole total, or Pay on invoice for a signed-in contact with `pay_on_invoice_allowed`, places the order without Checkout (f-040 specification 1.2 step 5; f-067).
-3. Stripe returns the shopper to `/checkout/done/{order_token}`, which shows "Payment received, confirming your order" until f-040 places the order on the signed webhook, then the order number and summary; the page polls every 3 seconds for up to 2 minutes, then says the confirmation email will follow. Cancel on Stripe's page returns to `/checkout` with the cart.
+3. Stripe returns the shopper to `/checkout/done/{order_token}`, which shows "Payment received, confirming your order" until f-040 places the order on the signed webhook, then the order number and summary; the page polls every 3 seconds for up to 2 minutes, then says the confirmation email will follow. Going back from the payment form returns to `/checkout` with the cart.
 4. The browser never decides that payment succeeded (f-032 webhook). Stock out at placing is handled by f-040 (full refund and email).
 
 ## 2. Server functions
@@ -65,4 +65,4 @@ Rule numbers are those of `scope.md`.
 
 ## 6. Text and languages
 
-The page in the visitor's language (f-006); Stripe's page in the browser's language.
+The page in the business language (f-006); Stripe Checkout in the language of the screen that opens it (f-006).

@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-069-tests"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-2cff5b6e"
 ---
 # mb-4-ecom-f-069 — Acceptance tests
@@ -23,4 +23,4 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-069-AT-12 | Any layout | Click the header call to action | `/shop` opens | 6 | LG |
 | f-069-AT-13 | Sample products, outside demo mode | View the homepage | No sample product shown | 3 | DM |
 | f-069-AT-14 | A Staff member | Call `set_homepage_layout` | Refused | 2 | SC |
-| f-069-AT-15 | Visitor language Italian | View the homepage defaults | Default texts in Italian | 1 | IN |
+| f-069-AT-15 | Business language Italian | View the homepage defaults | Default texts in Italian | 1 | IN |

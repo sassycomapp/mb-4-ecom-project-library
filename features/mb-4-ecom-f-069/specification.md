@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-069-specification"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-ad61ca83"
 ---
 # mb-4-ecom-f-069 — Specification
@@ -60,4 +60,4 @@ None of its own.
 
 ## 6. Text and languages
 
-Default section texts and the sections' fixed words ("View all") in the visitor's language (f-006); product, category and collection names in the business language.
+Default section texts and the sections' fixed words ("View all") in the business language (f-006); product, category and collection names in the business language.
