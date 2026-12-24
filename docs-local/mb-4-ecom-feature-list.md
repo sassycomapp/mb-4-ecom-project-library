@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-feature-list"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-3bf9089c"
 ---
 # Mybizz-Ecom — Feature List
@@ -43,7 +43,7 @@ Mybizz-Ecom's own features, f-059 to f-069, are scoped in their feature folders,
 | Common feature | What Mybizz-Ecom uses |
 |---|---|
 | Contacts and CRM (f-016) | Every customer is a contact; orders count towards lifetime value and total transactions; segments limit price lists and discounts |
-| Email and sequences (f-018, f-019) | Order confirmation, shipping, return and abandoned-cart emails, sent from the client's own domain |
+| Email and sequences (f-018, f-019) | Order confirmation, shipping, return and abandoned-cart emails, sent from the client's own domain; Owners and Managers can change the wording of the automatic emails |
 | Invoicing and payments (f-032) | Stripe, payments and refunds, Credit Notes, the invoice issued for every order, invoice terms (f-032) and overdue reminders |
 | Reviews (f-024) | Product reviews, approved by the client |
 | Legal documents and consents (f-026) | The Clause Builder, the legal acknowledgement at onboarding, and the record of every acceptance at checkout |
