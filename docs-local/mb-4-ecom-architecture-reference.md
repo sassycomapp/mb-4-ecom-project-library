@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-architecture-reference"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-c54ed60b"
 ---
 # Mybizz-Ecom — Architecture Reference
@@ -53,7 +53,7 @@ Mybizz-Ecom's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an op
 `mb-4-ecom` uses the five-app structure exactly as every Mybizz application does ([[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)).
 
 - **Never multi-tenant.** Each client is a separate client instance (App 4) with a separate database ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
-- **Where a client instance runs.** Each client instance is a Docker container running the Anvil App Server on a Mybizz Hetzner Cloud application server (`CPX42`: 8 vCPU, 16 GB memory), with the client's own database in Mybizz's Ubicloud managed PostgreSQL service. An application server holds 12 places; a standard container has 1 GiB of memory and takes one place, and Mgmt raises a busy container to 2 GiB (two places) automatically. Each client database user holds at most 3 database connections, with a 60-second statement timeout.
+- **Where a client instance runs.** Each client instance is a Docker container running the Anvil App Server on a Mybizz Hetzner Cloud application server (`CPX42`: 8 vCPU, 16 GB memory), with the client's own database in Mybizz's Ubicloud managed PostgreSQL service. An application server holds 12 places; a standard container has 1 GiB of memory and takes one place, and Mgmt raises a busy container to 2 GiB (two places) automatically. Each standard client database user holds at most 3 database connections (10 for Enterprise), with a 60-second statement timeout.
 - **Load stays in each client instance.** A client's transactions run in the client's own instance. App 2 is a code dependency and carries no client traffic, so 100 clients running 100 transactions each place 100 transactions on each instance and none on App 2.
 - **Isolation.** One client's traffic, fault or heavy query cannot slow down or expose another client.
 - **Enterprise.** A shop that is large all year runs on the suite-wide Enterprise hosting plan, a dedicated server of the client's own, as `adr-tiers-model.md` in `project-library-global` sets out. The client instance is built from the same release image as every other client instance, so App 2 and every release stay the same.
@@ -65,7 +65,7 @@ Mybizz-Ecom's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an op
   - every core table (products, variants, orders and so on) carries a metadata column for client-level attributes, such as extra checkout fields;
   - product choices such as colour or size use option tables: an option table and an option value table, with each variant linked to the option values the variant carries.
 - A later schema change adds only new tables or nullable columns. The change reaches App 3 at release and every client instance through the release image, whose build stops on any table or column removed, renamed or retyped ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)).
-- Lifecycles (cart, order, payment, shipment, return, dispute) are designed as explicit state machines in `mb-4-ecom-commerce-lifecycles.md`.
+- Lifecycles (cart, order, payment, shipment, return, dispute) are explicit state machines, set out in `mb-4-ecom-commerce-lifecycles.md` and, for the cart and the return, in the f-060 and f-063 folders.
 
 ## 5. Storage and client exit
 
@@ -73,7 +73,7 @@ Mybizz-Ecom's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an op
 
 ## 6. Management and health
 
-- Each client instance pushes a heartbeat of the instance's health and resource use (load, errors, order volume, storage) to Mgmt on a schedule. Mgmt never polls the instances, so Mgmt does not slow down as the number of clients grows.
+- Each client instance pushes a heartbeat of the instance's health and resource use (release, errors, running tasks, database size, last team sign-in and daily usage figures, f-012) to Mgmt on a schedule. Mgmt never polls the instances, so Mgmt does not slow down as the number of clients grows.
 - Resizing and the Enterprise plan: [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md). A client instance that stays near the 2 GiB limit or the database connection limit is a candidate for Enterprise.
 
 ## 7. Resilience
@@ -81,7 +81,7 @@ Mybizz-Ecom's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an op
 - **Webhooks** from providers (payments, shipping, tax, disputes) return 200 at once, are processed in a background task, and are idempotent by event id, so a provider's retry never charges or ships an order twice.
 - **Outbound calls** to providers retry with backoff when rate-limited. Rate limits apply per client instance.
 - **Background tasks** (stock alerts, product feeds, reports, imports) run inside the client's container and share the container's memory and database connections with the live client instance, so heavy tasks run in the quiet hours.
-- **Traffic spikes.** Product images and digital files are served from the client's R2 bucket, outside the container. A sudden spike of shoppers (for example a flash sale) queues on the container's 3 database connections, so the client instance responds slowly at the peak; Mgmt raises the container to 2 GiB when the spike pushes memory use past 80%. The Enterprise hosting plan is for a shop that is large all year, not for a short spike.
+- **Traffic spikes.** Digital files are served from the client's R2 bucket, outside the container; product images are held and served by the client instance (f-029). A sudden spike of shoppers (for example a flash sale) queues on the container's 3 database connections, so the client instance responds slowly at the peak; Mgmt raises the container to 2 GiB when the spike pushes memory use past 80%. The Enterprise hosting plan is for a shop that is large all year, not for a short spike.
 
 ## 8. Anvil's limits, accepted
 
@@ -122,7 +122,9 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Demo reset: as [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 | Daily at 00:30 | f-014 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Hourly in UTC, once per local date | f-032 |
 | Exchange rates fetched when published; storefront prices in other currencies recalculated at the official rate | Hourly in UTC; prices once per local date | f-034 |
-| Commerce timed changes (`mb-4-ecom-commerce-lifecycles.md`): stock holds released at expiry (`release_expired_stock_holds`, f-039 specification 1.2), carts marked abandoned with the one recovery email, carts expired after 30 days, gift cards expired | Every 5 minutes | f-039, f-060, f-067 |
+| Stock holds: `release_expired_stock_holds` releases each hold past its checkout's expiry (f-039 specification 1.2) | Every 5 minutes | f-039 |
+| Abandoned carts: `find_abandoned_carts` fires `cart_abandoned` once per cart (f-060 specification 1.3) | Every 15 minutes | f-060 |
+| Cart expiry: `expire_carts` expires carts unchanged for 30 days | Hourly | f-060 |
 | Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
 | Automation: runs each due automation rule and task reminder | Every 15 minutes | f-021 |
 
@@ -131,11 +133,11 @@ Scheduled tasks, in addition to those every App 3 holds:
 Rules every Mybizz-Ecom table follows, in addition to the suite rules of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 - **The common rules apply.** One instance per client, UTC datetimes, money in whole cents of the currency named on the record, credentials only in the Vault, and the naming and standard columns of [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md).
-- **One direction.** An Ecom table may link to a common table. No common table links to an Ecom table. Where an Ecom record needs a common record (a payment, an invoice, a contact), the Ecom table holds the link.
+- **One direction.** An Ecom table may link to a common table. No common table links to an Ecom table, except `stock_movements.return_id` (f-039). Where an Ecom record needs a common record (a payment, an invoice, a contact), the Ecom table holds the link.
 - **Currencies.** One system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every product once, in the system currency; the storefront shows and charges the system currency, one nominated currency, or the currency of the customer's region; refunds are paid in the currency the customer paid in.
 - **Display prices.** Product prices, delivery charges, fixed-amount discounts and minimum order amounts are set in the system currency and converted for display at the official rate, with the client's rounding and margin.
 - **The books.** Carts, orders, refunds and gift cards carry the customer's `currency`, and the amounts of those records are in that currency. Each order's `system_amount` is the sum of the `system_amount` of the order's payments less refunds, as Stripe reports the payments through the common `payments` table. Accounts, reports and performance figures use the system currency only.
 - **Snapshots.** An order line stores the product title, variant title, SKU, unit price and tax rate as these were when the order was placed. Later changes to the product never change a placed order.
-- **Never deleted.** Rows of `sales_orders`, `order_items`, `shipments`, `returns`, `stock_movements` and `discount_redemptions` are never deleted; the row's status changes. A product, variant or discount that has been sold or used is archived, never deleted.
+- **Never deleted.** Rows of `sales_orders`, `order_items`, `shipments`, `returns`, `stock_movements` and `discount_redemptions` are never deleted, apart from a line removed from a draft order and sample rows cleared under f-015; a change of state is a change of status. A product or variant that has been sold is archived, never deleted; a discount that has been used is never deleted, and is ended to stop it.
 - **Stock changes in transactions.** Every change to `stock_levels` runs inside one Anvil Data Tables transaction together with the `stock_movements` or `stock_reservations` row that explains the change, so stock can never be sold twice.
 - **Customers are contacts.** An Ecom customer is one row of the common `contacts` table ([[[default:adr-global/adr-single-contacts-table|Single Contacts Table]]](C:/dev/project-library-global/adr-global/adr-single-contacts-table.md)), created or matched by email at checkout.

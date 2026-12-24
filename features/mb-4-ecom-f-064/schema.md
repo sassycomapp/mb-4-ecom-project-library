@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-064-schema"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-dc8f6570"
 ---
 # mb-4-ecom-f-064 — Schema
@@ -20,6 +20,7 @@ A discount code or an automatic discount (f-064).
 | `value` | number | Percentage, or amount in minor units of the system currency (per unit for product discounts), converted by f-034 |
 | `applies_to` | string | `order` / `products` / `categories` / `collections` / `delivery` (for `free_shipping`) |
 | `zone_ids` | links → sales_zones | For `free_shipping`: the zones it applies to; empty: all |
+| `shipping_option_ids` | links → shipping_options | For `free_shipping`: the delivery options it applies to; empty: all |
 | `product_ids` | links → products | For `products` |
 | `category_ids` | links → product_categories | For `categories` |
 | `collection_ids` | links → product_collections | For `collections` |

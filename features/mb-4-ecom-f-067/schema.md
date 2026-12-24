@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-067-schema"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-1b6da449"
 ---
 # mb-4-ecom-f-067 — Schema
@@ -12,8 +12,8 @@ A gift card sold by the shop or issued by a team member (f-067). Its balance is 
 
 | Column | Type | Notes |
 |---|---|---|
-| `code_hash` | string | SHA-256 of the code; unique |
-| `code_last4` | string | Shown to team members |
+| `code_hash` | string | SHA-256 of the code; unique; empty until the card's email is sent |
+| `code_last4` | string | Shown to team members; empty until the card's email is sent |
 | `currency` | string | The currency it was bought or issued in; spent only in this currency |
 | `initial_amount` | number | In minor units of the card's currency |
 | `status` | string | `active` / `blocked` |

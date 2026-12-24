@@ -25,13 +25,13 @@ Rule numbers are those of `scope.md`.
 
 ### 1.2 Payment and the return (f-061.2)
 
-1. Pay calls `place_checkout(cart_token, choices)`, counted against `check_rate("checkout:"+IP hash, 20, 1 hour)` (f-009). On the server it:
+1. Pay calls `place_checkout(cart_token, choices)`, counted against `check_rate("place_checkout:"+IP hash, 20, 1 hour)` (f-009). On the server it:
    - re-reads the cart and re-prices every line (f-060), the delivery option (f-042), the discount (f-064) and the gift card (f-067); a change is shown to the shopper with "Prices or availability have changed" and Pay must be pressed again;
    - checks the zone, the acceptances (`acceptance_needed`) and the f-037 box where needed;
    - calls f-040 `start_order_checkout` with the cart's lines (f-060 `cart_lines_for_order`), the buyer, delivery method, address, delivery line, the discount shares (f-064 `price_discounts`), the gift-card amount (f-067) and the note; f-040 drafts the order, holds stock, records the acceptances and opens Stripe Checkout (f-032) with `expires_at`;
-   - calls f-060 `attach_order(cart, order)` and returns the Checkout address.
+   - calls f-060 `attach_order(cart, order)` and returns the embedded Checkout Session, which the page mounts (f-032 specification 1.3 step 1).
 2. A gift card covering the whole total, or Pay on invoice for a signed-in contact with `pay_on_invoice_allowed`, places the order without Checkout (f-040 specification 1.2 step 5; f-067).
-3. Stripe returns the shopper to `/checkout/done/{order_token}`, which shows "Payment received, confirming your order" until f-040 places the order on the signed webhook, then the order number and summary; the page polls every 3 seconds for up to 2 minutes, then says the confirmation email will follow. Going back from the payment form returns to `/checkout` with the cart.
+3. Stripe returns the shopper to `/checkout/done/{order_token}` (the order's id signed by the server, so no column stores it), which shows "Payment received, confirming your order" until f-040 places the order on the signed webhook, then the order number and summary; the page polls every 3 seconds for up to 2 minutes, then says the confirmation email will follow. Going back from the payment form returns to `/checkout` with the cart.
 4. The browser never decides that payment succeeded (f-032 webhook). Stock out at placing is handled by f-040 (full refund and email).
 
 ## 2. Server functions
@@ -40,7 +40,7 @@ Rule numbers are those of `scope.md`.
 |---|---|---|---|---|
 | `get_checkout` | Public (cart cookie) | Cart token | Checkout data | `cart_empty`, `shop_closed`, `sign_in_required` |
 | `checkout_quote` | Public | Cart token, choices so far | Priced summary | `no_zone`, `rate_limited`, `code_refused` |
-| `place_checkout` | Public | Cart token, choices, acceptances | Checkout address or placed order | `acceptance_needed`, `changed`, `no_zone`, `out_of_stock`, `rate_limited` |
+| `place_checkout` | Public | Cart token, choices, acceptances | Checkout Session to mount, or placed order | `acceptance_needed`, `changed`, `no_zone`, `out_of_stock`, `rate_limited` |
 | `get_checkout_result` | Public | Order token | Order status and summary | `not_found` |
 
 ## 3. Data flow
@@ -61,7 +61,7 @@ Rule numbers are those of `scope.md`.
 ## 5. Security
 
 - Every amount is worked out again on the server at Pay; the browser never sends a price or a payment result.
-- Card and bank details only on Stripe's page; the tax number only on the company (f-033); segment prices only for a signed-in customer (f-059).
+- Card and bank details only in Stripe's embedded form; the tax number only on the company (f-033); segment prices only for a signed-in customer (f-059).
 
 ## 6. Text and languages
 

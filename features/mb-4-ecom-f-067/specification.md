@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-067-specification"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-62b76943"
 ---
 # mb-4-ecom-f-067 — Specification
@@ -12,8 +12,8 @@ Rule numbers are those of `scope.md`. Transitions follow the rules for every lif
 ### 1.1 Selling and issuing (f-067.1)
 
 1. A gift card product is an f-038 product of kind `gift_card` whose variants are the amounts, in the system currency, with tax code `txcd_10502000`, no shipping, not discountable; its product page adds the recipient's name, email and a message of up to 300 characters, and the sending date (today or up to 90 days ahead).
-2. f-067 registers with f-040 `register_order_item("gift_card", find_fn, on_placed, on_cancelled, fulfilled_fn)`: `on_placed` creates one `gift_cards` row per unit, in the order's currency, with an `issued` transaction of the line's amount; the line counts as fulfilled at placing. A line cannot be cancelled once a card from it has been spent (`card_spent`).
-3. The code is 16 characters from an alphabet without look-alike characters (80 bits), shown in groups of four; only its SHA-256 hash and last four characters are stored. The task `send_gift_cards` (every 15 minutes) sends each card due through f-018 (transactional) with the code, the amount, the message and the shop's link; the buyer gets a copy without the code.
+2. f-067 registers with f-040 `register_order_item("gift_card", find_fn, on_placed, on_cancelled, fulfilled_fn)`: `on_placed` creates one `gift_cards` row per unit, in the order's currency, with the recipient, message and sending date of the line's `gift_details` (f-040 `order_items`), and an `issued` transaction of the line's amount; the line counts as fulfilled at placing. A line cannot be cancelled once a card from it has been spent (`card_spent`).
+3. The code is 16 characters from an alphabet without look-alike characters (80 bits), shown in groups of four; the code is made only when the card's email is sent, and only its SHA-256 hash and last four characters are stored. The task `send_gift_cards` (every 15 minutes) sends each card due through f-018 (transactional) with the code, the amount, the message and the shop's link; the buyer gets a copy without the code.
 4. `issue_gift_card(contact or email, amount, currency, reason)` (Owner, Manager) issues a card with an `issued` transaction and the user; it is emailed at once.
 5. `block_gift_card(card, reason)` sets `blocked`; `reissue_gift_card(card)` blocks it and issues a new code with the balance moved (`moved_out` and `moved_in` transactions) and emails it to the recipient.
 6. `adjust_gift_card(card, change, reason)` (Owner) adds an `adjusted` transaction; a result below zero is refused.
@@ -24,7 +24,7 @@ Rule numbers are those of `scope.md`. Transitions follow the rules for every lif
 2. f-067 registers with f-040 `register_order_adjustment("gift_card", on_drafted, on_placed, on_released)`:
    - `on_drafted` re-reads the balance in the drafting transaction and adds a `spent` transaction with status `held`; a balance now too low refuses, and checkout shows "changed";
    - `on_placed` sets the transaction `done` and records the payment through f-032 `record_voucher_payment(invoice, amount, card)`;
-   - `on_released` sets it `released`.
+   - `on_released` sets a `held` transaction `released`; a `done` one stays, and the cancellation's refund returns the money through `refund_fn` (step 4).
 3. A card's balance is the sum of its `held` and `done` transactions, worked out when needed; the transactions are serializable (Anvil's default), so one balance cannot pay two orders.
 4. f-067 registers with f-032 `register_voucher(refund_fn)`: a refund of a `voucher` payment (f-032 `refund_payment`) calls `refund_fn(payment, amount)`, which adds a `refunded` transaction. f-040 `refund_order` refunds the Stripe payment first and the voucher payment last (rule 5).
 5. A public page `/gift-card` shows a card's balance from its code, counted against the same rate limit.

@@ -20,10 +20,10 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-061-AT-09 | A digital line, GB consumer | Pay without the early-access box | Order placed; download released only after the cancellation period | 6 | BR |
 | f-061-AT-10 | The agreements | Pay without the Terms box | `acceptance_needed` | 6 | SC |
 | f-061-AT-11 | A price list ends between page load and Pay | Pay | "Prices or availability have changed"; new total shown | 7 | DM |
-| f-061-AT-12 | A visitor in France | Pay | EUR amount on Stripe's page equals the summary | 7 | IN |
+| f-061-AT-12 | A visitor in France | Pay | EUR amount in Stripe's payment form equals the summary | 7 | IN |
 | f-061-AT-13 | A gift card covering the total | Pay | Order placed without Stripe Checkout | 7 | LG |
 | f-061-AT-14 | A contact allowed to pay on invoice, signed in | Choose Pay on invoice | Order placed unpaid; invoice issued with the contact's terms | 1 | LG |
-| f-061-AT-15 | Stripe's page | Press back | Checkout with the cart; draft released on expiry | 7 | BR |
+| f-061-AT-15 | Payment form shown on `/checkout` | Press back | Checkout with the cart; draft released on expiry | 7 | BR |
 | f-061-AT-16 | 21 Pay attempts from one address in an hour | Pay again | `rate_limited` | 7 | SC |
 | f-061-AT-17 | The result page | Webhook delayed 10 seconds | "Confirming your order", then the order number | 7 | IN |
 | f-061-AT-18 | Business language German | View the final button | Reads "Zahlungspflichtig bestellen" (f-037 `order_and_pay`) | 7 | SC |

@@ -37,7 +37,7 @@ Rule numbers are those of `scope.md`.
 
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
-| `set_homepage_layout` | Owner, Manager | Layout | Page sections | `invalid_layout` |
+| `set_homepage_layout` | Owner, Manager | Layout | Page sections | `invalid` |
 
 Server-only: the two section type registrations; their `data_fn` read through f-038 `product_cards` and f-038's public category and collection reads.
 

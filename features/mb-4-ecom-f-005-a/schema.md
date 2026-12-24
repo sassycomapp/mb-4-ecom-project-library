@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-005-a-schema"
-updated: "2026-12-16"
+updated: "2026-12-24"
 doc-id: "mb-fdc5f2f8"
 ---
 # mb-4-ecom-f-005-a — Schema
@@ -8,7 +8,7 @@ doc-id: "mb-fdc5f2f8"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `product_performance`
-Daily sales figures per product, written by a nightly task for the dashboard and reports (f-040).
+Daily sales figures per product, written by f-005's hourly summary task for the dashboard and reports (f-040).
 
 | Column | Type | Notes |
 |---|---|---|

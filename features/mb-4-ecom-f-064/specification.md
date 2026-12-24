@@ -45,7 +45,7 @@ Rule numbers are those of `scope.md`. Transitions follow the rules for every lif
 | `save_discount`, `set_discount_status`, `delete_discount` | Owner, Manager | Discount | Discount | `invalid`, `code_taken`, `in_use` |
 | `check_code` | Public (cart cookie) | Cart, code | Saving or refusal | The refusals of 1.2 step 2, `rate_limited` |
 
-Server-only: `price_discounts`, the price rule, the order adjustment functions, the task `advance_discounts` (every 5 minutes). `check_code` counts against f-009 `check_rate("code:"+IP hash, 20, 1 hour)`, so codes cannot be guessed.
+Server-only: `price_discounts`, the price rule, the order adjustment functions, the task `advance_discounts` (every 5 minutes). `check_code`, and every f-061 `checkout_quote` that carries a newly entered code, counts against f-009 `check_rate("code:"+IP hash, 20, 1 hour)`, so codes cannot be guessed.
 
 ## 3. Data flow
 

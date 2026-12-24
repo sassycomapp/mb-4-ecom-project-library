@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-064-scope"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-9948f615"
 ---
 # mb-4-ecom-f-064 — Scope
@@ -21,7 +21,7 @@ Lets a shop give money off: discount codes and automatic discounts of a percenta
 2. An automatic percentage or fixed-amount discount on chosen products, categories or collections, open to everyone with no other condition, is a public sale: it is shown as the product's price on every page and charged through the price (f-034), its start and end are recorded in the price history (f-038), and an earlier price is shown only as f-037's reference price allows. Every other discount shows in the cart and at checkout as money taken off, never as a reduced product price.
 3. Conditions: a minimum order value, a CRM segment (only for a signed-in customer, as f-059), first order only, start and end times, a total usage limit, a per-customer limit. Products marked not discountable (f-038) are never discounted.
 4. When discounts compete, the customer gets the largest saving: discounts marked combinable apply together, and a non-combinable discount applies alone when it saves more. Product discounts apply first, then order discounts on what remains, then delivery discounts. No line and no delivery charge goes below zero.
-5. Prices from price lists (f-059) and a member's plan discount come first; discounts apply to the price that results.
+5. Prices from price lists (f-059) and a member's plan discount come first; discounts apply to the price that results. A public sale is not taken off a price-list price: it is worked from the base price, and the customer pays the lower of the two.
 6. A use is held when checkout starts, counted once the order is placed, and given back if the checkout expires or the order is cancelled; a usage limit is never exceeded.
 7. A discount is shared out across the lines it applies to, so tax, the invoice, refunds and Stripe's page all use the same amounts.
 

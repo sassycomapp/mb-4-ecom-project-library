@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-064-tests"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-4e020a30"
 ---
 # mb-4-ecom-f-064 — Acceptance tests
@@ -27,3 +27,4 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-064-AT-16 | 3 units, line total after discount £10.00 | Open Stripe Checkout | One item "Name × 3" at £10.00 | 7 | IN |
 | f-064-AT-17 | EUR visitor, £5 fixed code | Apply | Converted at the price rate and rounding | 3 | IN |
 | f-064-AT-18 | 21 wrong codes from one address in an hour | Enter another | `rate_limited` | — | SC |
+| f-064-AT-19 | A £100 product, £80 on a signed-in customer's price list; a live 25% public sale | View the product; set the list price to £70 and view again | £75, then £70; never £60 | 5 | BR |

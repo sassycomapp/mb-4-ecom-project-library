@@ -13,14 +13,14 @@ Rule numbers are those of `scope.md`.
 
 1. At start-up f-062 calls f-038 `register_storefront(filters_fn, reviews_fn)` (f-038 specification 1.3 step 6), so the f-038 catalogue pages carry f-062's filters and the f-038 product page carries f-062's reviews.
 2. `filters_fn(listing, query)` takes the listing f-038 has chosen (all, category, collection, tag or search) and the query string, and returns the matching products and the filter counts:
-   - **Price:** a range in the visitor's currency over each product's lowest active-variant price, read from f-034 `storefront_prices` for that currency and display (so the filter matches the shown prices).
+   - **Price:** a range in the visitor's currency over each product's lowest active-variant price, from f-034 `price_in` for that currency and display, so price lists (f-059) and public sales (f-064) are included and the filter matches the shown prices.
    - **Option values:** grouped by option name across the listing (for example all "Colour" values), each with its count; a product matches if any active variant has the value.
    - **Tags** and **In stock only** (any variant available, f-039).
    - Filters combine with AND across groups and OR within a group; counts are of the listing with the other groups applied.
 3. Sorting: featured (`sort_order`), newest (`published_at`), price low to high and high to low (the same prices as the filter). 24 products a page.
 4. Filters and sorting are query parameters, so a filtered page can be shared; a page with any filter or a sort other than featured carries `noindex` and a canonical link to the unfiltered page.
 5. Search (`/shop/search?q=`) uses f-038's text search over title, SKU and tags, then the filters; with no results it shows the shop's categories.
-6. The shop header (f-069's layouts) shows the search box, the mini-cart with its line count (f-060) and, when the storefront currency mode is customer-region, the country selector (f-033 specification 1.4 step 1), whose change re-prices the page.
+6. The shop header (f-069's layouts) shows the search box, the mini-cart with its line count (f-060) and the country selector (f-033 specification 1.4 step 1), whose change re-prices the page.
 7. A product card shows the thumbnail, title, price (from the lowest active variant, "From" when variants differ) and the struck-through earlier price only as f-038 shows it (rule 3), and "Out of stock" when no variant is available.
 
 ### 1.2 Product reviews (f-062.2)
@@ -43,7 +43,7 @@ Server-only: `filters_fn`, `reviews_fn` (registered with f-038), the `order_deli
 | Data | Read | Written |
 |---|---|---|
 | Products, variants, categories, collections (f-038) | Listings | f-038 |
-| `storefront_prices` (f-034) | Price filter and sort | f-034 |
+| Prices from f-034 | Price filter and sort | f-034 |
 | `reviews` (f-024), `product_reviews` (`mb-4-ecom-f-024-a`) | Product pages | f-024 and its adaptation |
 
 ## 4. Integrations

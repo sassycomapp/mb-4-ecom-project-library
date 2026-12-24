@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-068-specification"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-df4600e1"
 ---
 # mb-4-ecom-f-068 — Specification
@@ -32,7 +32,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.3 Where the policies show
 
-1. f-061 checkout links "Returns Policy" and "Delivery Policy" beside the f-026 acceptance box while each is published (f-061 specification 1.2 step 9); the links are never a box to tick.
+1. f-061 checkout links "Returns Policy" and "Delivery Policy" beside the f-026 acceptance box while each is published (f-061 specification 1.1 step 9); the links are never a box to tick.
 2. The public footer links both while published, through f-026 `get_published_policies()`.
 3. f-063 applies return postage from the same `return_shipping_paid_by` (f-063 scope rule 7), so the policy and the returns process agree.
 

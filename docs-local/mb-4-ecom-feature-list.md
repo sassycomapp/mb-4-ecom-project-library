@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-feature-list"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-3bf9089c"
 ---
 # Mybizz-Ecom — Feature List
@@ -24,7 +24,7 @@ Mybizz-Ecom's own features, f-059 to f-069, are scoped in their feature folders,
 
 - **f-040 Orders and counter sales** (global selling module): every order with the order number, customer, lines, totals, payments and history, shown with three clear statuses: the order, the payment and the delivery. Team members create orders for phone and in-person customers and for business customers, paid by a payment link, by a QR code that opens Stripe Checkout on the customer's phone, or by cash or bank transfer to the client's own account. Orders are cancelled, never deleted. Each paid order issues an invoice through the common invoicing feature, so the accounts and tax reports include every sale. The dashboard shows units sold, revenue, returns, views and add-to-cart figures per product.
 - **f-041 Collection and digital downloads** (global selling module): collection from the client's own location, and digital products delivered as download links with a download limit and an expiry date.
-- **f-042 Shipping** (global): Easyship is built in, on the client's own free Easyship account, whose API token the client enters in the Vault. Checkout shows live courier prices for the customer's address; team members buy and print labels from the order; tracking updates arrive automatically, are emailed to the customer and show in the customer portal; prepaid return labels are sent to customers. Royal Mail, Evri, DPD, DHL, UPS, FedEx, Canada Post, USPS and many more are reached this way, in the UK, the EU, the USA and Canada. The client's own courier account links through Easyship, or a team member types the carrier and tracking number by hand. Orders ship in one parcel or several, and packing slips print from the order. Without Easyship connected, delivery options are flat rates, weight bands or free over a set order value.
+- **f-042 Shipping** (global): Easyship is built in, on the client's own free Easyship account, whose API token the client enters in the Vault. Checkout shows live courier prices for the customer's address; team members buy and print labels from the order; the customer is emailed the tracking link, and tracking updates arrive automatically and show in the customer portal; prepaid return labels are sent to customers. Royal Mail, Evri, DPD, DHL, UPS, FedEx, Canada Post, USPS and many more are reached this way, in the UK, the EU, the USA and Canada. The client's own courier account links through Easyship, or a team member types the carrier and tracking number by hand. Orders ship in one parcel or several, and packing slips print from the order. Without Easyship connected, delivery options are flat rates, weight bands or free over a set order value.
 
 ## Rules of sale
 
@@ -49,7 +49,7 @@ Mybizz-Ecom's own features, f-059 to f-069, are scoped in their feature folders,
 | Legal documents and consents (f-026) | The Clause Builder, the legal acknowledgement at onboarding, and the record of every acceptance at checkout |
 | Customer portal (f-025) | My Orders, order tracking, downloads and return requests |
 | Dashboard and reports (f-005) | Sales figures alongside the common revenue and customer figures |
-| Files and R2 storage (f-008) | Product images and digital product files |
+| Files and R2 storage (f-008, f-029) | Digital product files in the client's R2 storage; product images in the media library (f-029) |
 | Sample data (f-015) | One sample business per trade group (decision 29): a physical goods shop, a digital goods shop and a trade supplier, each with a catalogue, stock, customers and three months of orders; the demo app uses the physical goods shop |
 
 ---

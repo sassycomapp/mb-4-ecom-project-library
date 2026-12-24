@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-architecture-explainer"
-updated: "2026-12-16"
+updated: "2026-12-24"
 doc-id: "mb-8d1d6cd2"
 ---
 # Mybizz-Ecom — Architecture Explainer
@@ -25,11 +25,11 @@ Every client's instance is a separate copy with its own database. No two clients
 
 ## 4. How a Sale Moves
 
-Every Ecom record (cart, order, payment, shipment, return, dispute) moves through fixed states, set out in `mb-4-ecom-commerce-lifecycles.md`. When a customer goes to payment, the stock is held so the last item is never sold twice; if the payment does not arrive in time, a scheduled task releases the hold. Payments and shipping updates arrive from Stripe and Easyship as messages Mybizz-Ecom answers at once and processes in the background, and each message is processed only once, so a repeated message never charges or ships an order twice.
+Every Ecom record (cart, order, payment, shipment, return, dispute) moves through fixed states, set out in `mb-4-ecom-commerce-lifecycles.md` or in the record's feature folder. When a customer goes to payment, the stock is held so the last item is never sold twice; if the payment does not arrive in time, a scheduled task releases the hold. Payments and shipping updates arrive from Stripe and Easyship as messages Mybizz-Ecom answers at once and processes in the background, and each message is processed only once, so a repeated message never charges or ships an order twice.
 
 ## 5. The Client's Data
 
-Product images, digital files, raw provider messages and backups are kept in the client's own Cloudflare R2 storage, in a Cloudflare account set up for that client. When a client leaves Mybizz, all its data is written there and the account is handed to the client.
+Digital files, raw provider messages and backups are kept in the client's own Cloudflare R2 storage, in a Cloudflare account in the client's own name; product images are held in the client instance. When a client leaves Mybizz, its data is written to that storage, except the product images, whose originals the client already holds, and Mybizz leaves the client's account.
 
 ## 6. Watching the Client Instances
 

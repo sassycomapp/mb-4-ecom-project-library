@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-061-scope"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-a65a691c"
 ---
 # mb-4-ecom-f-061 — Scope
@@ -22,7 +22,7 @@ Turns a cart into a paid order on one page: who is buying, where it goes, how it
 4. An address outside every active delivery zone cannot check out (f-065). Delivery options and their prices, live courier rates included, come from f-042; collection is offered where the shop has a pickup point (f-041).
 5. A business buyer gives a company name. A tax number is never typed at checkout: it is held and verified on the customer's company (f-033), so reverse charge applies only to a signed-in business customer with a verified number.
 6. The agreements are the Terms and Privacy Policy box (f-026) and, for a consumer buying a digital item, the early-access acceptance (f-037); the published Returns Policy and Delivery Policy (f-068) are linked beside them as information.
-7. The final button states the obligation to pay, in f-037's wording. Pay re-checks everything on the server and drafts the order from the cart; card and bank details are entered only on Stripe's page. The amount charged equals the amount shown (f-034).
+7. The final button states the obligation to pay, in f-037's wording. Pay re-checks everything on the server and drafts the order from the cart; card and bank details are entered only in Stripe's embedded payment form. The amount charged equals the amount shown (f-034).
 
 ## Limits
 
