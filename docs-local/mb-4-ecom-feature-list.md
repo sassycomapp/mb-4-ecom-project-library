@@ -7,7 +7,7 @@ doc-id: "mb-3bf9089c"
 
 Every feature of Mybizz-Ecom: the trade part of `mb-4-ecom`, the part that makes a Mybizz application an online shop. Feature numbers are those of the suite feature register, `project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`, which leads the build to each feature's folder.
 
-**Part:** trade. Everything else a client of `mb-4-ecom` receives (website, team and roles, CRM, email, marketing, invoicing and payments, accounts, AI and voice, customer portal, dashboard, data ownership, security, design and support) is the common part of every Mybizz application, designed once in `project-library-global` for every Mybizz application.
+**Part:** trade. Everything else a client of `mb-4-ecom` receives (website, team and roles, CRM, email, marketing, invoicing and payments, accounts, AI and voice, the front desk, customer portal, dashboard, data ownership, security, design and support) is the common part of every Mybizz application, designed once in `project-library-global` for every Mybizz application.
 
 Mybizz-Ecom's own features, f-059 to f-069, are scoped in their feature folders, `features/mb-4-ecom-f-nnn/scope.md`; this list holds how Mybizz-Ecom uses the shared features. The parties are named in `mb-4-ecom-architecture-reference.md`.
 
@@ -48,6 +48,7 @@ Mybizz-Ecom's own features, f-059 to f-069, are scoped in their feature folders,
 | Reviews (f-024) | Product reviews, approved by the client |
 | Legal documents and consents (f-026) | The Clause Builder, the legal acknowledgement at onboarding, and the record of every acceptance at checkout |
 | Customer portal (f-025) | My Orders, order tracking, downloads and return requests |
+| Front desk (f-043 to f-049) | Every enquiry from email, the website form, webchat with voice, WhatsApp and SMS in one place, with a reply drafted from approved knowledge and approved by the team before sending unless the client chooses otherwise |
 | Dashboard and reports (f-005) | Sales figures alongside the common revenue and customer figures |
 | Files and R2 storage (f-008, f-029) | Digital product files in the client's R2 storage; product images in the media library (f-029) |
 | Sample data (f-015) | One sample business per trade group (decision 29): a physical goods shop, a digital goods shop and a trade supplier, each with a catalogue, stock, customers and three months of orders; the demo app uses the physical goods shop |

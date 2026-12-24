@@ -134,6 +134,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Stripe events: `retry_stripe_events` | Every 5 minutes | f-032 |
 | Tax: `refresh_tax_display` (once per local date) and `refresh_tax_numbers` | Hourly | f-033 |
 | Disputes: `remind_disputes` | Hourly | f-036 |
+| Consumer notices: `send_subscription_notices` | Hourly | f-037 |
 | Downloads: `release_downloads` | Hourly | f-041 |
 | Shipment tracking: `check_tracking` | Daily at 05:30 | f-042 |
 | Courier events: `retry_easyship_events` | Every 5 minutes | f-042 |
