@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-41a7b3cc"
-updated: "2026-12-23"
+updated: "2026-12-26"
 ---
 # Mybizz-Ecom (mb-4-ecom) — Project Library
 
@@ -50,6 +50,6 @@ The repository is public. No secret, key or client data is ever committed to it.
 
 ## How this library is worked on
 
-Claude Code works on the project in its workspace, `Projects-Ecom`, which loads `AGENTS.md`. PDLF runs from `C:\pdlf` and writes here only what belongs to this project. Only David commits, with `commit-all.sh`.
+Claude Code works on the project in its workspace, `Projects-Ecom`, which loads `AGENTS.md`. PDLF runs from `C:\pdlf` and writes here only what belongs to this project. A PDLF run saves the project's own repositories with `pdlf-commit.sh`; every other commit is David's.
 
 The features each project uses are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md). How feature folders are organised is in [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md).
