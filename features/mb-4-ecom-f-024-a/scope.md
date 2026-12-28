@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-024-a-scope"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-95544173"
 ---
 # mb-4-ecom-f-024-a — Scope
@@ -17,3 +17,10 @@ doc-id: "mb-95544173"
 ## Limits
 
 - Only products bought in the order can be reviewed, once each per order.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-024/specification]]](C:/dev/project-library-global/shared-features/shared-f-024/specification.md) (registering the review form); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-062/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-062/scope.md) (order completion that fires the request).
+- **Tested by:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-024-a/tests]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-024-a/tests.md) (acceptance tests).
+- **Varies:** [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md).
+- **Topics:** messages; website pages.

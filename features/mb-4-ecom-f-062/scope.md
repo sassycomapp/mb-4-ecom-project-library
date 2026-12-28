@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-062-scope"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-9aeb538a"
 ---
 # mb-4-ecom-f-062 — Scope
@@ -30,3 +30,9 @@ Makes Mybizz-Ecom's shop easy to browse and trustworthy to buy from: filters on 
 ## Depends on
 
 - f-024 reviews; f-027 public pages; f-033 tax display; f-034 currencies; f-037 reference prices; f-038 catalogue; f-039 stock; f-040 orders; f-060 cart; f-061 checkout; f-069 shop layouts.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md) (reviews); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (public pages); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (tax display); [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md) (currencies); [[[default:shared-features/shared-f-037/scope]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md) (reference prices); [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md) (catalogue); [[[default:shared-features/shared-f-039/scope]]](C:/dev/project-library-global/shared-features/shared-f-039/scope.md) (stock); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md) (orders); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-060/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-060/scope.md) (cart); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-061/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-061/scope.md) (checkout); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-069/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-069/scope.md) (shop layouts).
+- **Tested by:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-062/tests]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-062/tests.md) (acceptance tests).
+- **Topics:** website pages; screens.

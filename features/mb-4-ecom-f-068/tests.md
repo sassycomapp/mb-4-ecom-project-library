@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-068-tests"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-77f98377"
 ---
 # mb-4-ecom-f-068 — Tests
@@ -18,3 +18,8 @@ doc-id: "mb-77f98377"
 | f-068-AT-09 | Business language German | Add Returns clause 2 | The German suggestion is copied | 2 | LG |
 | f-068-AT-10 | A clause copied before a release that changes its suggestion | Install the release | The client's clause is unchanged | 2 | DM |
 | f-068-AT-11 | A Staff member | Open the Returns Policy editor | Refused | 1 | SC |
+
+## Links
+
+- **Built from:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-068/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-068/scope.md); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-068/specification]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-068/specification.md).
+- **Topics:** personal data and law; testing.

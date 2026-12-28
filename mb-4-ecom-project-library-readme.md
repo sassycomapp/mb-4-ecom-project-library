@@ -53,3 +53,9 @@ The repository is public. No secret, key or client data is ever committed to it.
 Claude Code works on the project in its workspace, `Projects-Ecom`, which loads `AGENTS.md`. PDLF runs from `C:\pdlf` and writes here only what belongs to this project. A PDLF run saves the project's own repositories with `pdlf-commit.sh`; every other commit is David's.
 
 The features each project uses are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md). How feature folders are organised is in [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md).
+
+## Links
+
+- **Governs:** [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) (feature folder layout).
+- **Uses:** [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-concept]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-concept.md) (the product); [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-architecture-reference]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-architecture-reference.md) (build standard); [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-feature-list]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-feature-list.md) (features); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (feature numbers).
+- **Topics:** documents.

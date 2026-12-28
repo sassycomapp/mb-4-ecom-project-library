@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-005-a-tests"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-18bef9b5"
 ---
 # mb-4-ecom-f-005-a — Acceptance tests
@@ -16,3 +16,9 @@ The tests this adaptation adds to those of `shared-f-005`. Rule numbers are thos
 | f-005-a-AT-05 | A product page open in the browser | Watch the network requests | No request to an outside analytics service | 3 | SC |
 | f-005-a-AT-06 | An Owner; then a Staff member | Open the dashboard | The Owner sees the `product_sales` card with units sold, top products and returns; the Staff member does not | 4 | SC |
 | f-005-a-AT-07 | `product_performance` rows for 30 days | Open the analytics view `product_performance` | Sales, returns, views and cart additions per product, equal to the rows | 4 | LG |
+
+## Links
+
+- **Built from:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-005-a/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-005-a/scope.md) (the adaptation's rules).
+- **Varies:** [[[default:shared-features/shared-f-005/tests]]](C:/dev/project-library-global/shared-features/shared-f-005/tests.md).
+- **Topics:** reports; testing.

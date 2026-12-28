@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-064-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-4e020a30"
 ---
 # mb-4-ecom-f-064 — Acceptance tests
@@ -28,3 +28,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-064-AT-17 | EUR visitor, £5 fixed code | Apply | Converted at the price rate and rounding | 3 | IN |
 | f-064-AT-18 | 21 wrong codes from one address in an hour | Enter another | `rate_limited` | — | SC |
 | f-064-AT-19 | A £100 product, £80 on a signed-in customer's price list; a live 25% public sale | View the product; set the list price to £70 and view again | £75, then £70; never £60 | 5 | BR |
+
+## Links
+
+- **Built from:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-064/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-064/scope.md); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-064/specification]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-064/specification.md).
+- **Topics:** payments; testing.

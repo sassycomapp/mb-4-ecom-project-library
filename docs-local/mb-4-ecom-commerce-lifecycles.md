@@ -74,3 +74,8 @@ Designed in [[[default:shared-features/shared-f-042/specification]]](C:/dev/proj
 Designed in [[[default:shared-features/shared-f-036/specification]]](C:/dev/project-library-global/shared-features/shared-f-036/specification.md): the dispute follows Stripe's statuses, money taken by a dispute is a `chargeback` payment, reversed if the dispute is won, and a lost or accepted dispute issues a Credit Note.
 
 ---
+
+## Links
+
+- **Uses:** [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-architecture-reference]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-architecture-reference.md) (the build standard); [[[default:shared-features/shared-f-039/specification]]](C:/dev/project-library-global/shared-features/shared-f-039/specification.md) (stock reservation); [[[default:shared-features/shared-f-040/specification]]](C:/dev/project-library-global/shared-features/shared-f-040/specification.md) (orders and payments); [[[default:shared-features/shared-f-042/specification]]](C:/dev/project-library-global/shared-features/shared-f-042/specification.md) (shipments); [[[default:shared-features/shared-f-041/specification]]](C:/dev/project-library-global/shared-features/shared-f-041/specification.md) (collection); [[[default:shared-features/shared-f-036/specification]]](C:/dev/project-library-global/shared-features/shared-f-036/specification.md) (disputes); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (state changes).
+- **Topics:** database; payments.

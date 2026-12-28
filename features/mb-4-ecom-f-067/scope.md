@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-067-scope"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-0db71dcf"
 ---
 # mb-4-ecom-f-067 — Scope
@@ -32,3 +32,9 @@ Lets a shop sell gift cards in amounts the client sets, emailed to the recipient
 ## Depends on
 
 - f-009 rate limits; f-018 email; f-032 payments and refunds; f-033 tax; f-035 accounts; f-038 products; f-040 orders; f-061 checkout; f-064 discounts.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (rate limits); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (email); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (payments and refunds); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (tax); [[[default:shared-features/shared-f-035/scope]]](C:/dev/project-library-global/shared-features/shared-f-035/scope.md) (accounts); [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md) (products); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md) (orders); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-061/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-061/scope.md) (checkout); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-064/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-064/scope.md) (discounts).
+- **Tested by:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-067/tests]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-067/tests.md) (acceptance tests).
+- **Topics:** payments; business.

@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-065-tests"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-be5febf4"
 ---
 # mb-4-ecom-f-065 — Acceptance tests
@@ -20,3 +20,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-065-AT-09 | A zone with no active option | Checkout to it | Posting disabled | 4 | BR |
 | f-065-AT-10 | A German consumer in zone "Rest of world" | View consumer terms | EU rules apply (f-037, by country) | 5 | IN |
 | f-065-AT-11 | Zone deleted with options | Look at the options | Options remain, unassigned | — | DM |
+
+## Links
+
+- **Built from:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-065/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-065/scope.md); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-065/specification]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-065/specification.md).
+- **Topics:** outside services; testing.

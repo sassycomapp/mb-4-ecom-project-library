@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-066-tests"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-470da443"
 ---
 # mb-4-ecom-f-066 — Acceptance tests
@@ -24,3 +24,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-066-AT-13 | TikTok feed | Build | CSV with `sku_id`; a title beginning "=" is prefixed with ' | 1 | SC |
 | f-066-AT-14 | A sample product not cleared, outside demo mode | Build | Not listed | 2 | SC |
 | f-066-AT-15 | A demo app with an enabled feed | Run `build_feeds` | No file written | 2 | SC |
+
+## Links
+
+- **Built from:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-066/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-066/scope.md); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-066/specification]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-066/specification.md).
+- **Topics:** marketing; testing.

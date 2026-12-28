@@ -10,3 +10,8 @@ Mybizz-Ecom's own feature; its name and number are in [[[default:docs-platform/p
 ## Decisions of this feature
 
 - None of its own.
+
+## Links
+
+- **Uses:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-066/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-066/scope.md) (the feature's rules); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-066/specification]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-066/specification.md) (how the feature works); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (feature number).
+- **Topics:** marketing; outside services.

@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-060-scope"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-5ff416df"
 ---
 # mb-4-ecom-f-060 — Scope
@@ -30,3 +30,9 @@ Holds what a shopper means to buy, from the first item added until checkout turn
 ## Depends on
 
 - f-009 rate limits; f-016 contacts; f-018 email consent; f-019 sequences; f-021 events; f-025 customer accounts; f-026 cookies; f-034 currencies; f-038 products; f-039 stock; f-040 orders; f-059 price lists; f-061 checkout.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (rate limits); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (email consent); [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-global/shared-features/shared-f-019/scope.md) (reminder sequences); [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md) (events); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md) (customer accounts); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (cookies); [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md) (currencies); [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md) (products); [[[default:shared-features/shared-f-039/scope]]](C:/dev/project-library-global/shared-features/shared-f-039/scope.md) (stock); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md) (orders); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-059/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-059/scope.md) (price lists); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-061/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-061/scope.md) (checkout).
+- **Tested by:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-060/tests]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-060/tests.md) (acceptance tests).
+- **Topics:** payments; website pages.

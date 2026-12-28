@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-060-tests"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-bdf63ab6"
 ---
 # mb-4-ecom-f-060 — Acceptance tests
@@ -26,3 +26,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-060-AT-15 | A cart whose order was placed | Run the task | No event | 5 | BR |
 | f-060-AT-16 | `abandoned_cart_hours` 0 | Run the task | No event | 5 | BR |
 | f-060-AT-17 | A cart unchanged 31 days | Run `expire_carts` | `expired`; restore link refused | 2 | LG |
+
+## Links
+
+- **Built from:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-060/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-060/scope.md); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-060/specification]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-060/specification.md).
+- **Topics:** payments; testing.

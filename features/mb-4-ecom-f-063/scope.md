@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-063-scope"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-6a7b026f"
 ---
 # mb-4-ecom-f-063 — Scope
@@ -35,3 +35,9 @@ Brings shipped goods back and settles them: a customer asks in the customer port
 ## Depends on
 
 - f-005 alerts; f-008 storage; f-009 personal data; f-018 email; f-025 customer portal; f-032 refunds; f-037 consumer rules and withdrawal; f-039 stock; f-040 orders; f-042 return labels; f-068 Returns Policy.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (alerts); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (storage); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (personal data); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (email); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md) (customer portal); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (refunds); [[[default:shared-features/shared-f-037/scope]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md) (consumer rules and withdrawal); [[[default:shared-features/shared-f-039/scope]]](C:/dev/project-library-global/shared-features/shared-f-039/scope.md) (stock); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md) (orders); [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md) (return labels); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-068/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-068/scope.md) (Returns Policy).
+- **Tested by:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-063/tests]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-063/tests.md) (acceptance tests).
+- **Topics:** payments; personal data and law.

@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-063-tests"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-f15638cf"
 ---
 # mb-4-ecom-f-063 — Acceptance tests
@@ -30,3 +30,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-063-AT-19 | An EU consumer, fault at month 18 | Request in the portal | Accepted as `fault` | 1 | BR |
 | f-063-AT-20 | A fault return | Close with no remedy and no reason | Refused; with a reason, the customer is emailed the reason and the customer's rights | 4 | SC |
 | f-063-AT-21 | A return closed 91 days ago with photos | Run `remove_return_photos` | Photos deleted; `files` rows marked removed | — | DM |
+
+## Links
+
+- **Built from:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-063/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-063/scope.md); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-063/specification]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-063/specification.md).
+- **Topics:** payments; testing.

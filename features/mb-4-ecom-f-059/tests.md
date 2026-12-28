@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-059-tests"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-ce1bba41"
 ---
 # mb-4-ecom-f-059 — Acceptance tests
@@ -23,3 +23,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-059-AT-12 | A CSV with an unknown SKU | Import | `unknown_sku` naming the row; nothing imported | 1 | DM |
 | f-059-AT-13 | A Staff member | Save a price list | Refused | 1 | SC |
 | f-059-AT-14 | A scheduled list | `starts_at` passes | `active` within 5 minutes; `activity_log` row | 2 | LG |
+
+## Links
+
+- **Built from:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-059/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-059/scope.md); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-059/specification]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-059/specification.md).
+- **Topics:** payments; testing.

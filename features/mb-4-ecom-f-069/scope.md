@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-069-scope"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-76911bc4"
 ---
 # mb-4-ecom-f-069 — Scope
@@ -30,3 +30,9 @@ Gives a shop a website that sells from its first page: four homepage layouts mad
 ## Depends on
 
 - f-004 business profile; f-006 languages; f-010 theme; f-015 sample data; f-024 testimonials; f-027 website; f-034 currencies; f-037 reference prices; f-038 catalogue; f-062 storefront.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (business profile); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (languages); [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md) (theme); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample data); [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md) (testimonials); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (website); [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md) (currencies); [[[default:shared-features/shared-f-037/scope]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md) (reference prices); [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md) (catalogue); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-062/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-062/scope.md) (storefront).
+- **Tested by:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-069/tests]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-069/tests.md) (acceptance tests).
+- **Topics:** website pages; screens.

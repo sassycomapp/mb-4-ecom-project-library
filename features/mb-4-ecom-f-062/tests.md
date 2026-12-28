@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-062-tests"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-8afeb752"
 ---
 # mb-4-ecom-f-062 — Acceptance tests
@@ -23,3 +23,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-062-AT-12 | Two approved reviews of the product, one of another | View the product page | Two reviews, "Verified purchase", average of the two; structured data matches | 6 | LG |
 | f-062-AT-13 | No approved reviews | View the structured data | No `aggregateRating` | 6 | SC |
 | f-062-AT-14 | 700 listing calls from one address in an hour | Call again | `rate_limited` | — | SC |
+
+## Links
+
+- **Built from:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-062/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-062/scope.md); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-062/specification]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-062/specification.md).
+- **Topics:** website pages; testing.

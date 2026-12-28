@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-066-scope"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-91e77c65"
 ---
 # mb-4-ecom-f-066 — Scope
@@ -30,3 +30,9 @@ Lists the shop's products on Google Shopping, Facebook, Instagram and TikTok thr
 ## Depends on
 
 - f-008 storage; f-014 demo mode; f-015 sample data; f-009 rate limits; f-029 images; f-033 tax display; f-034 currencies; f-037 reference prices; f-038 products; f-039 stock; f-042 delivery options; f-065 delivery zones.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (storage); [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) (demo mode); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample data); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (rate limits); [[[default:shared-features/shared-f-029/scope]]](C:/dev/project-library-global/shared-features/shared-f-029/scope.md) (images); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (tax display); [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md) (currencies); [[[default:shared-features/shared-f-037/scope]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md) (reference prices); [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md) (products); [[[default:shared-features/shared-f-039/scope]]](C:/dev/project-library-global/shared-features/shared-f-039/scope.md) (stock); [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md) (delivery options); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-065/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-065/scope.md) (delivery zones).
+- **Tested by:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-066/tests]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-066/tests.md) (acceptance tests).
+- **Topics:** marketing; outside services.

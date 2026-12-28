@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-065-scope"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-1e305526"
 ---
 # mb-4-ecom-f-065 — Scope
@@ -29,3 +29,9 @@ Lets the client decide where the shop posts goods: countries are grouped into de
 ## Depends on
 
 - f-004 business profile; f-033 tax; f-037 consumer rules; f-042 delivery options; f-061 checkout; f-064 free-delivery discounts.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (business profile); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (tax); [[[default:shared-features/shared-f-037/scope]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md) (consumer rules); [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md) (delivery options); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-061/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-061/scope.md) (checkout); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-064/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-064/scope.md) (free-delivery discounts).
+- **Tested by:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-065/tests]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-065/tests.md) (acceptance tests).
+- **Topics:** outside services; business.

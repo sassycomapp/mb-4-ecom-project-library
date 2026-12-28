@@ -11,3 +11,9 @@ The feature's name, number and the products that use or adapt it are in [[[defau
 
 - [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md)
 - [[[default:shared-features/shared-f-024/specification]]](C:/dev/project-library-global/shared-features/shared-f-024/specification.md)
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-024/specification]]](C:/dev/project-library-global/shared-features/shared-f-024/specification.md) (how it works); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-024-a/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-024-a/scope.md) (the adaptation's rules).
+- **Varies:** [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md).
+- **Topics:** reports.

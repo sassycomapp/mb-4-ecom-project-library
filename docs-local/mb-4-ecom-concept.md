@@ -166,3 +166,8 @@ The market position, the competitor prices and the comparison Mybizz-Ecom sells 
 ---
 
 *End of `mb-4-ecom-concept`*
+
+## Links
+
+- **Uses:** [[[data-mybizz-mgt:business/mybizz-ecom/mybizz-ecom-business-plan]]](C:/data-mybizz-mgt/business/mybizz-ecom/mybizz-ecom-business-plan.md) (the business); [[[data-mybizz-mgt:business/mybizz-ecom/mybizz-ecom-market-position]]](C:/data-mybizz-mgt/business/mybizz-ecom/mybizz-ecom-market-position.md) (market); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (feature numbers); [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) (pricing); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (billing); [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-feature-list]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-feature-list.md) (every feature); [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-architecture-reference]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-architecture-reference.md) (technical facts).
+- **Topics:** business.

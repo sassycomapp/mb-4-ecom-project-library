@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-067-tests"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-80fa2345"
 ---
 # mb-4-ecom-f-067 — Acceptance tests
@@ -23,3 +23,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-067-AT-12 | A blocked card | Reissue | New code with the balance; old code `blocked` | 7 | SC |
 | f-067-AT-13 | 21 code checks from one address in an hour | Check again | `rate_limited` | — | SC |
 | f-067-AT-14 | A gift card and a discount code in one order | Apply the code | Gift-card line not discounted | — | BR |
+
+## Links
+
+- **Built from:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-067/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-067/scope.md); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-067/specification]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-067/specification.md).
+- **Topics:** payments; testing.

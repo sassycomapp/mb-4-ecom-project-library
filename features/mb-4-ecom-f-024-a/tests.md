@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-024-a-tests"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-54227c3f"
 ---
 # mb-4-ecom-f-024-a — Acceptance tests
@@ -15,3 +15,9 @@ The tests this adaptation adds to those of `shared-f-024`. Rule numbers are thos
 | f-024-a-AT-04 | The same submission | Read `reviews` and `product_reviews` | Two `reviews` rows, both `awaiting_approval` with the same contact; two `product_reviews` rows, each with its product and order line; `subject` is the product's name | 3 | DM |
 | f-024-a-AT-05 | The second review's row fails to save | Submit | Nothing of the submission is saved | 3 | DM |
 | f-024-a-AT-06 | One of two reviews approved | Open both product pages | The approved review and its average show on its own product only; the other product shows no review | 4 | BR |
+
+## Links
+
+- **Built from:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-024-a/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-024-a/scope.md) (the adaptation's rules).
+- **Varies:** [[[default:shared-features/shared-f-024/tests]]](C:/dev/project-library-global/shared-features/shared-f-024/tests.md).
+- **Topics:** testing; website pages.

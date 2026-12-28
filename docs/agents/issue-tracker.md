@@ -1,7 +1,7 @@
 ---
 title: "issue-tracker"
 doc-id: "mb-ad3c1b94"
-updated: "2026-12-23"
+updated: "2026-12-28"
 ---
 # Issue tracker: local markdown
 
@@ -27,6 +27,8 @@ created: YYYY-MM-DD
 ---
 
 ## Description
+
+## Links
 
 ## Comments
 ```

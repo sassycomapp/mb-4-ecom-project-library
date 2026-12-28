@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-068-scope"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-f73f2e44"
 ---
 # mb-4-ecom-f-068 — Scope
@@ -30,3 +30,9 @@ Gives every Mybizz-Ecom client a Returns Policy and a Delivery Policy to write i
 ## Depends on
 
 - f-005 alerts; f-026 Clause Builder; f-037 consumer rules; f-040 selling settings; f-042 delivery options and lost parcels; f-061 checkout; f-063 returns; f-065 delivery zones; f-067 gift cards.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (alerts); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (Clause Builder); [[[default:shared-features/shared-f-037/scope]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md) (consumer rules); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md) (selling settings); [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md) (delivery options and lost parcels); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-061/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-061/scope.md) (checkout); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-063/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-063/scope.md) (returns); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-065/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-065/scope.md) (delivery zones); [[[mb-4-ecom-project-library:features/mb-4-ecom-f-067/scope]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-067/scope.md) (gift cards).
+- **Tested by:** [[[mb-4-ecom-project-library:features/mb-4-ecom-f-068/tests]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/features/mb-4-ecom-f-068/tests.md) (acceptance tests).
+- **Topics:** personal data and law; website pages.

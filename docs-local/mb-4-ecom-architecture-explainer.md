@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-architecture-explainer"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-8d1d6cd2"
 ---
 # Mybizz-Ecom — Architecture Explainer
@@ -42,3 +42,8 @@ Anvil cannot push updates to the browser, so screens that need near-live figures
 ---
 
 *End of `mb-4-ecom-architecture-explainer`*
+
+## Links
+
+- **Uses:** [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-architecture-reference]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-architecture-reference.md) (the build standard); [[[mb-4-ecom-project-library:docs-local/mb-4-ecom-concept]]](C:/dev/dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-concept.md) (the product); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (one instance per client).
+- **Topics:** hosting; business.
