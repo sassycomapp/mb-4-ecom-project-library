@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-064-schema"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-dc8f6570"
 ---
 # mb-4-ecom-f-064 — Schema

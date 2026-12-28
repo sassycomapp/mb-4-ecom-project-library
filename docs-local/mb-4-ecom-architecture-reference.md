@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-architecture-reference"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-c54ed60b"
 ---
 # Mybizz-Ecom — Architecture Reference
@@ -61,7 +61,7 @@ Mybizz-Ecom's commerce structure follows Medusa (`medusajs.com`, v2.22.1), an op
 ## 4. Data design
 
 - The schema is designed in App 1, published through App 2 and carried by App 3. No code creates or alters tables.
-- The schema is designed up front for the whole commerce domain (the `schema.md` of each feature it uses, as the feature register lists them), with room to grow:
+- The schema is designed up front for the whole commerce domain (the `{folder}-schema.md` of each feature it uses, as the feature register lists them), with room to grow:
   - every core table (products, variants, orders and so on) carries a metadata column for client-level attributes, such as extra checkout fields;
   - product choices such as colour or size use option tables: an option table and an option value table, with each variant linked to the option values the variant carries.
 - A later schema change adds only new tables or nullable columns. The change reaches App 3 at release and every client instance through the release image, whose build stops on any table or column removed, renamed or retyped ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)).
@@ -108,7 +108,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 
 | Item | Mybizz-Ecom |
 |---|---|
-| Tables applied | the tables of the features and parts the feature register gives it, each in its feature's `schema.md` |
+| Tables applied | the tables of the features and parts the feature register gives it, each in its feature's `{folder}-schema.md` |
 | Startup form | `auth.LoginForm` in `master_template` |
 | Anvil dependencies | `master_template`; through it, `m3` and Anvil Routing |
 | Users service settings | f-001 |

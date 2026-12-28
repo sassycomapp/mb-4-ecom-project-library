@@ -1,11 +1,11 @@
 ---
 title: "mb-4-ecom-commerce-lifecycles"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-d483b49a"
 ---
 # Mybizz-Ecom — Commerce Lifecycles
 
-The states every Ecom record passes through, what moves the record from one state to the next, and what each state allows. Tables and columns are those of each feature's `schema.md`; feature numbers are those of the suite feature register. The lifecycles of the cart, return, discount, price list, gift card and product feed are in those features' folders.
+The states every Ecom record passes through, what moves the record from one state to the next, and what each state allows. Tables and columns are those of each feature's `{folder}-schema.md`; feature numbers are those of the suite feature register. The lifecycles of the cart, return, discount, price list, gift card and product feed are in those features' folders.
 
 **Part:** trade.
 

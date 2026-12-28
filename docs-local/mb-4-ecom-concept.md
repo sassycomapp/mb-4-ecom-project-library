@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-concept"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-2d42fd98"
 ---
 # Mybizz-Ecom — Concept
@@ -139,7 +139,7 @@ The market position, the competitor prices and the comparison Mybizz-Ecom sells 
 
 ## 11. How Mybizz-Ecom Is Built
 
-1. Every Mybizz application is scoped, and the schema of every feature it uses is final in that feature's `schema.md`, before any application is built.
+1. Every Mybizz application is scoped, and the schema of every feature it uses is final in that feature's `{folder}-schema.md`, before any application is built.
 2. The build method is set in `project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md`, section 3.
 3. PDLF builds `mb-4-ecom` from this concept, the Ecom documents and the common designs in `project-library-global`, and runs it through every phase to release.
 

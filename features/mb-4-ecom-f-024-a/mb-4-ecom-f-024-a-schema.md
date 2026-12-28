@@ -1,6 +1,6 @@
 ---
 title: "mb-4-ecom-f-024-a-schema"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-9af15143"
 ---
 # mb-4-ecom-f-024-a — Schema
