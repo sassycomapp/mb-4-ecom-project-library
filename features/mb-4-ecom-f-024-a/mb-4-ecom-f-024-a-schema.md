@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-024-a-schema"
 updated: "2026-12-28"
 doc-id: "mb-9af15143"
+type: feature
+tags: ["database", "website pages"]
+aliases: ["mb-9af15143"]
 ---
 # mb-4-ecom-f-024-a — Schema
 

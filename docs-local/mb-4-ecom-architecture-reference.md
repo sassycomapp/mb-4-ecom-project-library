@@ -2,6 +2,9 @@
 title: "mb-4-ecom-architecture-reference"
 updated: "2026-12-28"
 doc-id: "mb-c54ed60b"
+type: project
+tags: ["hosting", "database"]
+aliases: ["mb-c54ed60b"]
 ---
 # Mybizz-Ecom — Architecture Reference
 

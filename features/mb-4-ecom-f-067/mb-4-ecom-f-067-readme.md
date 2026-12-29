@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-067-readme"
 updated: "2026-12-28"
 doc-id: "mb-6b3ca46e"
+type: feature
+tags: ["payments", "business"]
+aliases: ["mb-6b3ca46e"]
 ---
 # mb-4-ecom-f-067 — Readme
 

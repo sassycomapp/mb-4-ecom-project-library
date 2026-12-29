@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-069-tests"
 updated: "2026-12-28"
 doc-id: "mb-2cff5b6e"
+type: test
+tags: ["website pages", "testing"]
+aliases: ["mb-2cff5b6e"]
 ---
 # mb-4-ecom-f-069 — Acceptance tests
 

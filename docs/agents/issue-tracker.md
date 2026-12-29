@@ -2,6 +2,8 @@
 title: "issue-tracker"
 doc-id: "mb-ad3c1b94"
 updated: "2026-12-28"
+type: project
+aliases: ["mb-ad3c1b94"]
 ---
 # Issue tracker: local markdown
 

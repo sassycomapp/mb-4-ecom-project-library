@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-005-a-scope"
 updated: "2026-12-28"
 doc-id: "mb-a685c495"
+type: feature
+tags: ["reports"]
+aliases: ["mb-a685c495"]
 ---
 # mb-4-ecom-f-005-a — Scope
 

@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-066-schema"
 updated: "2026-12-28"
 doc-id: "mb-85bc07fa"
+type: feature
+tags: ["database", "marketing"]
+aliases: ["mb-85bc07fa"]
 ---
 # mb-4-ecom-f-066 — Schema
 

@@ -2,6 +2,9 @@
 title: "mb-4-ecom-concept"
 updated: "2026-12-28"
 doc-id: "mb-2d42fd98"
+type: project
+tags: ["business"]
+aliases: ["mb-2d42fd98"]
 ---
 # Mybizz-Ecom — Concept
 

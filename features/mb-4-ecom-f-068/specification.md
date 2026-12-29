@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-068-specification"
 updated: "2026-12-28"
 doc-id: "mb-df4600e1"
+type: feature
+tags: ["personal data and law", "website pages"]
+aliases: ["mb-df4600e1"]
 ---
 # mb-4-ecom-f-068 — Specification
 

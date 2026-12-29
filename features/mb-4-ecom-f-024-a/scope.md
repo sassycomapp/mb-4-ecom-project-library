@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-024-a-scope"
 updated: "2026-12-28"
 doc-id: "mb-95544173"
+type: feature
+tags: ["messages", "website pages"]
+aliases: ["mb-95544173"]
 ---
 # mb-4-ecom-f-024-a — Scope
 

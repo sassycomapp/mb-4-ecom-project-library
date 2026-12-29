@@ -2,6 +2,9 @@
 title: "mb-4-ecom-feature-list"
 updated: "2026-12-28"
 doc-id: "mb-3bf9089c"
+type: project
+tags: ["business"]
+aliases: ["mb-3bf9089c"]
 ---
 # Mybizz-Ecom — Feature List
 

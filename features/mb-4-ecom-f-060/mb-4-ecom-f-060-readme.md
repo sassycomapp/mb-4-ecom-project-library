@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-060-readme"
 updated: "2026-12-28"
 doc-id: "mb-ccf4b93d"
+type: feature
+tags: ["payments", "website pages"]
+aliases: ["mb-ccf4b93d"]
 ---
 # mb-4-ecom-f-060 — Readme
 

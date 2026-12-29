@@ -2,6 +2,8 @@
 title: "domain"
 doc-id: "mb-7efb8e65"
 updated: "2026-12-23"
+type: project
+aliases: ["mb-7efb8e65"]
 ---
 # Domain docs
 

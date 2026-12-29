@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-068-schema"
 updated: "2026-12-28"
 doc-id: "mb-b78a9961"
+type: feature
+tags: ["database", "personal data and law"]
+aliases: ["mb-b78a9961"]
 ---
 # mb-4-ecom-f-068 — Schema
 

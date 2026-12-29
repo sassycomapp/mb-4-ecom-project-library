@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-066-tests"
 updated: "2026-12-28"
 doc-id: "mb-470da443"
+type: test
+tags: ["marketing", "testing"]
+aliases: ["mb-470da443"]
 ---
 # mb-4-ecom-f-066 — Acceptance tests
 

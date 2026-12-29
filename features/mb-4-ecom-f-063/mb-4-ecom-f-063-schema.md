@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-063-schema"
 updated: "2026-12-28"
 doc-id: "mb-17ff643e"
+type: feature
+tags: ["database", "payments"]
+aliases: ["mb-17ff643e"]
 ---
 # mb-4-ecom-f-063 — Schema
 

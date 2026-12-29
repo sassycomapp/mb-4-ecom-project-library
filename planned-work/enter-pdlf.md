@@ -2,6 +2,8 @@
 title: "enter-pdlf"
 updated: "2026-12-17"
 doc-id: "mb-ec088bbc"
+type: record
+aliases: ["mb-ec088bbc"]
 ---
 # Enter mb-4-ecom into PDLF
 

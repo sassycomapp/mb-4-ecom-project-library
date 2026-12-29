@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-064-tests"
 updated: "2026-12-28"
 doc-id: "mb-4e020a30"
+type: test
+tags: ["payments", "testing"]
+aliases: ["mb-4e020a30"]
 ---
 # mb-4-ecom-f-064 — Acceptance tests
 

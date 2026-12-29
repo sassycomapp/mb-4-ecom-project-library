@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-060-schema"
 updated: "2026-12-28"
 doc-id: "mb-12c3660c"
+type: feature
+tags: ["database", "payments"]
+aliases: ["mb-12c3660c"]
 ---
 # mb-4-ecom-f-060 — Schema
 

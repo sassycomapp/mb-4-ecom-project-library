@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-066-specification"
 updated: "2026-12-28"
 doc-id: "mb-3caaed1f"
+type: feature
+tags: ["marketing", "outside services"]
+aliases: ["mb-3caaed1f"]
 ---
 # mb-4-ecom-f-066 — Specification
 

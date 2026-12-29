@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-066-readme"
 updated: "2026-12-28"
 doc-id: "mb-232f6ece"
+type: feature
+tags: ["marketing", "outside services"]
+aliases: ["mb-232f6ece"]
 ---
 # mb-4-ecom-f-066 — Readme
 

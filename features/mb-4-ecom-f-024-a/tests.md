@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-024-a-tests"
 updated: "2026-12-28"
 doc-id: "mb-54227c3f"
+type: test
+tags: ["testing", "website pages"]
+aliases: ["mb-54227c3f"]
 ---
 # mb-4-ecom-f-024-a — Acceptance tests
 

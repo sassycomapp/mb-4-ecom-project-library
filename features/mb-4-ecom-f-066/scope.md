@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-066-scope"
 updated: "2026-12-28"
 doc-id: "mb-91e77c65"
+type: feature
+tags: ["marketing", "outside services"]
+aliases: ["mb-91e77c65"]
 ---
 # mb-4-ecom-f-066 — Scope
 

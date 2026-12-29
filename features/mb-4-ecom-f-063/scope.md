@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-063-scope"
 updated: "2026-12-28"
 doc-id: "mb-6a7b026f"
+type: feature
+tags: ["payments", "personal data and law"]
+aliases: ["mb-6a7b026f"]
 ---
 # mb-4-ecom-f-063 — Scope
 

@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-059-specification"
 updated: "2026-12-28"
 doc-id: "mb-567faf0c"
+type: feature
+tags: ["payments", "business"]
+aliases: ["mb-567faf0c"]
 ---
 # mb-4-ecom-f-059 — Specification
 

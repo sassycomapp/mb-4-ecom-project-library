@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-005-a-tests"
 updated: "2026-12-28"
 doc-id: "mb-18bef9b5"
+type: test
+tags: ["reports", "testing"]
+aliases: ["mb-18bef9b5"]
 ---
 # mb-4-ecom-f-005-a — Acceptance tests
 

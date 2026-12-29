@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-068-scope"
 updated: "2026-12-28"
 doc-id: "mb-f73f2e44"
+type: feature
+tags: ["personal data and law", "website pages"]
+aliases: ["mb-f73f2e44"]
 ---
 # mb-4-ecom-f-068 — Scope
 

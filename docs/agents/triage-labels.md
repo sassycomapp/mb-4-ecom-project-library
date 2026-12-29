@@ -2,6 +2,8 @@
 title: "triage-labels"
 doc-id: "mb-f56caed2"
 updated: "2026-12-23"
+type: project
+aliases: ["mb-f56caed2"]
 ---
 # Triage labels
 

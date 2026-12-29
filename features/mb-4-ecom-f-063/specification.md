@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-063-specification"
 updated: "2026-12-28"
 doc-id: "mb-0b8d068a"
+type: feature
+tags: ["payments", "personal data and law"]
+aliases: ["mb-0b8d068a"]
 ---
 # mb-4-ecom-f-063 — Specification
 

@@ -2,6 +2,9 @@
 title: "mb-4-ecom-commerce-lifecycles"
 updated: "2026-12-28"
 doc-id: "mb-d483b49a"
+type: project
+tags: ["database", "payments"]
+aliases: ["mb-d483b49a"]
 ---
 # Mybizz-Ecom — Commerce Lifecycles
 

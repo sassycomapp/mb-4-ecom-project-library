@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-065-schema"
 updated: "2026-12-28"
 doc-id: "mb-8f253931"
+type: feature
+tags: ["database", "outside services"]
+aliases: ["mb-8f253931"]
 ---
 # mb-4-ecom-f-065 — Schema
 

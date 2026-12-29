@@ -2,6 +2,9 @@
 title: "mb-4-ecom-architecture-explainer"
 updated: "2026-12-28"
 doc-id: "mb-8d1d6cd2"
+type: project
+tags: ["hosting", "business"]
+aliases: ["mb-8d1d6cd2"]
 ---
 # Mybizz-Ecom — Architecture Explainer
 

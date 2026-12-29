@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-065-tests"
 updated: "2026-12-28"
 doc-id: "mb-be5febf4"
+type: test
+tags: ["outside services", "testing"]
+aliases: ["mb-be5febf4"]
 ---
 # mb-4-ecom-f-065 — Acceptance tests
 

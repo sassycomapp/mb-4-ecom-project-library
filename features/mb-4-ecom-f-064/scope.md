@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-064-scope"
 updated: "2026-12-28"
 doc-id: "mb-9948f615"
+type: feature
+tags: ["payments", "business"]
+aliases: ["mb-9948f615"]
 ---
 # mb-4-ecom-f-064 — Scope
 

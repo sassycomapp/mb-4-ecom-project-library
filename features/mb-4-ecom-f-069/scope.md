@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-069-scope"
 updated: "2026-12-28"
 doc-id: "mb-76911bc4"
+type: feature
+tags: ["website pages", "screens"]
+aliases: ["mb-76911bc4"]
 ---
 # mb-4-ecom-f-069 — Scope
 

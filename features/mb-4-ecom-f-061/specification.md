@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-061-specification"
 updated: "2026-12-28"
 doc-id: "mb-65cd91cc"
+type: feature
+tags: ["payments", "website pages"]
+aliases: ["mb-65cd91cc"]
 ---
 # mb-4-ecom-f-061 — Specification
 

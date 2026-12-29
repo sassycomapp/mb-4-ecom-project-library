@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-068-tests"
 updated: "2026-12-28"
 doc-id: "mb-77f98377"
+type: test
+tags: ["personal data and law", "testing"]
+aliases: ["mb-77f98377"]
 ---
 # mb-4-ecom-f-068 — Tests
 

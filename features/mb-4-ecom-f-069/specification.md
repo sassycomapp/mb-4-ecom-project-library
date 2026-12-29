@@ -2,6 +2,9 @@
 title: "mb-4-ecom-f-069-specification"
 updated: "2026-12-28"
 doc-id: "mb-ad61ca83"
+type: feature
+tags: ["website pages", "screens"]
+aliases: ["mb-ad61ca83"]
 ---
 # mb-4-ecom-f-069 — Specification
 

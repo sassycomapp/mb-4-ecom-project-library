@@ -2,6 +2,9 @@
 title: "README"
 doc-id: "mb-41a7b3cc"
 updated: "2026-12-28"
+type: project
+tags: ["documents"]
+aliases: ["mb-41a7b3cc"]
 ---
 # Mybizz-Ecom (mb-4-ecom) — Project Library
 
